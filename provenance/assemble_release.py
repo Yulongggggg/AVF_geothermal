@@ -2,10 +2,10 @@
 
 Inputs are the archival sources described in ``docs/PROVENANCE.md``:
 
---handoff     OL-geothermal-final-scheme @ 137d61a,
+--handoff     OL-geothermal-final-scheme, archived NUTS input bundle,
               handoffs/workstationd-nuts-20261001 (with Git LFS content)
---extension   same revision, handoffs/workstationd-nuts-extension-20261005
---results     OL-geothermal-final-scheme @ 7c3b2f7,
+--extension   archived extension, handoffs/workstationd-nuts-extension-20261005
+--results     OL-geothermal-final-scheme, archived NUTS result bundle,
               handoffs/workstationd-nuts-20261001-results
 --prior-fit   OL-geothermal-final-scheme @ main, geouno/artifacts/prior
 --parent      OL-geothermal-final-scheme @ main, geouno/artifacts/model/model.pt
