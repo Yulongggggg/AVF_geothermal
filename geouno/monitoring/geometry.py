@@ -1,6 +1,6 @@
 """Three monitoring access geometries in the modelled vertical reservoir section.
 
-Source: ``operator_final_20260930/monitoring_geometry.py``.
+Candidate sets follow the podmix512_p1 monitoring protocol.
 
 * ``multiwell`` (Unrestricted multiwell): 385 candidate section intersections, each
   representing a separate monitoring lateral parallel to the operating wells.

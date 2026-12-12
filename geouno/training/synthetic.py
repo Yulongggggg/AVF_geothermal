@@ -5,12 +5,12 @@ import json
 import numpy as np
 
 
-def make_synthetic_pack(pack, train=5, val=2, members=3, seed=0):
+def make_synthetic_pack(pack, train=5, val=2, members=3, seed=0, test=0):
     """Small random pack with the corpus layout (for tests; values are not physical)."""
     g = np.random.default_rng(seed)
     pack.mkdir(parents=True, exist_ok=True)
     rows = []
-    for split, count in (('train', train), ('val', val)):
+    for split, count in (('train', train), ('val', val), ('test', test)):
         for s in range(count):
             for r in range(members):
                 rows.append(dict(case_id=f'{split}{s:03d}_r{r:03d}', scen=f'{split}{s:03d}', split=split,

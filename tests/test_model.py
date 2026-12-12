@@ -16,7 +16,7 @@ pytestmark = pytest.mark.model_execution
 @pytest.fixture(scope='module')
 def net():
     torch.manual_seed(0)
-    model = GeoUNOBasisHead([11.3, 8.0], 1.6, pod_rank=1024).eval()
+    model = GeoUNOBasisHead([11.3, 8.0], 1.6, pod_rank=512).eval()
     with torch.no_grad():
         model.pod.normal_()
         model.mean_function.normal_()
@@ -35,7 +35,7 @@ def _inputs(batch=2):
 
 
 def test_trainable_parameter_count_matches_paper(net):
-    assert sum(p.numel() for p in net.parameters()) == TRAINABLE_PARAMETERS == 3_520_755
+    assert sum(p.numel() for p in net.parameters()) == TRAINABLE_PARAMETERS == 3_468_114
 
 
 def test_output_is_exact_basis_expansion(net):
@@ -63,7 +63,7 @@ def test_queries_at_sensor_nodes_reproduce_grid_values(net):
 
 def test_fixed_pool_is_equivalent_to_adaptive_pool():
     torch.manual_seed(2)
-    model = GeoUNOBasisHead([11.3, 8.0], 1.6, pod_rank=8).eval()
+    model = GeoUNOBasisHead([11.3, 8.0], 1.6).eval()
     h = torch.randn(3, 192, 20, 16)
     adaptive = model.pressure_grid(h)
     fixed = fixed_pressure_pool(model).pressure_grid(h)

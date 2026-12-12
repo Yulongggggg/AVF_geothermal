@@ -1,4 +1,4 @@
-"""Protocol records for the 20-epoch CO2 benchmark comparison."""
+"""Protocol records for the 198-epoch CO2 benchmark comparison."""
 
 from pathlib import Path
 
@@ -22,6 +22,9 @@ def freeze(args, directory, bank):
         learning_rate=args.lr,
         weight_decay=1e-4,
         gradient_clip=5,
+        warmup_step_limit=500,
+        final_lr_fraction=0.05,
+        validation_time_indices=[5, 12, 23],
         smoke=args.smoke,
         device=args.device,
         workers=args.workers,
@@ -30,8 +33,10 @@ def freeze(args, directory, bank):
         stats_sha256=sha(prepared / "stats.json"),
         time_grid_sha256=sha(prepared / "time_grid.npy"),
         bank_sha256=sha(bank) if bank else None,
-        prepared_arrays=file_identity(prepared, [f"{split}_{kind}.npy" for split in ("train", "val", "test")
-                                                 for kind in ("fields", "scalars", "targets")]),
+        prepared_arrays=file_identity(
+            prepared,
+            [f"{split}_{kind}.npy" for split in ("train", "val", "test") for kind in ("fields", "scalars", "targets")],
+        ),
         sources_sha256={p.relative_to(package).as_posix(): sha(p) for p in sorted(paths)},
     )
     path = directory / "protocol.json"

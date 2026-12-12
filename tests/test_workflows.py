@@ -109,9 +109,10 @@ def test_nuts_cli_returns_failure_if_any_case_fails(monkeypatch):
 
 
 def test_reproduced_diagnostic_flag_is_separate_from_numerical_reproduction(tmp_path, monkeypatch):
-    folder = tmp_path / 'nuts/test_16'
+    folder = tmp_path / 'nuts/test_04'
     folder.mkdir(parents=True)
-    diagnostics = dict(rank_rhat_max=1.052, bulk_ess_min=53.6, tail_ess_min=283.6,
+    diagnostics = dict(rank_rhat_max=1.433207295886254, bulk_ess_min=8.211371050386502,
+                       tail_ess_min=30.319801262352463,
                        divergences=0, convergence_pass=False)
     (folder / 'diagnostics.json').write_text(json.dumps(diagnostics))
     (folder / 'scores.json').write_text(json.dumps({'metric': 1.}))
@@ -119,6 +120,49 @@ def test_reproduced_diagnostic_flag_is_separate_from_numerical_reproduction(tmp_
     monkeypatch.setattr(nuts_runner, 'merge',
                         lambda *_, **__: dict(diagnostics=diagnostics, scores={'metric': 1.}))
     monkeypatch.setattr(nuts_runner, 'headline', lambda scores: scores)
-    result = nuts_runner.verify_released('test_16', root=tmp_path)
+    result = nuts_runner.verify_released('test_04', root=tmp_path)
     assert result['passed']
     assert not result['convergence_pass']
+
+
+def test_completion_is_specific_to_the_checkpoint(tmp_path, lightweight_task):
+    lightweight_task(tmp_path)
+    marker = tmp_path / 'complete.json'
+    record = json.loads(marker.read_text())
+    assert record['checkpoint_sha256'] == tasks.CHECKPOINT_SHA256
+    record['checkpoint_sha256'] = '0' * 64
+    marker.write_text(json.dumps(record))
+    assert not tasks.task_complete(tmp_path, 'multiwell_opt17', 'test_01', 'esmda')
+    record.pop('checkpoint_sha256')
+    record['format_version'] = 1
+    marker.write_text(json.dumps(record))
+    assert not tasks.task_complete(tmp_path, 'multiwell_opt17', 'test_01', 'esmda')
+
+
+def test_backend_requires_matching_podmix_checkpoint(monkeypatch):
+    sha = 'd99337a1ea43d8e1be50bc0e62f43557795f1c67767c291311788f5e292c127b'
+    name = 'geouno_podmix512_p1_8c7913b6.pt'
+    info = {name: dict(path='model/' + name, sha256=sha), 'prior_factor_64eb46fb.npy': dict(path='prior/factor.npy')}
+    manifest = dict(checkpoint_sha256=sha, assets=info)
+    monkeypatch.setattr(tasks.artifacts, 'manifest', lambda: manifest)
+    monkeypatch.setattr(tasks.artifacts, 'path', lambda rel, root: rel)
+    monkeypatch.setattr(tasks, 'Backend', lambda *args, **kwargs: (args, kwargs))
+    args, kwargs = tasks.load_backend()
+    assert args[0] == 'model/' + name and kwargs['expected_sha256'] == sha
+    info[name]['sha256'] = '0' * 64
+    with pytest.raises(ValueError, match='checkpoint'):
+        tasks.load_backend()
+
+
+@pytest.mark.parametrize('family', ['multiwell', 'vertical', 'inclined'])
+def test_k_only_tasks_use_analytic_conditioning(family):
+    config = tasks.configuration(f'{family}_opt9_k')
+    tasks.check_method(config, 'static')
+    with pytest.raises(ValueError, match='--method static'):
+        tasks.check_method(config, 'esmda')
+
+
+def test_noise_tasks_are_limited_to_first_six_cases(monkeypatch):
+    monkeypatch.setattr(tasks, 'load_backend', lambda *_: pytest.fail('Unexpected model load'))
+    with pytest.raises(ValueError, match='first six'):
+        tasks.run('multiwell_opt9_Tpk_noise2', 'test_07', 'esmda')

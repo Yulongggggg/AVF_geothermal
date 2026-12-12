@@ -168,11 +168,10 @@ The diagnostic field `mean_whitened_misfit` also retains its legacy name for
 file compatibility; its value is now evaluated directly as the ensemble mean
 of `r.T R^(-1) r / nobs`.
 
-The direct `nuts()` API keeps its original defaults of 512 draws and depth six.
-Use `PAPER_PROTOCOL`, or explicit `samples=1024, max_depth=7`, for the paper;
-`geouno nuts-chain` already passes those settings. Data, seeds and saved-sample
-meanings are retained. Different linear-algebra operation orders can introduce
-small floating-point differences, so compare fresh runs with the saved results.
+Both `nuts()` and `geouno nuts-chain` use the settings in `PAPER_PROTOCOL`.
+The archived chains ran on CPUs with 16 threads per chain. The full-cohort
+results include `test_04`, which failed the convergence thresholds. See the
+[diagnostics](../geouno/resources/source_data/pod512/nuts/diagnostics.csv).
 
 ## Validate and reproduce
 
@@ -189,7 +188,7 @@ The paper seeds are `observation_seed + 19000` for ES-MDA and
 for batch commands and NUTS. A saved-table check does not rerun inference;
 one reservoir does not establish reproduction of the full 24-reservoir comparison.
 
-The paper's 24-reservoir mean ES-MDA field RMSEs are `0.683 dec`, `6.621 K` and
+The paper's 24-reservoir mean ES-MDA field RMSEs are `0.713 dec`, `6.909 K` and
 `0.519 MPa`. Average predicted fields across members before computing each
 reservoir's spatial RMSE, then average the 24 errors equally. Near-well RMSE
 uses cells within 6 m; uncertainty intervals use quantiles of per-member block

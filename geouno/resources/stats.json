@@ -68,9 +68,9 @@
     "v4-prodbhp-variable-r5"
   ],
   "roots": [
-    "/mnt/home/yliu5/projects/v4r5/dataset_v4_coussy_r5",
-    "/mnt/home/yliu5/projects/v4r6/dataset_v4_coussy_r6",
-    "/mnt/home/yliu5/projects/v4r6/dataset_v4_coussy_r6d"
+    "dataset_v4_coussy_r5",
+    "dataset_v4_coussy_r6",
+    "dataset_v4_coussy_r6d"
   ],
   "n_dup_removed": 14,
   "n_read_errors": 0,

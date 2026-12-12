@@ -1,1 +1,1 @@
-"""Training of the GeoUNO transfer stage (requires the packed FE corpus; see docs/TRAINING.md)."""
+"""Geothermal training and evaluation with a fixed POD bank. See docs/TRAINING.md."""

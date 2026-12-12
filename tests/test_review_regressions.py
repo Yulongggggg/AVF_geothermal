@@ -1,10 +1,7 @@
 """Regressions found while reconciling the release with the manuscript."""
-import csv
-import gzip
 import importlib
 import io
 import json
-import shutil
 import tarfile
 from types import SimpleNamespace
 
@@ -12,7 +9,7 @@ import numpy as np
 import pytest
 import torch
 
-from geouno import artifacts, paper, tasks
+from geouno import artifacts, paper_forward as paper, tasks
 from geouno.model.geothermal import GeothermalJointOperator, load_parent
 from geouno.model.geology import GeologyJointOperator
 
@@ -94,28 +91,22 @@ def test_task_timing_and_evaluation_counts_exclude_forecast(monkeypatch):
 
 @pytest.mark.parametrize('damage', ['missing', 'duplicate', 'nan', 'wrong_seed'])
 def test_three_seed_report_rejects_invalid_records(tmp_path, monkeypatch, damage):
-    folder = tmp_path / 'table1_three_seed_20261015'
-    folder.mkdir()
-    source = paper.SOURCE / folder.name
-    shutil.copy(source / 'cohort.json.gz', folder)
-    with gzip.open(source / 'scenario_time_scores.csv.gz', 'rt') as handle:
-        reader = csv.DictReader(handle)
-        fields, rows = reader.fieldnames, list(reader)
+    for name in ("reported.csv", "application.json"):
+        (tmp_path / name).write_bytes((paper.SOURCE / name).read_bytes())
+    data = json.loads((paper.SOURCE / "runs.json").read_text())
+    rows = data["runs"]
     if damage == 'missing':
         rows.pop()
     elif damage == 'duplicate':
         rows.append(rows[0].copy())
     elif damage == 'nan':
-        rows[0]['T_field_rmse'] = 'nan'
+        rows[0]['test198']['T_paired_rmse'][0] = float('nan')
     else:
-        rows[0]['seed'] = '123'
-    with gzip.open(folder / 'scenario_time_scores.csv.gz', 'wt') as handle:
-        writer = csv.DictWriter(handle, fields)
-        writer.writeheader()
-        writer.writerows(rows)
+        rows[0]['seed'] = 123
+    (tmp_path / "runs.json").write_text(json.dumps(data))
     monkeypatch.setattr(paper, 'SOURCE', tmp_path)
     with pytest.raises(ValueError):
-        paper.geouno_test_runs()
+        list(paper.checks())
 
 
 def test_map_restart_checks_posterior_seed_and_options(tmp_path, monkeypatch):

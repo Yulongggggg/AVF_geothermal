@@ -36,7 +36,11 @@ def evaluate(path, split, folder, pack, device="cuda", smoke=False):
             raise ValueError("Cached baseline evaluation belongs to different inputs or settings")
         return saved
     net = load(path).to(device).eval()
-    scope = load_scope()
+    scope = None if smoke else load_scope()
+    if not smoke:
+        expected = (618, 8621) if split == "test" else (542, 6275)
+        if (len(ds.names), len(ds)) != expected:
+            raise ValueError(f"Unexpected {split} cohort")
     rows = []
     if partial.exists():
         previous = read(partial)
@@ -70,7 +74,7 @@ def evaluate(path, split, folder, pack, device="cuda", smoke=False):
     result = dict(
         status="complete",
         split=split,
-        checkpoint=str(path),
+        checkpoint=path.name,
         checkpoint_sha256=digest,
         identity=identity,
         smoke=smoke,

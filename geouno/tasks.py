@@ -3,7 +3,7 @@
 A task is ``(configuration, reservoir, method)``:
 
 * ``esmda``         ES-MDA, 256 members, 8 updates (all dynamic configurations);
-* ``static``        analytic static conditioning only (``multiwell_opt9_k``);
+* ``static``        analytic conditioning for each of the three nine-site k-only layouts;
 * ``map``           three-start L-BFGS-B MAP (``multiwell_opt17``);
 * ``prior``         prior ensemble reference (``multiwell_opt17``);
 * ``static_prior``  statically conditioned prior reference (``multiwell_opt17``).
@@ -21,10 +21,12 @@ import numpy as np
 from . import artifacts
 from .backend import Backend
 from .inverse import Problem, esmda, forecast, headline, map_optimize, static_members, write_forecast
+from .model import CHECKPOINT_SHA256
 from .monitoring import configuration, prepare_case
 from .monitoring.protocol import (ENSEMBLE_SEED_OFFSET, ESMDA, MAP_SEED_OFFSET, PRIOR_REFERENCE_SAMPLES,
                                   PRIOR_REFERENCE_SEED)
 
+MODEL_ASSET = 'geouno_podmix512_p1_8c7913b6.pt'
 METHODS = ('esmda', 'static', 'map', 'prior', 'static_prior')
 TASK_FILES = ('scores.json', 'forecast.npz', 'latent_samples.npz', 'diagnostics.json')
 
@@ -34,7 +36,9 @@ def task_complete(out, config_key, label, method):
     out = Path(out)
     try:
         record = artifacts.read_json(out / 'complete.json')
-        if not isinstance(record, dict) or record.get('format_version') != 1:
+        if not isinstance(record, dict) or record.get('format_version') != 2:
+            return False
+        if record.get('checkpoint_sha256') != CHECKPOINT_SHA256:
             return False
         if record.get('task') != dict(config=config_key, case=label, method=method):
             return False
@@ -48,10 +52,15 @@ def task_complete(out, config_key, label, method):
 
 def load_backend(device='cpu', threads=None, root=None):
     """Backend with the released checkpoint, statistics and inverse-prior factor."""
-    info = artifacts.manifest()['assets']
-    model = artifacts.path(info['geouno_resid64_p1_f39894ff.pt']['path'], root)
+    manifest = artifacts.manifest()
+    info = manifest['assets']
+    if (manifest.get('checkpoint_sha256') != CHECKPOINT_SHA256
+            or info.get(MODEL_ASSET, {}).get('sha256') != CHECKPOINT_SHA256):
+        raise ValueError('The release manifest does not identify the selected podmix512_p1 checkpoint')
+    model = artifacts.path(info[MODEL_ASSET]['path'], root)
     factor = artifacts.path(info['prior_factor_64eb46fb.npy']['path'], root)
-    return Backend(model, artifacts.resource('stats.json'), factor, device=device, threads=threads)
+    return Backend(model, artifacts.resource('stats.json'), factor, device=device, threads=threads,
+                   expected_sha256=CHECKPOINT_SHA256)
 
 
 def calibration():
@@ -83,9 +92,9 @@ def check_method(config, method):
     if method not in METHODS:
         raise ValueError(f'method must be one of {METHODS}')
     if method == 'static' and config['channels']:
-        raise ValueError('static-only inference applies to the multiwell_opt9_k configuration')
+        raise ValueError('Static inference requires a k-only configuration (multiwell, vertical or inclined)')
     if method == 'esmda' and not config['channels']:
-        raise ValueError('multiwell_opt9_k has no dynamic data; use --method static')
+        raise ValueError(f"{config['key']} has no dynamic data. Use --method static")
     if method in ('map', 'prior', 'static_prior') and config['key'] != 'multiwell_opt17':
         raise ValueError(f'{method} was registered for multiwell_opt17 only')
 
@@ -93,11 +102,14 @@ def check_method(config, method):
 def run(config_key, label, method, out=None, device='cpu', threads=None, root=None, backend=None, log=None):
     """Run one task; return ``(scores, info)``. Writes ``scores.json``/``forecast.npz`` to ``out``."""
     log = log or flush_print
+    config = configuration(config_key)
+    check_method(config, method)
     reservoirs = artifacts.Reservoirs(root)
     entry = reservoirs.entry(label)
+    if 'test_limit' in config and label.startswith('test_') and label not in reservoirs.labels()[:config['test_limit']]:
+        raise ValueError(f'{config_key} was registered for the first six test reservoirs only')
     backend = backend or load_backend(device, threads, root)
-    problem, config = problem_for(backend, reservoirs, label, config_key)
-    check_method(config, method)
+    problem, _ = problem_for(backend, reservoirs, label, config_key)
     if out is not None:
         out = Path(out)
         out.mkdir(parents=True, exist_ok=True)
@@ -134,7 +146,8 @@ def run(config_key, label, method, out=None, device='cpu', threads=None, root=No
         write_forecast(out, result, arrays)
         np.savez_compressed(out / 'latent_samples.npz', y=np.asarray(xi))  # Archive key y stores xi.
         (out / 'diagnostics.json').write_text(json.dumps(_finite(info), indent=2) + '\n')
-        record = dict(format_version=1, task=dict(config=config_key, case=label, method=method),
+        record = dict(format_version=2, checkpoint_sha256=CHECKPOINT_SHA256,
+                      task=dict(config=config_key, case=label, method=method),
                       files={name: artifacts.sha256(out / name) for name in TASK_FILES})
         marker = out / 'complete.json.tmp'
         marker.write_text(json.dumps(record, indent=2) + '\n')

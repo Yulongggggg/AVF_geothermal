@@ -20,7 +20,7 @@ def metric_record(pred, truth, ds, indices, ti, probabilistic, scope):
         if not probabilistic:
             mse = (p[:, ch] - y[:, ch]).square().mean((-2, -1))
             r[label + "_paired_rmse"] = float(mse.mean().sqrt())
-            for subset in ("high_pressure", "within_envelope", "above_envelope"):
+            for subset in ("high_pressure", "within_envelope", "above_envelope") if scope is not None else ():
                 key = "high_pressure_training_p90" if subset == "high_pressure" else "above_generator_envelope"
                 selected = [j for j, row in enumerate(rows) if bool(scope[row][key]) == (subset != "within_envelope")]
                 if selected:

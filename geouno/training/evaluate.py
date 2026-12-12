@@ -9,43 +9,58 @@ import torch
 from ..artifacts import resource
 from .data import FieldPairs
 from .full_metrics import metric_record, summarize, load_scope
-from ..model.final import load as load_ablation
-from . import final_protocol as protocol
-from .final_protocol import read, write, sha
+from ..model import load_geouno
+from ..baselines import protocol
+from ..baselines.protocol import read, write, sha
 
 
 def load(path):
-    return load_ablation(path)
+    return load_geouno(path, expected_sha256=None, fixed_pool=True)
 
 
 def evaluation_identity(path, data, split, smoke, fp32, device):
     """Inputs that must agree before completed or partial evaluation can be reused."""
     pack = data.pack.resolve()
     package = Path(__file__).resolve().parents[1]
-    sources = [Path(__file__), package / 'training/data.py', package / 'training/full_metrics.py',
-               package / 'inputs.py', *sorted((package / 'model').glob('*.py'))]
-    selection = json.dumps(data.selected, sort_keys=True, separators=(',', ':')).encode()
+    sources = [
+        Path(__file__),
+        package / "training/data.py",
+        package / "training/full_metrics.py",
+        package / "inputs.py",
+        *sorted((package / "model").glob("*.py")),
+    ]
+    selection = json.dumps(data.selected, sort_keys=True, separators=(",", ":")).encode()
     payloads = {}
-    for name in ('real.npy', 'fields.npy', 'scal.npy'):
+    for name in ("real.npy", "fields.npy", "scal.npy"):
         stat = (pack / name).stat()
         # These arrays may occupy hundreds of GB. File identity supplements the
         # content hashes of metadata/statistics without rereading the entire corpus.
         payloads[name] = dict(bytes=stat.st_size, modified_ns=stat.st_mtime_ns)
     return dict(
-        format_version=1, checkpoint_sha256=sha(path), split=split, smoke=bool(smoke), fp32=bool(fp32),
-        device_type=torch.device(device).type, torch=str(torch.__version__), numpy=str(np.__version__),
-        pack=str(pack), pack_files=payloads,
-        data_sha256={name: sha(pack / name) for name in ('meta.csv', 'stats.json', '_ref_times.npy')},
-        selection_sha256=hashlib.sha256(selection).hexdigest(), scenarios=len(data.names), members=len(data),
-        pressure_scope_sha256=sha(resource('training_final_20261015/pressure_scope.json.gz')),
+        format_version=1,
+        checkpoint_sha256=sha(path),
+        split=split,
+        smoke=bool(smoke),
+        fp32=bool(fp32),
+        device_type=torch.device(device).type,
+        torch=str(torch.__version__),
+        numpy=str(np.__version__),
+        pack_sha256=hashlib.sha256(str(pack).encode()).hexdigest(),
+        pack_files=payloads,
+        data_sha256={name: sha(pack / name) for name in ("meta.csv", "stats.json", "_ref_times.npy")},
+        selection_sha256=hashlib.sha256(selection).hexdigest(),
+        scenarios=len(data.names),
+        members=len(data),
+        pressure_scope_sha256=sha(resource("training_final_20261015/pressure_scope.json.gz")),
         sources_sha256={p.relative_to(package).as_posix(): sha(p) for p in sources},
     )
 
 
 def validate_cache(saved, identity):
-    if saved.get('evaluation_identity') != identity:
-        raise ValueError('Evaluation cache has different or missing input/precision metadata; '
-                         'use a new output directory')
+    if saved.get("evaluation_identity") != identity:
+        raise ValueError(
+            "Evaluation cache has different or missing input/precision metadata; use a new output directory"
+        )
 
 
 def evaluate(path, split, folder, device="cuda", smoke=False, fp32=True):
@@ -96,7 +111,7 @@ def evaluate(path, split, folder, device="cuda", smoke=False, fp32=True):
     result = dict(
         status="complete",
         split=split,
-        checkpoint=str(path),
+        checkpoint=Path(path).name,
         checkpoint_sha256=digest,
         evaluation_identity=identity,
         smoke=smoke,

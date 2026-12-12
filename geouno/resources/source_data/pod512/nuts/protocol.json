@@ -1,0 +1,15 @@
+{
+  "checkpoint_sha256": "8c7913b608e76afd696606f92837c7baa331c76a15680275ab3cee8015fcddea",
+  "calibration_sha256": "dba6bd24e6b851f147724fea1ca765929505cf5d2a887a1fdc93db897b3bbefa",
+  "calibration_values_sha256": "29b9e540a103a149191f51c2d41934fe2d009236451c4f099a5ff6b32b501b69",
+  "configuration": "multiwell_opt17",
+  "chains": 4,
+  "warmup": 512,
+  "samples": 1024,
+  "max_depth": 7,
+  "target_accept": 0.9,
+  "forecast_draws_per_chain": 64,
+  "threads_per_chain": 16,
+  "device": "cpu",
+  "pyro": "1.9.1"
+}

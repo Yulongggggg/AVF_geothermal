@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 — 12 December 2026
+
+- Use the 512-mode GeoUNO for forward predictions, monitoring and inference.
+- Include the two-stage training protocol and results for eight geothermal models.
+- Update the 25 application cases, monitoring records and 96 NUTS chains.
+- Compare six trained CO₂ models with the pretrained U-FNO pair using four benchmark metrics.
+- Use the manuscript figures and keep the earlier data histories accessible as tags.
+
 ## 1.2.0 — 1 November 2026
 
 - Provide the common 99-epoch trainer and current table evaluator for GeoUNO and six geothermal baselines.

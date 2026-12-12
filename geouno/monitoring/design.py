@@ -1,4 +1,4 @@
-"""Greedy goal-oriented A-optimal monitoring design (Methods Eq. 6) and space-filling controls.
+"""Greedy goal-oriented A-optimal monitoring design and space-filling controls.
 
 Sources: ``history_matching_sparse/design.py`` (``reduction``, ``update``) and
 ``final_model/monitoring_budget.py`` (``state``, ``choose``).
@@ -39,9 +39,10 @@ def state(path_or_arrays, cal):
     The cache holds ``dynamic`` ``[time, member, channel, point]`` block predictions and
     ``geology`` ``[member, point]`` block log-permeability for 64 prior members.
     """
-    a = np.load(path_or_arrays) if isinstance(path_or_arrays, (str, bytes)) or hasattr(path_or_arrays, '__fspath__') \
-        else path_or_arrays
-    q, k = a['dynamic'], a['geology']
+    if isinstance(path_or_arrays, (str, bytes)) or hasattr(path_or_arrays, '__fspath__'):
+        with np.load(path_or_arrays, allow_pickle=False) as arrays:
+            return state(arrays, cal)
+    q, k = path_or_arrays['dynamic'], path_or_arrays['geology']
     K = 64
     N = k.shape[1]
 

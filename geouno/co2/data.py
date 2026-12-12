@@ -18,6 +18,7 @@ def normalize_pressure(value):
 
 class Samples(Dataset):
     def __init__(self, prepared, split, times=None, cases=None):
+        self.split = split
         prepared = Path(prepared)
         self.fields = np.load(prepared / f"{split}_fields.npy", mmap_mode="r")
         self.scalars = np.load(prepared / f"{split}_scalars.npy")

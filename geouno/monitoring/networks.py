@@ -80,15 +80,19 @@ def extend(points, wx, wy, target, corridor=False):
         f = np.clip((candidates - origin) @ v / (v @ v), 0, 1)
         candidates = candidates[np.linalg.norm(candidates - origin - f[:, None] * v, axis=1) <= 180]
     points = list(points)
+    if len(points) >= target:
+        return points
+    xy = np.array([p[1:] for p in points])
+    distance = np.square(candidates[:, None] - xy[None]).sum(-1).min(1)
     while len(points) < target:
-        xy = np.array([p[1:] for p in points])
-        distance = np.square(candidates[:, None] - xy[None]).sum(-1).min(1)
         i = int(np.argmax(distance))
         if distance[i] < 12 ** 2:
             raise ValueError('Insufficient distinct spatial candidates')
         x, y = candidates[i]
         points.append((f'monitor{len(points)}', float(x), float(y)))
-        candidates = np.delete(candidates, i, axis=0)
+        # Update nearest distances in lattice order to preserve the registered tie break.
+        # Chosen sites have zero distance and cannot be selected again.
+        distance = np.minimum(distance, np.square(candidates - candidates[i]).sum(-1))
     return points
 
 

@@ -34,7 +34,7 @@ def main():
         raise ValueError("Times, circulation rate and depth must be positive")
     configure_inference(args.threads)
     net = load_geouno(
-        artifacts.path("model/geouno_resid64_p1_f39894ff.pt", args.data), device=args.device
+        artifacts.path("model/geouno_podmix512_p1_8c7913b6.pt", args.data), device=args.device
     )
     y, x = torch.meshgrid(
         torch.linspace(-500, 500, 160, device=args.device),

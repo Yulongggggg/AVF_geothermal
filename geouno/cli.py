@@ -78,8 +78,8 @@ def cmd_predict(a):
     _print(
         dict(
             case=a.case,
-            note="Refined seed-20260915 application model on one FE truth. "
-            "The common 99-epoch comparison is in Table 1; refined models are in Supplementary Table 1.",
+            note="Seed-20260915 application model on one FE truth. "
+            "Table 1 reports the three-seed, 198-epoch comparison.",
             errors=rows,
         )
     )
@@ -216,7 +216,7 @@ def build_parser():
     p.add_argument("--method", default="esmda", choices=("esmda", "static", "map", "prior", "static_prior"))
     p.add_argument("--out", type=Path, default=None)
 
-    p = add("nuts-chain", cmd_nuts_chain, "Run one formal NUTS chain (hours on a GPU).")
+    p = add("nuts-chain", cmd_nuts_chain, "Run one NUTS chain (long-running, CPU in the paper).")
     p.add_argument("--case", required=True)
     p.add_argument("--chain", type=int, required=True, choices=range(4))
     p.add_argument("--out", type=Path, required=True)

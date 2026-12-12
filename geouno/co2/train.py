@@ -1,4 +1,4 @@
-"""Train the CO2 benchmark models with the shared 20-epoch masked-RMSE recipe."""
+"""Train the CO2 benchmark models with the shared 198-epoch masked-RMSE recipe."""
 
 import argparse
 import math
@@ -12,7 +12,7 @@ from torch.utils.data import DataLoader
 
 from .data import Samples
 from .evaluate import evaluate
-from .models import KINDS, build, count
+from .models import KINDS, POD_MODELS, build, count
 from .protocol import atomic_checkpoint, freeze, read, sha, write
 
 
@@ -28,7 +28,7 @@ def main(argv=None):
     parser.add_argument("--out", required=True)
     parser.add_argument("--bank", help="Training-only POD bank; defaults to the prepared directory")
     parser.add_argument("--seed", type=int, required=True)
-    parser.add_argument("--epochs", type=int, default=20)
+    parser.add_argument("--epochs", type=int, default=198)
     parser.add_argument("--batch", type=int, default=32)
     parser.add_argument("--lr", type=float, default=3e-4)
     parser.add_argument("--workers", type=int, default=6)
@@ -45,11 +45,13 @@ def main(argv=None):
     np.random.seed(args.seed)
     random.seed(args.seed)
     prepared = Path(args.prepared)
-    out = Path(args.out) / ("smoke" if args.smoke else "formal") / f"{args.model}_s{args.seed}"
+    out = Path(args.out) / ("smoke" if args.smoke else f"formal_e{args.epochs}") / f"{args.model}_s{args.seed}"
     out.mkdir(parents=True, exist_ok=True)
     bank = None
-    if args.model.startswith("geouno"):
-        bank = Path(args.bank) if args.bank else prepared / ("bank.pt" if args.model == "geouno" else "bank_r4096.pt")
+    if args.model in POD_MODELS:
+        bank = Path(args.bank) if args.bank else prepared / "bank.pt"
+    elif args.bank:
+        parser.error("--bank applies only to the POD models")
     protocol_sha = freeze(args, out, bank)
     if (out / "complete.json").exists():
         previous = read(out / "complete.json")
@@ -58,13 +60,14 @@ def main(argv=None):
         return
     stats = read(prepared / "stats.json")
     scales = stats["fields_std"]
-    net = build(args.model, scales, stats["p_res_std"], bank).to(device)
     cases = range(64) if args.smoke else None
     train = Samples(prepared, "train", cases=cases)
     val = Samples(prepared, "val", times=(5, 12, 23), cases=range(32) if args.smoke else None)
     test = Samples(prepared, "test", cases=range(32) if args.smoke else None)
     if not args.smoke and (len(train), len(val), len(test)) != (108000, 1500, 12000):
         raise ValueError("Expected 4,500 training, 500 validation and 500 test cases at the benchmark times")
+    options = {"log_times": train.log_time} if args.model == "mionet" else {}
+    net = build(args.model, scales, stats["p_res_std"], bank, **options).to(device)
     epochs = 1 if args.smoke else args.epochs
     loader = DataLoader(
         train,

@@ -15,12 +15,12 @@ from .numerics import fixed_pressure_pool, configure_inference
 GeoUNOBasisHead = FinalGeoUNO
 GeoUNO = FinalGeoUNO
 
-#: SHA-256 of the checkpoint evaluated in the paper (POD1024 + 64 learned functions).
-CHECKPOINT_SHA256 = "f39894ff83e04f47b2a9098f0e387540e1390cf12b9d7f8726dc815dffd16dbb"
+#: SHA-256 of the portable application checkpoint (512 fixed POD modes per field).
+CHECKPOINT_SHA256 = "d99337a1ea43d8e1be50bc0e62f43557795f1c67767c291311788f5e292c127b"
 #: Historical parent hash retained for compatibility with legacy training utilities.
 PARENT_SHA256 = "cf278e646fbe53db11ec4a03f0545b6354ef81daa9d8c2282ebaf24704ccff9b"
 #: Trainable parameters of the selected model (the POD basis is a fixed buffer).
-TRAINABLE_PARAMETERS = 3_520_755
+TRAINABLE_PARAMETERS = 3_468_114
 
 
 def sha256(path, chunk=8 * 1024 * 1024):

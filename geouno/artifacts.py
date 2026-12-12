@@ -1,7 +1,7 @@
 """Release artifacts: locations, download and SHA-256 verification.
 
 The model checkpoint, inverse-prior factor, reservoir cases and NUTS results are
-located by ``resources/release_manifest.json``; final-model files use a Git LFS branch.
+located by ``resources/release_manifest.json``; final-model files use a pinned Git LFS commit.
 They are stored under ``$GEOUNO_DATA`` (default: ``artifacts/`` in a source checkout, else
 ``~/.cache/geouno``). Downloads and extracted files are verified against SHA-256;
 ``path`` also verifies individual manifest-listed files before returning them.
@@ -73,9 +73,9 @@ def _download(url, dest, repo=None, tag=None):
         tmp.unlink(missing_ok=True)
         if error.code in (401, 403, 404) and "media.githubusercontent.com/media/" in url:
             raise RuntimeError(
-                "Git LFS asset is not anonymously accessible. Obtain the artifact branch with "
+                "Git LFS asset is not anonymously accessible. Obtain the artifact tag with "
                 "authenticated Git access and `git lfs pull`, then use "
-                "`geouno download --from-dir /path/to/assets` (see README.md)."
+                "`geouno download --from-dir /path/to/assets` (see docs/REPRODUCIBILITY.md)."
             ) from error
         if (error.code not in (401, 403, 404) or "/releases/download/" not in url
                 or not shutil.which("gh") or not repo):
@@ -136,7 +136,7 @@ def fetch(names, root=None, force=False, log=print, source_dir=None, keep_archiv
             else:
                 log(f"downloading {name} ({record['bytes'] / 2**20:.1f} MiB)")
                 _download(
-                    record.get("url", f"{info['release_url']}/{name}"),
+                    record["url"] if "url" in record else f"{info.get('release_url', '')}/{name}",
                     dest,
                     info.get("repository"),
                     info.get("release_tag"),
@@ -175,7 +175,7 @@ def verify(root=None, groups=("core",)):
 
 
 def path(rel, root=None):
-    """Path of an extracted artifact file, e.g. ``path('model/geouno_pod1024.pt')``."""
+    """Path of an extracted artifact file, e.g. ``path('model/geouno_podmix512_p1_8c7913b6.pt')``."""
     p = (Path(root) if root else data_dir()) / rel
     if not p.exists():
         raise FileNotFoundError(f"{p} is missing; run `geouno download` first")
