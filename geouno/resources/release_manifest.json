@@ -1460,6 +1460,5 @@
     "selected_epoch_zero_based": 197,
     "epochs": 198
   },
-  "artifact_commit": "e910c2cafd8c1980fdac35b8e354438410c2261b",
-  "artifact_tag": "artifacts-pod512-20261212"
+  "artifact_commit": "e910c2cafd8c1980fdac35b8e354438410c2261b"
 }

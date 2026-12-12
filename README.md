@@ -74,10 +74,6 @@ python -m pip install -e ".[esmda]"
 geouno run --config multiwell_opt17 --case test_01 --method esmda --threads 4
 ```
 
-The [inference data](geouno/resources/source_data/pod512/inverse) include all
-24 reservoirs. The [NUTS diagnostics](geouno/resources/source_data/pod512/nuts)
-identify one case, `test_04`, that did not meet the convergence thresholds.
-
 ## Code and data
 
 | Task | Resources |
