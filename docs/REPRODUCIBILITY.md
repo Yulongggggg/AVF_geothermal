@@ -49,6 +49,7 @@ files from the pinned data commit.
 
 ```bash
 git init geouno-assets
+git -C geouno-assets lfs install --local
 git -C geouno-assets remote add origin https://github.com/Yulongggggg/AVF_geothermal.git
 git -C geouno-assets fetch --depth 1 origin e910c2cafd8c1980fdac35b8e354438410c2261b
 GIT_LFS_SKIP_SMUDGE=1 git -C geouno-assets checkout --detach FETCH_HEAD
