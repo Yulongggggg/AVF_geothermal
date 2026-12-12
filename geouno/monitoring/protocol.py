@@ -1,8 +1,9 @@
 """Monitoring configurations and deterministic observation generation.
 
-Source: ``operator_final_20261015/monitoring_prepare.py`` (``configurations`` and the case
-preparation loop of ``main``). The 64 configurations comprise 60 full-cohort
-configurations (24 test reservoirs) and four noise variants on the first six reservoirs.
+The podmix512_p1 campaign combines 49 base settings and 15 extensions.
+The extensions add 4, 6 and 8 guided multiwell sites and six observation
+subsets for each borehole. Four noise variants use the first six test
+reservoirs. All other settings use the same 24 test reservoirs.
 
 Observation model for a configuration with points ``x_j``::
 
@@ -24,6 +25,7 @@ from .geometry import geometry
 from .networks import masks, point_noise
 
 BUDGETS = (2, 3, 5, 7, 9, 13, 17, 25, 33)
+MULTIWELL_BUDGETS = tuple(sorted((*BUDGETS, 4, 6, 8)))
 SPACE_FILLING_BUDGETS = (5, 9, 17, 33)
 ESMDA = dict(samples=256, steps=8)
 PRIOR_REFERENCE_SEED = 81071

@@ -1,20 +1,16 @@
 {
-  "architecture": "resid64_p1",
-  "parameters": 3520755,
-  "seeds": [
-    20260915,
-    20260925,
-    20260926
-  ],
-  "application_seed": 20260915,
-  "checkpoint_sha256": "f39894ff83e04f47b2a9098f0e387540e1390cf12b9d7f8726dc815dffd16dbb",
-  "stages": {
-    "main": 99,
-    "temperature": 44,
-    "joint": 22
+  "architecture": {
+    "variant": "podmix512_p1",
+    "pod_per_field": 512,
+    "learned_basis_per_field": 0,
+    "parameters": 3468114,
+    "seed": 20260915,
+    "selected_epoch_zero_based": 197,
+    "epochs": 198
   },
-  "batch_scenarios": 8,
-  "training_members": 72939,
-  "nominal_records_used": false,
-  "final_evaluation": "FP32; TF32 disabled"
+  "checkpoint_sha256": "d99337a1ea43d8e1be50bc0e62f43557795f1c67767c291311788f5e292c127b",
+  "source_checkpoint_sha256": "8c7913b608e76afd696606f92837c7baa331c76a15680275ab3cee8015fcddea",
+  "artifact_commit": "e910c2cafd8c1980fdac35b8e354438410c2261b",
+  "checkpoint": "geouno_podmix512_p1_8c7913b6.pt",
+  "training_runs": "../geouno/resources/source_data/pod512/forward/runs.json"
 }

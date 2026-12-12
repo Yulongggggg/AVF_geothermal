@@ -1,93 +1,127 @@
-# Figure guide for GeoUNO v1.2.0
+# GeoUNO 1.3.0 figures
 
-[Project home](../README.md) · [Data index](../geouno/resources/source_data) · [Plotting script](../scripts/render_readme.py)
+[Project home](../README.md) · [Numerical examples](../geouno/resources/source_data/pod512/figures) · [PDF export](#export-from-pdf)
 
-All six homepage graphics can be rebuilt from the arrays and CSV files in this checkout.
-From the repository root, run the following commands.
+Open any figure to see the full-resolution PNG. The geothermal applications use
+the 512-mode `podmix512_p1` model with source checkpoint SHA-256
+`8c7913b608e76afd696606f92837c7baa331c76a15680275ab3cee8015fcddea`.
+The [downloadable checkpoint](PROVENANCE.md) has identical tensors and normalized metadata.
+The CO₂ experiment uses a separately trained model.
 
-```bash
-python -m pip install -e ".[all]"
-python scripts/render_readme.py
-```
+## Overview
 
-The script writes six PNG files to `docs/images/`. It requires no model weights,
-training data or GPU. It checks data ranges and the selected design before plotting.
-The [geothermal archive](../geouno/resources/source_data/current_figures_20261101)
-contains array descriptions and selection rules. Its application checkpoint has SHA-256
-`f39894ff83e04f47b2a9098f0e387540e1390cf12b9d7f8726dc815dffd16dbb`.
+[![Figure 1. Geothermal reservoir, GeoUNO architecture and applications.](images/fig1.png)](images/fig1.png)
 
-## Temperature sections
+**Figure 1.** The six reservoir sections show finite-element (FE) temperatures
+after ten years. GeoUNO uses a shared encoder and separate temperature and pressure
+decoders with 512 POD modes per field. The examples show how permeability
+uncertainty enters forecasts, well design and inference.
 
-![Six reservoir sections showing FE temperatures from blue to red.](images/geouno.png)
-
-The six planes show the `temperature_C` arrays from
-[fig1_stage_fe_fields.npz](../geouno/resources/source_data/current_figures_20261101/fig1_stage_fe_fields.npz)
-at 316,000,000 seconds. The shared color scale spans 20 to 95 °C.
-The first and last stored realizations of three scenarios share the same well coordinates.
-Each plane represents its own 800 m × 800 m simulation. The spacing and perspective
-illustrate the stack and carry no distance information.
-[Selection and temperature conversion](../geouno/resources/source_data/current_figures_20261101/fig1_stage_definitions.json)
+[Temperature fields](../geouno/resources/source_data/pod512/figures/temperature.npz)
+contain the six FE maps in °C for realizations 000 and 019 of `v4s00031`,
+`v4s01471` and `v4s01741`.
 
 ## Reservoir forecasts
 
-![FE and predicted means, signed error and ensemble standard deviation for cooling and pressure change.](images/forecasts.png)
+[![Figure 2. Cooling forecasts, spatial errors, producer responses and thermal power.](images/fig2.png)](images/fig2.png)
 
-The cooling example is `v4s00003` with 20 realizations. The pressure example is
-`v4n00283` with seven. Each was selected near the median ten-year ensemble-mean field
-RMSE for its own quantity in the 532-scenario gallery cohort. The common 99-epoch
-comparison uses a [separate 618-scenario cohort](../geouno/resources/source_data/common99).
+**Figure 2.** The rows show scenarios near the 25th, 50th, 75th and 90th
+percentiles of ten-year ensemble-mean cooling RMSE across 532 test scenarios.
+Each selected realization has positive producer cooling at ten years in both
+FE and GeoUNO. Cooling is initial temperature minus current temperature.
+Stars mark injectors and triangles mark producers.
 
-The script reads `figure2_a_row1_*` and `figure3_a_row1_*` in
-[fig2_3_plot_arrays.npz](../geouno/resources/source_data/current_figures_20261101/fig2_3_plot_arrays.npz).
-Cooling is initial temperature minus current temperature in K. Pressure change is in MPa.
-Both difference maps subtract the FE mean from the GeoUNO mean directly, retaining the
-mean pressure bias. The final column gives the GeoUNO ensemble standard deviation (SD).
-[Scenario selection](../geouno/resources/source_data/current_figures_20261101/fig2_3_selection.json)
+| Percentile | Cooling scenario | RMSE (K) | Pressure scenario | RMSE (MPa) | Pressure bias (MPa) |
+| --- | --- | ---: | --- | ---: | ---: |
+| P25 | `v4s02357` | 0.387 | `v4m01036` | 0.113 | −0.108 |
+| P50 | `v4n01153` | 0.519 | `v4n00088` | 0.300 | +0.299 |
+| P75 | `v4m00017` | 0.682 | `v4m00925` | 0.671 | −0.671 |
+| P90 | `v4m00451` | 0.942 | `v4s00779` | 1.158 | +1.158 |
+
+## Pressure forecasts
+
+[![Figure 3. Pressure-change forecasts, centered spatial errors and injector responses.](images/fig3.png)](images/fig3.png)
+
+**Figure 3.** Pressure scenarios are ranked independently of cooling.
+The spatial error panels subtract the reservoir-wide mean bias from GeoUNO
+minus FE. The RMSE values above include that bias.
+
+[Forecast arrays](../geouno/resources/source_data/pod512/figures/forecasts.npz)
+cover the P50 row in each figure, with seven realizations per scenario.
+The `cooling_` and `pressure_` arrays give both means, the GeoUNO sample standard
+deviation, the producer coordinates in meters and the symmetric error limit.
+The maps cover the central 128 × 128 cells. The error limits use the 99.5th
+percentile of absolute error on the native grid before cropping.
 
 ## Well placement
 
-![Positions and FE comparisons for the 45 producer candidates in ensemble E1.](images/well-design.png)
+[![Figure 4. Candidate locations, FE and GeoUNO rankings, well trajectories and operating choices.](images/fig4.png)](images/fig4.png)
 
-For ensemble E1, the arrays `pos`, `fe_op_p90` and `up_op_p90` in
-[fig4_location_group_0.npz](../geouno/resources/source_data/current_figures_20261101/fig4_location_group_0.npz)
-give 45 producer positions and the FE and GeoUNO estimates of the 90th percentile
-of injector pressure change. The estimates use eight shared permeability realizations.
-The dashed line indicates equality. Both methods minimize the objective at `v4s00003`.
-[Other ensembles and objectives](../geouno/resources/source_data/current_figures_20261101/fig4_ranking_and_selection.csv)
+**Figure 4.** The location study compares 164 location–rate configurations
+across six permeability ensembles. The operating study evaluates nine settings
+in each of two ensembles under a 50 MPa limit on P90 absolute injector pressure.
+
+[Ensemble 1 results](../geouno/resources/source_data/pod512/figures/well-design.csv)
+give all 45 positions, rates and P90 injector pressure changes for panel c.
+Using eight shared realizations, FE and GeoUNO both select `v4s00003` at
+(0, 0) m and 1.10 kg/s.
 
 ## Permeability inference
 
-![Log-permeability maps for test reservoir 01, from the prior to the reference.](images/permeability.png)
+[![Figure 5. Permeability and forecasts for reservoir 20, with error ratios and timing across 24 reservoirs.](images/fig5.png)](images/fig5.png)
 
-All four maps use a common decimal logarithmic scale for permeability in m².
-The columns use `prior`, `static_prior`, `esmda` and `truth` with the suffix
-`_log10_permeability` in
-[fig5_fields_and_pressure_members.npz](../geouno/resources/source_data/current_figures_20261101/fig5_fields_and_pressure_members.npz).
-The local-data column uses static observations only. ES-MDA also assimilates the dynamic
-temperature and pressure measurements. The fourth column shows the FE input for `test_01`.
-[Errors across all reservoirs](../geouno/resources/source_data/current_figures_20261101/fig5_reservoir_errors.csv)
+**Figure 5.** The maps compare two priors, MAP, ES-MDA and NUTS against
+the reference for `test_20` (`v4m01467_r006`). Its ES-MDA temperature-field
+RMSE of 6.748 K ranks 13th among 24 reservoirs. The pressure history shows
+how the forecast evolves after the last observation at 4.02 years.
+
+[Permeability arrays](../geouno/resources/source_data/pod512/figures/permeability.npz)
+include the geologic prior, locally conditioned prior, ES-MDA mean and FE input
+on the log₁₀ scale for permeability in m², plus the 17 monitoring coordinates.
 
 ## Monitoring design
 
-![Forecast-to-prior RMSE ratios across multiwell monitoring budgets.](images/budgets.png)
+[![Figure 6. Forecast errors by monitoring geometry, location count, history duration and observed quantities.](images/fig6.png)](images/fig6.png)
 
-The curves use the `multiwell` rows of
-[fig6_budget_curves.csv](../geouno/resources/source_data/current_figures_20261101/fig6_budget_curves.csv).
-The two placement rules are `opt` and `space`. At each budget, the forecast RMSE
-is divided by the corresponding prior RMSE *within each reservoir*, then averaged
-over 24 reservoirs. Bands use the saved percentiles of 10,000 bootstrap resamples.
-[Well layouts and bootstrap settings](../geouno/resources/source_data/current_figures_20261101/fig6_monitoring_geometry.json)
+**Figure 6.** The three layouts allow multiple wells, one vertical monitoring
+well or one inclined monitoring well. For the error ratios, each reservoir's
+ten-year forecast RMSE is divided by its own geologic-prior RMSE before
+averaging over 24 reservoirs.
+
+[Multiwell results](../geouno/resources/source_data/pod512/figures/budgets.csv)
+cover panels e and i. The guided and space-filling curves share budgets of
+5, 9, 17 and 33 locations. The 95% intervals use 10,000 reservoir bootstrap
+resamples with seed `20261002`.
 
 ## CO₂ storage
 
-![Reference and predicted saturation and pressure fields, with signed errors.](images/storage.png)
+[![CO₂ benchmark. Saturation and pressure build-up in four test cases at stored times 12, 18 and 24.](images/co2.png)](images/co2.png)
 
-The example uses the second case in the [gallery manifest](../geouno/resources/source_data/final_model_20261015/co2_gallery_manifest.json).
-It ranks 250th out of 500 cases by the gallery's joint error criterion. The script uses
-test index 409 and time index 23 in zero-based numbering. It selects active rows
-from the [saved arrays](../geouno/resources/source_data/final_model_20261015/co2_visualization.npz),
-masks inactive cells, and stretches the display vertically for readability.
-Gas saturation is dimensionless. Pressure change is in bar. Differences use the saved
-predictions minus the reference without clipping predictions to the physical range.
+**CO₂ benchmark.** The 512-mode model trained with seed `20261003` predicts
+gas saturation and pressure build-up. Cases 221, 240, 148 and 428 rank 125th,
+250th, 375th and 450th among 500 cases by joint relative error. The figure
+compares predictions with the U-FNO benchmark of Wen et al. (2022).
 
-[Benchmark protocol](CO2.md) · [Four-case gallery](images/co2.png) · [Provider terms](../THIRD_PARTY.md#co₂-benchmark)
+[Prediction arrays](../geouno/resources/source_data/pod512/figures/storage.npz)
+contain only GeoUNO gas saturation and pressure build-up in bar for case 240
+at the three displayed times. The benchmark inputs, masks and numerical
+reference fields are excluded. See the [benchmark guide](CO2.md) and
+[provider terms](../THIRD_PARTY.md#co₂-benchmark).
+
+## Export from PDF
+
+The [export script](../scripts/render_readme.py) renders each standalone
+figure directly at 3,600 pixels wide. It keeps the page proportions, panel
+labels and linework and skips PDF annotations. The source PDFs are external
+inputs. The linked numerical examples cover selected panels only.
+
+Place the seven single-page files `Fig1.pdf` through `Fig6.pdf` and `CO2.pdf`
+in a directory named `figure-pdfs`. From the repository root, run
+
+```bash
+python -m pip install "PyMuPDF>=1.24.3"
+python scripts/render_readme.py figure-pdfs
+```
+
+The script writes `fig1.png` through `fig6.png` and `co2.png` to `docs/images/`.
+Use `--output-dir` for a separate destination or `--width` to change the resolution.

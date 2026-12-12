@@ -18,7 +18,7 @@ are 1.02, 2.52, 4.02, 5.53 and 10.01 years.
 ## Reservoir cases (`reservoirs/cases/<label>.npz`)
 
 The released files are byte-identical to the `multiwell_opt17` case files of the paper runs (SHA-256 in
-`geouno/resources/cases.json` and `protocols/case_manifest.json`). Labels: `test_01`-`test_24` (standard test
+`geouno/resources/cases.json` and `geouno/resources/release_manifest.json`). Labels: `test_01`-`test_24` (standard test
 split) and `pilot_01` (validation reservoir used for the pilot check).
 
 | Key | Shape, dtype | Meaning |
@@ -87,7 +87,8 @@ because it is the concatenation of the four chain files.
 
 ## FE corpus
 
-The database will be released with the paper as a "pack" directory, the format read by `geouno.training`:
+Full training requires a separate FE corpus in the pack format read by `geouno.training`.
+The following files describe that corpus.
 
 | File | Shape | Content |
 |---|---|---|

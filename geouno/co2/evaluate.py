@@ -1,51 +1,58 @@
-"""Masked CO2 benchmark errors in normalized and physical pressure units."""
+"""Evaluate a local CO₂ model with the four S7.2 test metrics."""
 
+import argparse
+from pathlib import Path
+
+import numpy as np
 import torch
 from torch.utils.data import DataLoader
 
-from .data import PRESSURE_SCALE_BAR, Samples
+from . import TEST_CASES, TIMES
+from .data import Samples
+from .metrics import case_metrics, mean_metrics
 from .models import load
-from .protocol import write, sha
+from .protocol import sha, write
 
 
 @torch.no_grad()
 def evaluate(net, data, device, batch, scales, workers):
+    """Use pooled RMSE for checkpoint selection and complete trajectories for test scores."""
     net.eval()
     loader = DataLoader(data, batch_size=batch, shuffle=False, num_workers=workers, pin_memory=device == "cuda")
-    denominator = torch.zeros(2, device=device)
+    validation = data.split == "val"
     squares = torch.zeros(2, device=device)
-    relative = []
-    count = 0
-    for field, scalar, target, _, _ in loader:
-        field, scalar, target = field.to(device), scalar.to(device), target.to(device)
+    cells = torch.zeros((), device=device)
+    cases, reference, prediction = [], [], []
+    for field, scalar, target, case, time in loader:
         with torch.autocast(device, dtype=torch.bfloat16, enabled=device == "cuda"):
-            pred = net(field, scalar).float()
-        mask = field[:, 1:2]
-        error = ((pred - target).square() * mask).sum((-2, -1))
-        truth = (target.square() * mask).sum((-2, -1))
-        relative.append(error.clamp_min(1e-30).sqrt() / truth.clamp_min(1e-30).sqrt())
-        squares += error.sum(0)
-        denominator += mask.sum((-2, -1)).sum(0).expand(2)
-        count += len(field)
-    relative = torch.cat(relative)
-    rmse = (squares / denominator).sqrt()
-    normalized = rmse.tolist()
-    return dict(
-        samples=count,
-        rel_l2=relative.mean(0).tolist(),
-        rel_l2_median=relative.median(0).values.tolist(),
-        rmse=normalized,
-        rmse_scaled=(rmse / torch.tensor(scales, device=device)).tolist(),
-        physical_rmse=[normalized[0], normalized[1] * PRESSURE_SCALE_BAR],
-        physical_units=["saturation fraction", "bar"],
-        relative_l2_pressure_target="offset-normalized pressure",
-    )
+            pred = net(field.to(device), scalar.to(device)).float()
+        if validation:
+            mask = field[:, 1:2].to(device)
+            squares += ((pred - target.to(device)).square() * mask).sum((-2, -1)).sum(0)
+            cells += mask.sum((-2, -1)).sum()
+            continue
+
+        # Local predictions were archived in half precision before scoring.
+        stored = pred.half().cpu().numpy()
+        for j, (case_id, step) in enumerate(zip(case.tolist(), time.tolist(), strict=True)):
+            if case_id != data.cases[len(cases)] or step != len(prediction):
+                raise ValueError("Test samples must be in case order with all 24 times")
+            prediction.append(stored[j])
+            reference.append(target[j].numpy())
+            if len(prediction) == TIMES:
+                metrics = case_metrics(np.stack(reference), np.stack(prediction), field[j, 1].numpy())
+                cases.append(dict(case=case_id, **metrics))
+                prediction.clear()
+                reference.clear()
+    if validation:
+        rmse = (squares / cells).sqrt()
+        return dict(rmse=rmse.tolist(), rmse_scaled=(rmse / torch.as_tensor(scales, device=device)).tolist())
+    if prediction or len(cases) != len(data.cases):
+        raise ValueError("Incomplete CO2 test trajectory")
+    return dict(samples=len(data), prediction_dtype="float16", cases=cases, summary=mean_metrics(cases))
 
 
 def main(argv=None):
-    import argparse
-    from pathlib import Path
-
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", required=True)
     parser.add_argument("--prepared", required=True)
@@ -57,14 +64,18 @@ def main(argv=None):
     args = parser.parse_args(argv)
     torch.set_num_threads(4)
     data = Samples(args.prepared, "test", cases=range(2) if args.smoke else None)
-    if not args.smoke and len(data) != 12000:
+    if not args.smoke and len(data) != TEST_CASES * TIMES:
         raise ValueError("The benchmark test set must contain 500 cases and 24 times")
-    result = evaluate(load(args.checkpoint).to(args.device), data, args.device, args.batch, data.scales, args.workers)
+    net = load(args.checkpoint).to(args.device)
+    result = evaluate(net, data, args.device, args.batch, data.scales, args.workers)
     result.update(
-        checkpoint_sha256=sha(args.checkpoint), stats_sha256=sha(Path(args.prepared) / "stats.json"), smoke=args.smoke
+        model=net.config["kind"],
+        checkpoint_sha256=sha(args.checkpoint),
+        stats_sha256=sha(Path(args.prepared) / "stats.json"),
+        smoke=args.smoke,
     )
     write(args.out, result)
-    print(result)
+    print(result["summary"])
 
 
 if __name__ == "__main__":

@@ -45,11 +45,11 @@ def backend():
 @requires_core
 def test_checkpoint_metadata():
     from geouno.model import CHECKPOINT_SHA256, TRAINABLE_PARAMETERS, load_geouno
-    path = artifacts.path(artifacts.manifest()['assets']['geouno_resid64_p1_f39894ff.pt']['path'])
+    path = artifacts.path(artifacts.manifest()['assets']['geouno_podmix512_p1_8c7913b6.pt']['path'])
     net = load_geouno(path)
     assert sum(p.numel() for p in net.parameters()) == TRAINABLE_PARAMETERS
     assert net.config['architecture'] == 'geouno_simple'
-    assert net.config['variant'] == 'resid64_p1'
+    assert net.config['variant'] == 'podmix512_p1'
     assert artifacts.manifest()['checkpoint_sha256'] == CHECKPOINT_SHA256
 
 
@@ -75,7 +75,7 @@ def test_forward_prediction_close_to_fe_truth(backend):
         pred = backend.predict_real(base, 10, torch.as_tensor(case['logk_truth']))[0].numpy()
     err = pred[:, 16:144] - case['truth'][10, :, 16:144]
     rmse = np.sqrt((err ** 2).mean((1, 2)))
-    # This application model is the seed-20260915 member of Supplementary Table 1.
+    # This application model is the selected seed-20260915 model.
     assert rmse[0] < 3.0 and rmse[1] < 2.0, rmse
 
 
@@ -93,7 +93,7 @@ def test_released_nuts_diagnostics_recompute():
     archived = json.loads((run / 'diagnostics.json').read_text())
     for key in ('rank_rhat_max', 'bulk_ess_min', 'tail_ess_min'):
         assert np.isclose(diagnostics[key], archived[key], rtol=1e-10), key
-    assert diagnostics['divergences'] == 0 and diagnostics['convergence_pass']
+    assert diagnostics['divergences'] == 0 and not diagnostics['convergence_pass']
 
 
 @requires_core

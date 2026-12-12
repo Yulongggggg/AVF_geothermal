@@ -1,0 +1,360 @@
+name,value,sd
+Table 1 / FNO / T_paired_rmse,1.241,0.026
+Table 1 / FNO / P_paired_rmse,0.939,0.042
+Table 1 / FNO / T_relative_l2,0.1252,0.0027
+Table 1 / FNO / P_relative_l2,0.1731,0.0088
+Table 1 / FNO / T_nearwell_rmse,1.813,0.034
+Table 1 / FNO / P_nearwell_rmse,0.970,0.047
+Table 1 / U-FNO / T_paired_rmse,0.528,0.023
+Table 1 / U-FNO / P_paired_rmse,0.536,0.008
+Table 1 / U-FNO / T_relative_l2,0.0511,0.0024
+Table 1 / U-FNO / P_relative_l2,0.0977,0.0032
+Table 1 / U-FNO / T_nearwell_rmse,1.265,0.067
+Table 1 / U-FNO / P_nearwell_rmse,0.543,0.008
+Table 1 / U-Net / T_paired_rmse,0.547,0.005
+Table 1 / U-Net / P_paired_rmse,0.456,0.021
+Table 1 / U-Net / T_relative_l2,0.0537,0.0007
+Table 1 / U-Net / P_relative_l2,0.0840,0.0040
+Table 1 / U-Net / T_nearwell_rmse,1.208,0.010
+Table 1 / U-Net / P_nearwell_rmse,0.463,0.021
+Table 1 / DeepONet / T_paired_rmse,1.726,0.008
+Table 1 / DeepONet / P_paired_rmse,0.621,0.001
+Table 1 / DeepONet / T_relative_l2,0.1725,0.0008
+Table 1 / DeepONet / P_relative_l2,0.1136,0.0006
+Table 1 / DeepONet / T_nearwell_rmse,2.264,0.018
+Table 1 / DeepONet / P_nearwell_rmse,0.619,0.005
+Table 1 / POD-DeepONet / T_paired_rmse,1.727,0.014
+Table 1 / POD-DeepONet / P_paired_rmse,0.754,0.007
+Table 1 / POD-DeepONet / T_relative_l2,0.1719,0.0009
+Table 1 / POD-DeepONet / P_relative_l2,0.1405,0.0007
+Table 1 / POD-DeepONet / T_nearwell_rmse,2.114,0.029
+Table 1 / POD-DeepONet / P_nearwell_rmse,0.767,0.005
+Table 1 / MIONet / T_paired_rmse,1.327,0.034
+Table 1 / MIONet / P_paired_rmse,0.538,0.006
+Table 1 / MIONet / T_relative_l2,0.1342,0.0033
+Table 1 / MIONet / P_relative_l2,0.0983,0.0015
+Table 1 / MIONet / T_nearwell_rmse,2.152,0.013
+Table 1 / MIONet / P_nearwell_rmse,0.533,0.007
+Table 1 / MIONet-FNN / T_paired_rmse,0.942,0.006
+Table 1 / MIONet-FNN / P_paired_rmse,0.500,0.004
+Table 1 / MIONet-FNN / T_relative_l2,0.0950,0.0005
+Table 1 / MIONet-FNN / P_relative_l2,0.0919,0.0010
+Table 1 / MIONet-FNN / T_nearwell_rmse,2.035,0.049
+Table 1 / MIONet-FNN / P_nearwell_rmse,0.505,0.003
+Table 1 / GeoUNO / T_paired_rmse,0.336,0.004
+Table 1 / GeoUNO / P_paired_rmse,0.432,0.003
+Table 1 / GeoUNO / T_relative_l2,0.0317,0.0004
+Table 1 / GeoUNO / P_relative_l2,0.0780,0.0006
+Table 1 / GeoUNO / T_nearwell_rmse,1.081,0.008
+Table 1 / GeoUNO / P_nearwell_rmse,0.430,0.003
+Table S3 / FNO / trajectory / T_paired_rmse,1.241,0.026
+Table S3 / FNO / trajectory / P_paired_rmse,0.939,0.042
+Table S3 / FNO / trajectory / T_mean_field_rmse,1.028,0.021
+Table S3 / FNO / trajectory / P_mean_field_rmse,0.772,0.035
+Table S3 / FNO / trajectory / T_relative_l2,0.1252,0.0027
+Table S3 / FNO / trajectory / P_relative_l2,0.1731,0.0088
+Table S3 / FNO / trajectory / T_mean_relative_l2,0.1042,0.0022
+Table S3 / FNO / trajectory / P_mean_relative_l2,0.2326,0.0103
+Table S3 / FNO / 10y / T_paired_rmse,2.988,0.063
+Table S3 / FNO / 10y / P_paired_rmse,1.332,0.064
+Table S3 / FNO / 10y / T_mean_field_rmse,2.397,0.052
+Table S3 / FNO / 10y / P_mean_field_rmse,1.094,0.053
+Table S3 / FNO / 10y / T_relative_l2,0.1369,0.0030
+Table S3 / FNO / 10y / P_relative_l2,0.1863,0.0107
+Table S3 / FNO / 10y / T_mean_relative_l2,0.1118,0.0025
+Table S3 / FNO / 10y / P_mean_relative_l2,0.2838,0.0147
+Table S3 / U-FNO / trajectory / T_paired_rmse,0.528,0.023
+Table S3 / U-FNO / trajectory / P_paired_rmse,0.536,0.008
+Table S3 / U-FNO / trajectory / T_mean_field_rmse,0.430,0.021
+Table S3 / U-FNO / trajectory / P_mean_field_rmse,0.448,0.006
+Table S3 / U-FNO / trajectory / T_relative_l2,0.0511,0.0024
+Table S3 / U-FNO / trajectory / P_relative_l2,0.0977,0.0032
+Table S3 / U-FNO / trajectory / T_mean_relative_l2,0.0414,0.0021
+Table S3 / U-FNO / trajectory / P_mean_relative_l2,0.1392,0.0062
+Table S3 / U-FNO / 10y / T_paired_rmse,1.200,0.061
+Table S3 / U-FNO / 10y / P_paired_rmse,0.750,0.008
+Table S3 / U-FNO / 10y / T_mean_field_rmse,0.915,0.053
+Table S3 / U-FNO / 10y / P_mean_field_rmse,0.620,0.007
+Table S3 / U-FNO / 10y / T_relative_l2,0.0550,0.0027
+Table S3 / U-FNO / 10y / P_relative_l2,0.1011,0.0031
+Table S3 / U-FNO / 10y / T_mean_relative_l2,0.0427,0.0023
+Table S3 / U-FNO / 10y / P_mean_relative_l2,0.1675,0.0068
+Table S3 / U-Net / trajectory / T_paired_rmse,0.547,0.005
+Table S3 / U-Net / trajectory / P_paired_rmse,0.456,0.021
+Table S3 / U-Net / trajectory / T_mean_field_rmse,0.442,0.004
+Table S3 / U-Net / trajectory / P_mean_field_rmse,0.376,0.015
+Table S3 / U-Net / trajectory / T_relative_l2,0.0537,0.0007
+Table S3 / U-Net / trajectory / P_relative_l2,0.0840,0.0040
+Table S3 / U-Net / trajectory / T_mean_relative_l2,0.0432,0.0006
+Table S3 / U-Net / trajectory / P_mean_relative_l2,0.1174,0.0056
+Table S3 / U-Net / 10y / T_paired_rmse,1.314,0.017
+Table S3 / U-Net / 10y / P_paired_rmse,0.652,0.039
+Table S3 / U-Net / 10y / T_mean_field_rmse,1.004,0.015
+Table S3 / U-Net / 10y / P_mean_field_rmse,0.533,0.032
+Table S3 / U-Net / 10y / T_relative_l2,0.0600,0.0008
+Table S3 / U-Net / 10y / P_relative_l2,0.0882,0.0060
+Table S3 / U-Net / 10y / T_mean_relative_l2,0.0467,0.0007
+Table S3 / U-Net / 10y / P_mean_relative_l2,0.1414,0.0133
+Table S3 / DeepONet / trajectory / T_paired_rmse,1.726,0.008
+Table S3 / DeepONet / trajectory / P_paired_rmse,0.621,0.001
+Table S3 / DeepONet / trajectory / T_mean_field_rmse,1.481,0.008
+Table S3 / DeepONet / trajectory / P_mean_field_rmse,0.515,0.005
+Table S3 / DeepONet / trajectory / T_relative_l2,0.1725,0.0008
+Table S3 / DeepONet / trajectory / P_relative_l2,0.1136,0.0006
+Table S3 / DeepONet / trajectory / T_mean_relative_l2,0.1488,0.0008
+Table S3 / DeepONet / trajectory / P_mean_relative_l2,0.1576,0.0014
+Table S3 / DeepONet / 10y / T_paired_rmse,4.131,0.015
+Table S3 / DeepONet / 10y / P_paired_rmse,0.872,0.005
+Table S3 / DeepONet / 10y / T_mean_field_rmse,3.444,0.015
+Table S3 / DeepONet / 10y / P_mean_field_rmse,0.716,0.008
+Table S3 / DeepONet / 10y / T_relative_l2,0.1892,0.0006
+Table S3 / DeepONet / 10y / P_relative_l2,0.1197,0.0011
+Table S3 / DeepONet / 10y / T_mean_relative_l2,0.1606,0.0007
+Table S3 / DeepONet / 10y / P_mean_relative_l2,0.1827,0.0040
+Table S3 / POD-DeepONet / trajectory / T_paired_rmse,1.727,0.014
+Table S3 / POD-DeepONet / trajectory / P_paired_rmse,0.754,0.007
+Table S3 / POD-DeepONet / trajectory / T_mean_field_rmse,1.427,0.015
+Table S3 / POD-DeepONet / trajectory / P_mean_field_rmse,0.614,0.009
+Table S3 / POD-DeepONet / trajectory / T_relative_l2,0.1719,0.0009
+Table S3 / POD-DeepONet / trajectory / P_relative_l2,0.1405,0.0007
+Table S3 / POD-DeepONet / trajectory / T_mean_relative_l2,0.1434,0.0011
+Table S3 / POD-DeepONet / trajectory / P_mean_relative_l2,0.1846,0.0035
+Table S3 / POD-DeepONet / 10y / T_paired_rmse,4.153,0.005
+Table S3 / POD-DeepONet / 10y / P_paired_rmse,1.085,0.005
+Table S3 / POD-DeepONet / 10y / T_mean_field_rmse,3.378,0.011
+Table S3 / POD-DeepONet / 10y / P_mean_field_rmse,0.876,0.013
+Table S3 / POD-DeepONet / 10y / T_relative_l2,0.1904,0.0003
+Table S3 / POD-DeepONet / 10y / P_relative_l2,0.1516,0.0013
+Table S3 / POD-DeepONet / 10y / T_mean_relative_l2,0.1576,0.0006
+Table S3 / POD-DeepONet / 10y / P_mean_relative_l2,0.2183,0.0077
+Table S3 / MIONet / trajectory / T_paired_rmse,1.327,0.034
+Table S3 / MIONet / trajectory / P_paired_rmse,0.538,0.006
+Table S3 / MIONet / trajectory / T_mean_field_rmse,1.137,0.031
+Table S3 / MIONet / trajectory / P_mean_field_rmse,0.443,0.006
+Table S3 / MIONet / trajectory / T_relative_l2,0.1342,0.0033
+Table S3 / MIONet / trajectory / P_relative_l2,0.0983,0.0015
+Table S3 / MIONet / trajectory / T_mean_relative_l2,0.1157,0.0031
+Table S3 / MIONet / trajectory / P_mean_relative_l2,0.1326,0.0022
+Table S3 / MIONet / 10y / T_paired_rmse,3.222,0.075
+Table S3 / MIONet / 10y / P_paired_rmse,0.749,0.011
+Table S3 / MIONet / 10y / T_mean_field_rmse,2.680,0.068
+Table S3 / MIONet / 10y / P_mean_field_rmse,0.607,0.012
+Table S3 / MIONet / 10y / T_relative_l2,0.1477,0.0035
+Table S3 / MIONet / 10y / P_relative_l2,0.1019,0.0026
+Table S3 / MIONet / 10y / T_mean_relative_l2,0.1252,0.0032
+Table S3 / MIONet / 10y / P_mean_relative_l2,0.1534,0.0103
+Table S3 / MIONet-FNN / trajectory / T_paired_rmse,0.942,0.006
+Table S3 / MIONet-FNN / trajectory / P_paired_rmse,0.500,0.004
+Table S3 / MIONet-FNN / trajectory / T_mean_field_rmse,0.799,0.005
+Table S3 / MIONet-FNN / trajectory / P_mean_field_rmse,0.410,0.004
+Table S3 / MIONet-FNN / trajectory / T_relative_l2,0.0950,0.0005
+Table S3 / MIONet-FNN / trajectory / P_relative_l2,0.0919,0.0010
+Table S3 / MIONet-FNN / trajectory / T_mean_relative_l2,0.0809,0.0005
+Table S3 / MIONet-FNN / trajectory / P_mean_relative_l2,0.1253,0.0034
+Table S3 / MIONet-FNN / 10y / T_paired_rmse,2.297,0.004
+Table S3 / MIONet-FNN / 10y / P_paired_rmse,0.710,0.007
+Table S3 / MIONet-FNN / 10y / T_mean_field_rmse,1.887,0.006
+Table S3 / MIONet-FNN / 10y / P_mean_field_rmse,0.574,0.011
+Table S3 / MIONet-FNN / 10y / T_relative_l2,0.1052,0.0001
+Table S3 / MIONet-FNN / 10y / P_relative_l2,0.0967,0.0009
+Table S3 / MIONet-FNN / 10y / T_mean_relative_l2,0.0880,0.0002
+Table S3 / MIONet-FNN / 10y / P_mean_relative_l2,0.1437,0.0056
+Table S3 / GeoUNO / trajectory / T_paired_rmse,0.336,0.004
+Table S3 / GeoUNO / trajectory / P_paired_rmse,0.432,0.003
+Table S3 / GeoUNO / trajectory / T_mean_field_rmse,0.280,0.004
+Table S3 / GeoUNO / trajectory / P_mean_field_rmse,0.358,0.004
+Table S3 / GeoUNO / trajectory / T_relative_l2,0.0317,0.0004
+Table S3 / GeoUNO / trajectory / P_relative_l2,0.0780,0.0006
+Table S3 / GeoUNO / trajectory / T_mean_relative_l2,0.0261,0.0004
+Table S3 / GeoUNO / trajectory / P_mean_relative_l2,0.1101,0.0019
+Table S3 / GeoUNO / 10y / T_paired_rmse,0.744,0.008
+Table S3 / GeoUNO / 10y / P_paired_rmse,0.601,0.007
+Table S3 / GeoUNO / 10y / T_mean_field_rmse,0.572,0.009
+Table S3 / GeoUNO / 10y / P_mean_field_rmse,0.491,0.008
+Table S3 / GeoUNO / 10y / T_relative_l2,0.0340,0.0004
+Table S3 / GeoUNO / 10y / P_relative_l2,0.0796,0.0008
+Table S3 / GeoUNO / 10y / T_mean_relative_l2,0.0267,0.0004
+Table S3 / GeoUNO / 10y / P_mean_relative_l2,0.1234,0.0039
+Table S4 / GeoUNO / trajectory field W1 / T,0.156,
+Table S4 / GeoUNO / trajectory field W1 / P,0.371,
+Table S4 / GeoUNO / 10y field W1 / T,0.375,
+Table S4 / GeoUNO / 10y field W1 / P,0.518,
+Table S4 / GeoUNO / 10y well W1 / T,0.876,
+Table S4 / GeoUNO / 10y well W1 / P,0.329,
+Table S4 / GeoUNO / trajectory well P90 RMSE / T,0.805,
+Table S4 / GeoUNO / trajectory well P90 RMSE / P,0.830,
+Table S5 / FNO / trajectory / P_tail_rmse,1.730,0.061
+Table S5 / FNO / trajectory / inj_P90_rmse,1.756,0.100
+Table S5 / FNO / trajectory / prod_P90_rmse,1.930,0.038
+Table S5 / FNO / 10y / P_tail_rmse,2.680,0.134
+Table S5 / FNO / 10y / inj_P90_rmse,2.524,0.160
+Table S5 / FNO / 10y / prod_P90_rmse,2.504,0.072
+Table S5 / U-FNO / trajectory / P_tail_rmse,1.118,0.013
+Table S5 / U-FNO / trajectory / inj_P90_rmse,1.040,0.028
+Table S5 / U-FNO / trajectory / prod_P90_rmse,1.386,0.025
+Table S5 / U-FNO / 10y / P_tail_rmse,1.658,0.046
+Table S5 / U-FNO / 10y / inj_P90_rmse,1.466,0.045
+Table S5 / U-FNO / 10y / prod_P90_rmse,1.771,0.016
+Table S5 / U-Net / trajectory / P_tail_rmse,0.986,0.065
+Table S5 / U-Net / trajectory / inj_P90_rmse,0.908,0.067
+Table S5 / U-Net / trajectory / prod_P90_rmse,1.162,0.066
+Table S5 / U-Net / 10y / P_tail_rmse,1.493,0.112
+Table S5 / U-Net / 10y / inj_P90_rmse,1.308,0.108
+Table S5 / U-Net / 10y / prod_P90_rmse,1.608,0.092
+Table S5 / DeepONet / trajectory / P_tail_rmse,1.208,0.007
+Table S5 / DeepONet / trajectory / inj_P90_rmse,1.162,0.019
+Table S5 / DeepONet / trajectory / prod_P90_rmse,4.112,0.035
+Table S5 / DeepONet / 10y / P_tail_rmse,1.844,0.021
+Table S5 / DeepONet / 10y / inj_P90_rmse,1.651,0.039
+Table S5 / DeepONet / 10y / prod_P90_rmse,4.745,0.083
+Table S5 / POD-DeepONet / trajectory / P_tail_rmse,1.372,0.033
+Table S5 / POD-DeepONet / trajectory / inj_P90_rmse,1.308,0.030
+Table S5 / POD-DeepONet / trajectory / prod_P90_rmse,2.640,0.060
+Table S5 / POD-DeepONet / 10y / P_tail_rmse,2.205,0.036
+Table S5 / POD-DeepONet / 10y / inj_P90_rmse,1.928,0.037
+Table S5 / POD-DeepONet / 10y / prod_P90_rmse,2.967,0.091
+Table S5 / MIONet / trajectory / P_tail_rmse,1.067,0.020
+Table S5 / MIONet / trajectory / inj_P90_rmse,0.967,0.023
+Table S5 / MIONet / trajectory / prod_P90_rmse,3.890,0.032
+Table S5 / MIONet / 10y / P_tail_rmse,1.647,0.046
+Table S5 / MIONet / 10y / inj_P90_rmse,1.388,0.028
+Table S5 / MIONet / 10y / prod_P90_rmse,4.404,0.037
+Table S5 / MIONet-FNN / trajectory / P_tail_rmse,1.010,0.047
+Table S5 / MIONet-FNN / trajectory / inj_P90_rmse,0.921,0.019
+Table S5 / MIONet-FNN / trajectory / prod_P90_rmse,1.397,0.091
+Table S5 / MIONet-FNN / 10y / P_tail_rmse,1.563,0.056
+Table S5 / MIONet-FNN / 10y / inj_P90_rmse,1.344,0.010
+Table S5 / MIONet-FNN / 10y / prod_P90_rmse,1.709,0.064
+Table S5 / GeoUNO / trajectory / P_tail_rmse,0.939,0.008
+Table S5 / GeoUNO / trajectory / inj_P90_rmse,0.837,0.012
+Table S5 / GeoUNO / trajectory / prod_P90_rmse,1.513,0.031
+Table S5 / GeoUNO / 10y / P_tail_rmse,1.401,0.019
+Table S5 / GeoUNO / 10y / inj_P90_rmse,1.190,0.016
+Table S5 / GeoUNO / 10y / prod_P90_rmse,1.836,0.022
+Table S6 / seconds / FE,380.2,47.2
+Table S6 / seconds / GeoUNO,0.01246,0.00014
+Table S6 / median seconds / FE,386.4,
+Table S6 / median seconds / GeoUNO,0.01242,
+Table S6 / total seconds / FE,41063.3,
+Table S6 / total seconds / GeoUNO,1.345,
+Table S6 / aggregate time ratio,30521,
+Table S15 / GeoUNO / test99 / 20260915 / trajectory / T_paired_rmse,0.372,
+Table S15 / GeoUNO / test99 / 20260915 / trajectory / P_paired_rmse,0.435,
+Table S15 / GeoUNO / test99 / 20260915 / 10y / T_paired_rmse,0.839,
+Table S15 / GeoUNO / test99 / 20260915 / 10y / P_paired_rmse,0.612,
+Table S15 / GeoUNO / test99 / 20260916 / trajectory / T_paired_rmse,0.373,
+Table S15 / GeoUNO / test99 / 20260916 / trajectory / P_paired_rmse,0.439,
+Table S15 / GeoUNO / test99 / 20260916 / 10y / T_paired_rmse,0.845,
+Table S15 / GeoUNO / test99 / 20260916 / 10y / P_paired_rmse,0.612,
+Table S15 / GeoUNO / test99 / 20260917 / trajectory / T_paired_rmse,0.375,
+Table S15 / GeoUNO / test99 / 20260917 / trajectory / P_paired_rmse,0.436,
+Table S15 / GeoUNO / test99 / 20260917 / 10y / T_paired_rmse,0.834,
+Table S15 / GeoUNO / test99 / 20260917 / 10y / P_paired_rmse,0.617,
+Table S15 / GeoUNO / test99 / summary / trajectory / T_paired_rmse,0.374,0.002
+Table S15 / GeoUNO / test99 / summary / trajectory / P_paired_rmse,0.437,0.002
+Table S15 / GeoUNO / test99 / summary / 10y / T_paired_rmse,0.839,0.006
+Table S15 / GeoUNO / test99 / summary / 10y / P_paired_rmse,0.614,0.003
+Table S15 / GeoUNO / validation198 / 20260915 / trajectory / T_paired_rmse,0.334,
+Table S15 / GeoUNO / validation198 / 20260915 / trajectory / P_paired_rmse,0.406,
+Table S15 / GeoUNO / validation198 / 20260915 / 10y / T_paired_rmse,0.738,
+Table S15 / GeoUNO / validation198 / 20260915 / 10y / P_paired_rmse,0.568,
+Table S15 / GeoUNO / validation198 / 20260916 / trajectory / T_paired_rmse,0.332,
+Table S15 / GeoUNO / validation198 / 20260916 / trajectory / P_paired_rmse,0.401,
+Table S15 / GeoUNO / validation198 / 20260916 / 10y / T_paired_rmse,0.731,
+Table S15 / GeoUNO / validation198 / 20260916 / 10y / P_paired_rmse,0.569,
+Table S15 / GeoUNO / validation198 / 20260917 / trajectory / T_paired_rmse,0.327,
+Table S15 / GeoUNO / validation198 / 20260917 / trajectory / P_paired_rmse,0.403,
+Table S15 / GeoUNO / validation198 / 20260917 / 10y / T_paired_rmse,0.720,
+Table S15 / GeoUNO / validation198 / 20260917 / 10y / P_paired_rmse,0.566,
+Table S15 / GeoUNO / validation198 / summary / trajectory / T_paired_rmse,0.331,0.003
+Table S15 / GeoUNO / validation198 / summary / trajectory / P_paired_rmse,0.403,0.002
+Table S15 / GeoUNO / validation198 / summary / 10y / T_paired_rmse,0.729,0.009
+Table S15 / GeoUNO / validation198 / summary / 10y / P_paired_rmse,0.568,0.002
+Table S15 / GeoUNO / test198 / 20260915 / trajectory / T_paired_rmse,0.339,
+Table S15 / GeoUNO / test198 / 20260915 / trajectory / P_paired_rmse,0.433,
+Table S15 / GeoUNO / test198 / 20260915 / 10y / T_paired_rmse,0.750,
+Table S15 / GeoUNO / test198 / 20260915 / 10y / P_paired_rmse,0.606,
+Table S15 / GeoUNO / test198 / 20260916 / trajectory / T_paired_rmse,0.338,
+Table S15 / GeoUNO / test198 / 20260916 / trajectory / P_paired_rmse,0.429,
+Table S15 / GeoUNO / test198 / 20260916 / 10y / T_paired_rmse,0.745,
+Table S15 / GeoUNO / test198 / 20260916 / 10y / P_paired_rmse,0.593,
+Table S15 / GeoUNO / test198 / 20260917 / trajectory / T_paired_rmse,0.332,
+Table S15 / GeoUNO / test198 / 20260917 / trajectory / P_paired_rmse,0.435,
+Table S15 / GeoUNO / test198 / 20260917 / 10y / T_paired_rmse,0.735,
+Table S15 / GeoUNO / test198 / 20260917 / 10y / P_paired_rmse,0.605,
+Table S15 / GeoUNO / test198 / summary / trajectory / T_paired_rmse,0.336,0.004
+Table S15 / GeoUNO / test198 / summary / trajectory / P_paired_rmse,0.432,0.003
+Table S15 / GeoUNO / test198 / summary / 10y / T_paired_rmse,0.744,0.008
+Table S15 / GeoUNO / test198 / summary / 10y / P_paired_rmse,0.601,0.007
+Table S16 / FNO / parameters (M),3.15,
+Table S16 / FNO / trajectory / T_paired_rmse,1.241,0.026
+Table S16 / FNO / trajectory / P_paired_rmse,0.939,0.042
+Table S16 / FNO / 10y / T_paired_rmse,2.988,0.063
+Table S16 / FNO / 10y / P_paired_rmse,1.332,0.064
+Table S16 / FNO / trajectory / T_relative_l2,0.1252,0.0027
+Table S16 / FNO / trajectory / P_relative_l2,0.1731,0.0088
+Table S16 / FNO / 10y / T_relative_l2,0.1369,0.0030
+Table S16 / FNO / 10y / P_relative_l2,0.1863,0.0107
+Table S16 / U-FNO / parameters (M),3.94,
+Table S16 / U-FNO / trajectory / T_paired_rmse,0.528,0.023
+Table S16 / U-FNO / trajectory / P_paired_rmse,0.536,0.008
+Table S16 / U-FNO / 10y / T_paired_rmse,1.200,0.061
+Table S16 / U-FNO / 10y / P_paired_rmse,0.750,0.008
+Table S16 / U-FNO / trajectory / T_relative_l2,0.0511,0.0024
+Table S16 / U-FNO / trajectory / P_relative_l2,0.0977,0.0032
+Table S16 / U-FNO / 10y / T_relative_l2,0.0550,0.0027
+Table S16 / U-FNO / 10y / P_relative_l2,0.1011,0.0031
+Table S16 / U-Net / parameters (M),1.55,
+Table S16 / U-Net / trajectory / T_paired_rmse,0.547,0.005
+Table S16 / U-Net / trajectory / P_paired_rmse,0.456,0.021
+Table S16 / U-Net / 10y / T_paired_rmse,1.314,0.017
+Table S16 / U-Net / 10y / P_paired_rmse,0.652,0.039
+Table S16 / U-Net / trajectory / T_relative_l2,0.0537,0.0007
+Table S16 / U-Net / trajectory / P_relative_l2,0.0840,0.0040
+Table S16 / U-Net / 10y / T_relative_l2,0.0600,0.0008
+Table S16 / U-Net / 10y / P_relative_l2,0.0882,0.0060
+Table S16 / DeepONet / parameters (M),1.75,
+Table S16 / DeepONet / trajectory / T_paired_rmse,1.726,0.008
+Table S16 / DeepONet / trajectory / P_paired_rmse,0.621,0.001
+Table S16 / DeepONet / 10y / T_paired_rmse,4.131,0.015
+Table S16 / DeepONet / 10y / P_paired_rmse,0.872,0.005
+Table S16 / DeepONet / trajectory / T_relative_l2,0.1725,0.0008
+Table S16 / DeepONet / trajectory / P_relative_l2,0.1136,0.0006
+Table S16 / DeepONet / 10y / T_relative_l2,0.1892,0.0006
+Table S16 / DeepONet / 10y / P_relative_l2,0.1197,0.0011
+Table S16 / POD-DeepONet / parameters (M),141.92,
+Table S16 / POD-DeepONet / trajectory / T_paired_rmse,1.727,0.014
+Table S16 / POD-DeepONet / trajectory / P_paired_rmse,0.754,0.007
+Table S16 / POD-DeepONet / 10y / T_paired_rmse,4.153,0.005
+Table S16 / POD-DeepONet / 10y / P_paired_rmse,1.085,0.005
+Table S16 / POD-DeepONet / trajectory / T_relative_l2,0.1719,0.0009
+Table S16 / POD-DeepONet / trajectory / P_relative_l2,0.1405,0.0007
+Table S16 / POD-DeepONet / 10y / T_relative_l2,0.1904,0.0003
+Table S16 / POD-DeepONet / 10y / P_relative_l2,0.1516,0.0013
+Table S16 / MIONet / parameters (M),30.81,
+Table S16 / MIONet / trajectory / T_paired_rmse,1.327,0.034
+Table S16 / MIONet / trajectory / P_paired_rmse,0.538,0.006
+Table S16 / MIONet / 10y / T_paired_rmse,3.222,0.075
+Table S16 / MIONet / 10y / P_paired_rmse,0.749,0.011
+Table S16 / MIONet / trajectory / T_relative_l2,0.1342,0.0033
+Table S16 / MIONet / trajectory / P_relative_l2,0.0983,0.0015
+Table S16 / MIONet / 10y / T_relative_l2,0.1477,0.0035
+Table S16 / MIONet / 10y / P_relative_l2,0.1019,0.0026
+Table S16 / MIONet-FNN / parameters (M),32.39,
+Table S16 / MIONet-FNN / trajectory / T_paired_rmse,0.942,0.006
+Table S16 / MIONet-FNN / trajectory / P_paired_rmse,0.500,0.004
+Table S16 / MIONet-FNN / 10y / T_paired_rmse,2.297,0.004
+Table S16 / MIONet-FNN / 10y / P_paired_rmse,0.710,0.007
+Table S16 / MIONet-FNN / trajectory / T_relative_l2,0.0950,0.0005
+Table S16 / MIONet-FNN / trajectory / P_relative_l2,0.0919,0.0010
+Table S16 / MIONet-FNN / 10y / T_relative_l2,0.1052,0.0001
+Table S16 / MIONet-FNN / 10y / P_relative_l2,0.0967,0.0009
+Table S16 / GeoUNO / parameters (M),3.47,
+Table S16 / GeoUNO / trajectory / T_paired_rmse,0.336,0.004
+Table S16 / GeoUNO / trajectory / P_paired_rmse,0.432,0.003
+Table S16 / GeoUNO / 10y / T_paired_rmse,0.744,0.008
+Table S16 / GeoUNO / 10y / P_paired_rmse,0.601,0.007
+Table S16 / GeoUNO / trajectory / T_relative_l2,0.0317,0.0004
+Table S16 / GeoUNO / trajectory / P_relative_l2,0.0780,0.0006
+Table S16 / GeoUNO / 10y / T_relative_l2,0.0340,0.0004
+Table S16 / GeoUNO / 10y / P_relative_l2,0.0796,0.0008

@@ -1,55 +1,75 @@
-"""Simplified GeoUNO candidates (see common.py). Inner products use <f,g> = N^-1 sum_i f_i g_i on the 160x128 grid;
-the POD functions are orthonormal under it, the learned functions are centred and unit-normalised but not orthogonal.
-Output: u = b + s [ mu + sum_r a_r psi_r + sum_k c_k phi_k ]. No correction MLP; FiLM kept; P0 removed.
-This file is a superset of simple_geouno_20261015/model.py: resid64 / joint64 / chan64 behave exactly as there.
-  *_p1   the 12 parameter-free near-well permeability statistics (P1) are appended to the pressure-level input
-  resid64g*  the learned-function coefficients are multiplied by a gain (2 x 64) initialised at zero
+"""The 512-mode GeoUNO used for both fields in the geothermal experiments.
+
+Each decoder produces 32 feature maps. Mode-specific weights combine their
+projections onto a training-fitted spatial basis. No coordinate network is
+retained. Inference at arbitrary points uses bilinear interpolation.
 """
 
 import torch
 from torch import nn
 from torch.nn import functional as F
+
 from .geouno import GeoUNOBasisHead
 from .direct import DirectFieldOperator
 
-RIDGE = 1e-6
-VARIANTS = ("resid64", "joint64", "chan64", "resid64_p1", "resid64g_p1")
+
+def podmix_readout(maps, pod, weight, bias):
+    """maps: B x C x N decoder feature maps of one field (fp32); pod: R x N; weight: R x C; bias: R.
+    c_r = sum_k weight[r, k] <maps_k - mean(maps_k), pod_r> + bias[r], with <f, g> = N^-1 sum_i f_i g_i."""
+    centred = maps - maps.mean(-1, keepdim=True)
+    z = torch.einsum("bkn,rn->brk", centred, pod) / maps.shape[-1]  # B, R, C
+    return (z * weight[None]).sum(-1) + bias[None]  # B, R
 
 
-def spd_solve(G, rhs):
-    """Solve (G + ridge I) x = rhs in float64. G: (2, k, k); rhs: (B, 2, k)."""
-    k = G.shape[-1]
-    A = (G + RIDGE * torch.eye(k, device=G.device, dtype=G.dtype)).double()
-    return (
-        torch.linalg.solve(A[None].expand(len(rhs), -1, -1, -1), rhs.double().unsqueeze(-1)).squeeze(-1).to(rhs.dtype)
-    )
+def podmix_bias(pod, mean_function):
+    """-<mu, phi_r> per field: makes the shared-weight initialisation equal to the projection of (h - mean(h) - mu)."""
+    pod, mu = pod.flatten(2), mean_function.flatten(2)[:, 0]  # 2, R, N and 2, N
+    return -torch.einsum("cn,crn->cr", mu, pod) / pod.shape[-1]
 
 
 class FinalGeoUNO(GeoUNOBasisHead):
-    def __init__(self, scales, pressure_residual_scale, variant="resid64_p1", pod_rank=1024, learned_rank=64, width=32):
-        assert variant in VARIANTS
-        super().__init__(scales, pressure_residual_scale, pod_rank=pod_rank, learned_rank=learned_rank, width=width)
+    """GeoUNO with 512 fixed POD modes per field and separate scalar levels."""
+
+    def __init__(self, scales, pressure_residual_scale, variant="podmix512_p1", pod_rank=512, learned_rank=0, width=32):
+        if variant != "podmix512_p1" or (pod_rank, learned_rank) not in {(512, 0), (1024, 64)}:
+            raise ValueError("Expected podmix512_p1 with 512 fixed modes per field")
+        # Mirror the original experiment's constructor order to reproduce seeded
+        # parameter draws. The training checkpoint recorded the parent dimensions.
+        super().__init__(scales, pressure_residual_scale, pod_rank=1024, learned_rank=64, width=width)
         self.variant = variant
-        self.method = variant.split("_")[0].replace("resid64g", "resid64")  # resid64 / joint64 / chan64
-        self.well_inputs = variant.endswith("_p1")
-        self.config.update(architecture="geouno_simple", variant=variant)
-        del self.coefficient_delta, self.geology_readout  # no correction MLP, no P0
+        self.config.update(architecture="geouno_simple", variant=variant, pod_rank=512, learned_rank=0)
+        del self.coefficient_delta, self.geology_readout, self.trunk
         self.level_head = nn.Sequential(
-            nn.Linear(192 + 192 + 256 + 5 + (12 if self.well_inputs else 0), 256),
-            nn.GELU(),
-            nn.Linear(256, 128),
-            nn.GELU(),
-            nn.Linear(128, 1),
+            nn.Linear(192 + 192 + 256 + 5 + 12, 256), nn.GELU(), nn.Linear(256, 128), nn.GELU(), nn.Linear(128, 1)
         )
-        if variant.startswith("resid64g"):
-            self.learned_gain = nn.Parameter(torch.zeros(2, learned_rank))
-        if variant == "chan64":
-            self.temperature_head = nn.Conv2d(self.temperature_head.in_channels, 1 + learned_rank, 1)
-            self.pressure_head = nn.Conv2d(self.pressure_head.in_channels, 1 + learned_rank, 1)
+        self.pod = self.pod[:, :512].clone()
+        heads = torch.stack(
+            [self.temperature_head.weight.detach().flatten(), self.pressure_head.weight.detach().flatten()]
+        )
+        self.mode_weight = nn.Parameter(heads[:, None, :].repeat(1, 512, 1).clone())
+        self.mode_bias = nn.Parameter(torch.zeros(2, 512))
+        del self.pressure_head
+
+    @torch.no_grad()
+    def initialize_pod(self, path):
+        bank = torch.load(path, map_location="cpu", weights_only=True)
+        if bank.get("split") != "train" or bank["basis"].shape[1] < 512:
+            raise ValueError("A training-only POD bank with at least 512 modes is required")
+        self.pod.copy_(bank["basis"][:, :512].reshape_as(self.pod))
+        self.mean_function.copy_(bank["mean"].reshape_as(self.mean_function))
+        self.mode_bias.copy_(podmix_bias(self.pod, self.mean_function))
+
+    def basis(self, query=None):
+        if query is None:  # POD functions only
+            return self.pod.flatten(2), self.mean_function.flatten(2).squeeze(1)
+        grid = query.reshape(1, 1, -1, 2).expand(2, -1, -1, -1)  # same interpolation as the parent class
+        pod = F.grid_sample(self.pod, grid, align_corners=True, mode="bilinear").squeeze(2)
+        mean = F.grid_sample(self.mean_function, grid, align_corners=True, mode="bilinear").squeeze(2).squeeze(1)
+        return pod, mean
 
     def forward(self, field, scalar, query=None, return_parts=False):
         self.branch_chunk = 10**9  # no gradient checkpointing
-        if not self.training:
+        if not self.training or query is not None or return_parts:
             return super().forward(field, scalar, query, return_parts)
         coeff, level = self.branch(field, scalar)
         with torch.autocast(field.device.type, enabled=False):
@@ -74,40 +94,20 @@ class FinalGeoUNO(GeoUNOBasisHead):
         ht = self.decode(h, skips, condition, self.temperature_decoder)
         hp = self.decode(h, skips, condition, self.pressure_decoder)
         with torch.autocast(field.device.type, enabled=False):
-            if self.well_inputs:  # P1: 12 near-well statistics
-                features = torch.cat((features.float(), DirectFieldOperator.well_features(field)), 1)
-            mt, mp = self.temperature_head(ht.float()), self.pressure_head(hp.float())  # B, 1(+L), H, W
-            raw = torch.cat((mt[:, :1], mp[:, :1]), 1).flatten(2)  # B, 2, N
-            raw_mean = raw.mean(-1, keepdim=True)
-            hc = raw - raw_mean - self.mean_function.flatten(2).squeeze(1)[None]  # centred decoder maps
+            features = torch.cat((features.float(), DirectFieldOperator.well_features(field)), 1)
             pod = self.pod.flatten(2)
-            n = raw.shape[-1]
-            a = torch.einsum("bcn,crn->bcr", hc, pod) / n  # POD coefficients
-            phi = self.basis(None)[0][:, -self.config["learned_rank"] :]  # 2, L, N
-            if self.method == "chan64":  # C: dedicated decoder channels
-                g = torch.stack((mt[:, 1:], mp[:, 1:]), 1).flatten(3)  # B, 2, L, N
-                c = (g * phi[None]).sum(-1) / n
-            else:
-                Gff = torch.einsum("ckn,cjn->ckj", phi, phi) / n  # 2, L, L
-                if self.method == "resid64":  # A: residual projection
-                    r = hc - torch.einsum("bcr,crn->bcn", a, pod)
-                    c = spd_solve(Gff, torch.einsum("bcn,ckn->bck", r, phi) / n)
-                else:  # B: joint least squares
-                    Gpf = torch.einsum("crn,ckn->crk", pod, phi) / n  # 2, R, L
-                    S = Gff - torch.einsum("crk,crj->ckj", Gpf, Gpf)  # Schur complement
-                    rhs = torch.einsum("bcn,ckn->bck", hc, phi) / n - torch.einsum("bcr,crk->bck", a, Gpf)
-                    c = spd_solve(S, rhs)
-                    a = a - torch.einsum("crk,bck->bcr", Gpf, c)
-            if hasattr(self, "learned_gain"):
-                c = c * self.learned_gain[None]
-            levels = torch.cat((raw_mean[:, 0], self.level_head(features.float())), 1)
-        return torch.cat((a, c), -1), levels
+            coeff = torch.stack(
+                [
+                    podmix_readout(m.float().flatten(2), pod[ch], self.mode_weight[ch], self.mode_bias[ch])
+                    for ch, m in enumerate((ht, hp))
+                ],
+                1,
+            )
+            level_t = self.temperature_head(ht.float().mean((-2, -1), keepdim=True)).flatten(1)
+            return coeff, torch.cat((level_t, self.level_head(features.float())), 1)
 
 
 def load(path):
-    ck = torch.load(path, map_location="cpu", weights_only=False)
-    cfg = ck["model_config"].copy()
-    assert cfg.pop("architecture") == "geouno_simple"
-    net = FinalGeoUNO(**cfg)
-    net.load_state_dict(ck["model"], strict=True)
-    return net.eval()
+    from .geouno import build_from_checkpoint
+
+    return build_from_checkpoint(torch.load(path, map_location="cpu", weights_only=True))

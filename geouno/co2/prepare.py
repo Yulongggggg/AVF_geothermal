@@ -101,43 +101,6 @@ def stats_and_pod(rank=1024, snapshots_per_case=2):
     return stats
 
 
-def bank_large(rank=4096, snapshots_per_case=2):
-    tr_t = np.load(PREP / "train_targets.npy", mmap_mode="r")
-    n = tr_t.shape[0]
-    rng = np.random.default_rng(20261003)
-    sel = [(i, int(t)) for i in range(n) for t in rng.choice(T, snapshots_per_case, replace=False)]
-    x = np.empty((len(sel), 2, H * W), np.float32)
-    for k, (i, t) in enumerate(sel):
-        x[k] = tr_t[i, t].reshape(2, -1)
-    stats = read(PREP / "stats.json")
-    torch.manual_seed(20261003)
-    bank = dict(
-        split="train",
-        rank=rank,
-        basis=torch.zeros(2, rank, H * W),
-        mean=torch.zeros(2, H * W),
-        nested_from=str(PREP / "bank.pt"),
-    )
-    for c, scale in enumerate([stats["fields_std"][0], stats["p_res_std"]]):
-        y = torch.from_numpy(x[:, c]) / scale
-        y = y - y.mean(1, keepdim=True)
-        mean = y.mean(0)
-        mean = mean - mean.mean()
-        y = y - mean
-        _, s, v = torch.pca_lowrank(y, q=min(rank + 32, len(sel) - 1), center=False, niter=4)
-        q, _ = torch.linalg.qr(v[:, :rank] - v[:, :rank].mean(0), mode="reduced")
-        modes = q.T * (H * W) ** 0.5
-        orth = float((modes @ modes.T / (H * W) - torch.eye(rank)).abs().max())
-        assert orth < 5e-3, orth
-        bank["basis"][c] = modes
-        bank["mean"][c] = mean
-        energy = (s[:rank] ** 2).cumsum(0) / (y**2).sum()
-        stats[f"pod_energy_r4096_c{c}"] = {str(r): float(energy[r - 1]) for r in (1024, 2048, 4096)}
-        print("channel", c, "orth", orth, stats[f"pod_energy_r4096_c{c}"], flush=True)
-    torch.save(bank, PREP / "bank_r4096.pt")
-    write(PREP / "stats.json", stats)
-
-
 def main(argv=None):
     global RAW, PREP
     parser = argparse.ArgumentParser(description=__doc__)
@@ -145,7 +108,6 @@ def main(argv=None):
     parser.add_argument("--out", required=True)
     parser.add_argument("--splits", default="test,val,train")
     parser.add_argument("--pod", action="store_true", help="Fit the 1,024-function POD bank and training scales")
-    parser.add_argument("--pod-large", action="store_true", help="Fit the 4,096-function bank; requires --pod output")
     parser.add_argument("--test-pressure-units", choices=("bar", "normalized"), default="bar")
     args = parser.parse_args(argv)
     RAW, PREP = Path(args.raw), Path(args.out)
@@ -187,8 +149,6 @@ def main(argv=None):
         write(marker, result)
     if args.pod:
         stats_and_pod()
-    if args.pod_large:
-        bank_large()
     print(f"Elapsed seconds: {time.monotonic() - started:.1f}")
 
 

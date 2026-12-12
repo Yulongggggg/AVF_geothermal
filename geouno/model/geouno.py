@@ -54,7 +54,7 @@ class CoordinateTrunk(nn.Module):
 
 
 class GeoUNOBasisHead(GeothermalJointOperator):
-    """The selected GeoUNO operator (``architecture='geouno_basis_head'``).
+    """The original base operator (``architecture='geouno_basis_head'``).
 
     ``forward(field, scalar)`` maps six input channels on the 160 x 128 grid
     (``log10 k + 13.5``, reservoir mask, x/400, y/500, producer and injector distances / 400)
@@ -178,7 +178,10 @@ def build_from_checkpoint(state):
     """Instantiate :class:`GeoUNOBasisHead` from a loaded checkpoint dictionary (strict)."""
     cfg = state['model_config'].copy()
     architecture = cfg.pop('architecture')
-    if architecture == 'geouno_simple':
+    if architecture == 'geouno_simple' and cfg.get('variant') != 'podmix512_p1':
+        from .legacy import FinalGeoUNO
+        net = FinalGeoUNO(**cfg)
+    elif architecture == 'geouno_simple':
         from .final import FinalGeoUNO
         net = FinalGeoUNO(**cfg)
     elif architecture == 'geouno_basis_head':

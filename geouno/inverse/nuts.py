@@ -1,7 +1,6 @@
 """No-U-Turn sampling of the posterior in the standard-normal coordinates ``xi`` with Pyro, and convergence diagnostics.
 
-Sources: ``inference_comparison/algorithms.py`` (``nuts``) and the merge step of the
-portable NUTS bundle (``portable_runtime/cli.py``). Paper protocol: four chains per
+The podmix512_p1 run used Pyro 1.9.1 with four CPU chains per
 reservoir, 512 warm-up and 1,024 retained draws, target acceptance 0.9, maximum tree depth
 7, diagonal adapted mass matrix, step-size adaptation, no JIT. Chain ``c`` uses seed
 ``observation_seed + 19000 + c`` for both the initial vector and Pyro's RNG.
@@ -15,12 +14,13 @@ PAPER_PROTOCOL = dict(samples=1024, warmup=512, max_depth=7, target_accept=.9, c
 CONVERGENCE = dict(rank_rhat_max=1.05, bulk_ess_min=200, tail_ess_min=200, divergences=0)
 
 
-def nuts(problem, samples=512, warmup=512, chains=4, max_depth=6,
-         target_accept=.9, seed=1, progress=None):
+def nuts(problem, samples=PAPER_PROTOCOL['samples'], warmup=PAPER_PROTOCOL['warmup'],
+         chains=PAPER_PROTOCOL['chains'], max_depth=PAPER_PROTOCOL['max_depth'],
+         target_accept=PAPER_PROTOCOL['target_accept'], seed=1, progress=None):
     """Sample ``xi``; chain ``c`` is seeded with ``seed + c``.
 
-    The CLI supplies ``PAPER_PROTOCOL`` (1024 draws, depth 7). The direct API's
-    earlier defaults are retained; pass that protocol explicitly for the paper.
+    The CLI runs one chain per process with the reservoir-specific seed.
+    This function runs the requested chains sequentially.
     """
     import pyro
     from pyro.infer import MCMC, NUTS
@@ -53,8 +53,9 @@ def nuts(problem, samples=512, warmup=512, chains=4, max_depth=6,
         sampler.run()
         chains_out.append(sampler.get_samples()['xi'].detach().cpu().numpy())
         diagnostics = sampler.diagnostics()
-        # Existing diagnostics/NPZ readers use 'y'; its value is the paper's xi.
-        diagnostics['y'] = diagnostics.pop('xi')
+        # Pyro returns tensors for n_eff and r_hat. Convert before JSON serialization,
+        # retaining the archive's 'y' key for the standard-normal coordinates xi.
+        diagnostics['y'] = {k: v.detach().cpu().tolist() for k, v in diagnostics.pop('xi').items()}
         chain_diagnostics.append(diagnostics)
     return np.stack(chains_out), dict(seconds=time.monotonic() - start,
                                       chains=chain_diagnostics, trace=trace,
@@ -69,6 +70,14 @@ def convergence(xi, chain_infos):
     Any non-finite coordinate diagnostic fails the gate.
     """
     import arviz as az
+    if len(chain_infos) != len(xi):
+        raise ValueError('Expected one diagnostics record for each chain')
+    divergences = 0
+    for info in chain_infos:
+        chains = info.get('chains', [])
+        if len(chains) != 1 or not isinstance(chains[0].get('divergences', {}).get('chain 0'), list):
+            raise ValueError('Missing per-chain divergence history')
+        divergences += len(chains[0]['divergences']['chain 0'])
     data = az.from_dict(posterior={'xi': xi})
     arrays = {name: np.asarray(value.xi) for name, value in
               [('rhat', az.rhat(data, method='rank')), ('bulk', az.ess(data, method='bulk')),
@@ -77,9 +86,7 @@ def convergence(xi, chain_infos):
     rhat = float(np.max(arrays['rhat']))
     bulk = float(np.min(arrays['bulk']))
     tail = float(np.min(arrays['tail']))
-    divergences = sum(len(v) for info in chain_infos for chain in info['chains']
-                      for v in chain.get('divergences', {}).values())
-    good = bool(np.isfinite([rhat, bulk, tail]).all() and rhat <= CONVERGENCE['rank_rhat_max']
+    good = bool(not any(nonfinite.values()) and rhat <= CONVERGENCE['rank_rhat_max']
                 and bulk >= CONVERGENCE['bulk_ess_min'] and tail >= CONVERGENCE['tail_ess_min']
                 and divergences == CONVERGENCE['divergences'])
     return dict(rank_rhat_max=rhat, bulk_ess_min=bulk, tail_ess_min=tail, divergences=divergences,
@@ -88,5 +95,7 @@ def convergence(xi, chain_infos):
 
 def balanced_draws(xi, per_chain=64):
     """Equally spaced retained draws per chain (``linspace(0, 1023, 64)``), pooled."""
+    if xi.ndim != 3 or not 1 <= per_chain <= xi.shape[1]:
+        raise ValueError('Expected [chains, draws, coordinates] with enough draws per chain')
     index = np.linspace(0, xi.shape[1] - 1, per_chain, dtype=int)
     return xi[:, index].reshape(-1, xi.shape[-1]), index

@@ -9,24 +9,15 @@ from geouno import paper
 
 def test_all_printed_values_recompute():
     report = paper.check()
-    assert Counter(row[0] for row in report) == {
-        "Table 1": 7 * 6,
-        "Table 2 (24 reservoirs)": 5 * 5,
-        "Supplementary Table 1": 7 * 6,
-        "Supplementary Table 2": 8 * 4,
-        "Supplementary Table 19": 14 * 4,
-        "Abstract": 3,
-    }
-    common = {"DeepONet", "FNO", "U-FNO", "U-Net", "ResNet", "Attn U-Net", "GeoUNO"}
-    assert {row for table, row, *_ in report if table == "Table 1"} == common
-    assert {row for table, row, *_ in report if table == "Supplementary Table 1"} == (
-        common - {"Attn U-Net"} | {"PCNO"}
-    )
-    assert {row for table, row, *_ in report if table == "Supplementary Table 19"} == {
-        model + " / " + metric for model in common for metric in ("RMSE", "relative L2")
-    }
-    assert len(report) == 200
+    assert Counter(row[0] for row in report) == {"forward": 674, "inverse": 718, "co2": 52}
     assert all(ok for *_, ok in report), [r for r in report if not r[-1]]
+
+
+def test_mismatch_exit_status(monkeypatch, capsys):
+    monkeypatch.setattr(paper, "SECTIONS", {"example": paper.paper_forward})
+    monkeypatch.setattr(paper.paper_forward, "checks", lambda: [("RMSE", 0.336, 0.335)])
+    assert paper.main() == 1
+    assert 'RMSE' in capsys.readouterr().out
 
 
 def test_source_data_hashes():

@@ -1,7 +1,7 @@
 """Physical-unit GeoUNO evaluation used by forecasting and inversion.
 
-Sources: ``operator_final_20260930/backend.py`` (portable bundle version) and
-``operator_final_20260930/inverse_backend.py`` (fixed-basis observation contractions).
+Sources: ``operator_podmix_20261206/backend.py`` (portable bundle version) and
+``operator_podmix_20261206/inverse_backend.py`` (fixed-basis observation contractions).
 
 Two evaluation paths are provided, exactly as in the reported experiments:
 
@@ -11,7 +11,7 @@ Two evaluation paths are provided, exactly as in the reported experiments:
   coefficients, contracting the fixed basis with the observation masks in FP64. It is
   mathematically identical to averaging the dense output and is used in every likelihood.
 
-The learned coordinate functions do not depend on the input, so the basis is evaluated
+The 512 fixed POD functions do not depend on the input, so the basis is evaluated
 once on the sensor grid and cached.
 """
 import json
@@ -33,7 +33,7 @@ class Backend:
 
     Parameters
     ----------
-    model_path : checkpoint file (``f39894ff...``, final resid64_p1).
+    model_path : checkpoint file (podmix512_p1).
     stats : dict or path of the training normalization statistics.
     prior_factor_path : optional ``prior_factor.npy`` (4096 x 4096, float32) for inversion.
     device : torch device string.

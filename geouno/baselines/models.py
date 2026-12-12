@@ -1,7 +1,7 @@
 """Geothermal comparison architectures with checkpoint-compatible parameter names.
 
 These are the two-dimensional, two-field adaptations used in the common
-99-epoch comparison. Spatial inputs have six channels and controls five.
+198-epoch comparison. Spatial inputs have six channels and controls five.
 """
 
 import torch
@@ -14,7 +14,7 @@ def _cbr(cin, cout):
 
 
 class DeepONet(nn.Module):
-    def __init__(self, cin=10, p=256, tw=256, octaves=7):
+    def __init__(self, cin=11, p=512, tw=256, octaves=7):
         super().__init__()
         self.p = p
         self.octaves = octaves
@@ -34,6 +34,7 @@ class DeepONet(nn.Module):
         self.trunk = nn.Sequential(
             nn.Linear(din, tw), nn.GELU(), nn.Linear(tw, tw), nn.GELU(), nn.Linear(tw, tw), nn.GELU(), nn.Linear(tw, p)
         )
+        self.trunk.append(nn.GELU())
         self.bias = nn.Parameter(torch.zeros(2))
         self._cc = {}
 
@@ -57,68 +58,6 @@ class DeepONet(nn.Module):
         basis = self.trunk(self._coords(Hh, Ww, x.device))  # [N,p]
         out = torch.einsum("bcp,np->bcn", coef, basis).view(B, 2, Hh, Ww)
         return out + self.bias.view(1, 2, 1, 1)
-
-
-class CondBlock(nn.Module):
-    def __init__(self, cin, cout, cdim=128):
-        super().__init__()
-        self.conv1 = nn.Conv2d(cin, cout, 3, padding=1)
-        self.norm1 = nn.GroupNorm(8, cout)
-        self.conv2 = nn.Conv2d(cout, cout, 3, padding=1)
-        self.norm2 = nn.GroupNorm(8, cout)
-        self.skip = nn.Conv2d(cin, cout, 1) if cin != cout else nn.Identity()
-        self.film = nn.Linear(cdim, 2 * cout)
-        nn.init.normal_(self.film.weight, std=0.01)
-        nn.init.zeros_(self.film.bias)
-
-    def forward(self, x, c):
-        h = F.gelu(self.norm1(self.conv1(x)))
-        gain, shift = self.film(c).chunk(2, dim=1)
-        h = h * (1 + torch.tanh(gain)[:, :, None, None]) + shift[:, :, None, None]
-        h = self.norm2(self.conv2(F.gelu(h)))
-        return F.gelu(h + self.skip(x))
-
-
-class ThermalFieldNet(nn.Module):
-    def __init__(self, global_context=True, width=32):
-        super().__init__()
-        if width % 8:
-            raise ValueError("width must be divisible by 8")
-        self.config = dict(global_context=global_context, width=width)
-        dims = [width, 2 * width, 4 * width, 6 * width]
-        self.condition = nn.Sequential(nn.Linear(5, 128), nn.GELU(), nn.Linear(128, 128))
-        self.enc = nn.ModuleList([CondBlock(6, dims[0])] + [CondBlock(a, b) for a, b in zip(dims, dims[1:])])
-        if global_context:
-            layer = nn.TransformerEncoderLayer(
-                dims[-1], 6, 2 * dims[-1], dropout=0, activation="gelu", batch_first=True, norm_first=True
-            )
-            self.global_mix = nn.TransformerEncoder(layer, 2, enable_nested_tensor=False)
-            self.position = nn.Conv2d(2, dims[-1], 1)
-        else:
-            self.global_mix = None
-        self.dec = nn.ModuleList([CondBlock(dims[i + 1] + dims[i], dims[i]) for i in (2, 1, 0)])
-        self.out = nn.Conv2d(width, 1, 1)
-
-    def forward(self, field, scalar):
-        if field.shape[1] != 6 or scalar.shape[1] != 5:
-            raise ValueError("Expected six physical field channels and five scalar controls")
-        c = self.condition(scalar)
-        skips = []
-        h = field
-        for i, block in enumerate(self.enc):
-            if i:
-                h = F.avg_pool2d(h, 2)
-            h = block(h, c)
-            skips.append(h)
-        if self.global_mix is not None:
-            pos = F.interpolate(field[:, 2:4], size=h.shape[-2:], mode="bilinear", align_corners=True)
-            shape = h.shape
-            tok = (h + self.position(pos)).flatten(2).transpose(1, 2)
-            h = self.global_mix(tok).transpose(1, 2).reshape(shape)
-        for block, skip in zip(self.dec, reversed(skips[:-1])):
-            h = F.interpolate(h, size=skip.shape[-2:], mode="bilinear", align_corners=True)
-            h = block(torch.cat([h, skip], 1), c)
-        return self.out(h)
 
 
 def packed_input(field, scalar):
@@ -209,46 +148,36 @@ class Fourier(nn.Module):
         return self.head(x)
 
 
-class ResNet(nn.Module):
-    def __init__(self, width=64, depth=8):
-        super().__init__()
-        self.lift = nn.Conv2d(11, width, 1)
-        self.blocks = nn.ModuleList([Block(width, width) for _ in range(depth)])
-        self.head = nn.Conv2d(width, 2, 1)
-
-    def forward(self, x):
-        x = self.lift(x)
-        for b in self.blocks:
-            x = x + b(x)
-        return self.head(x)
-
-
 class Predictor(nn.Module):
+    """Grid backbones shared with the CO2 adapters."""
+
     def __init__(self, kind):
         super().__init__()
         self.kind = kind
-        if kind == "deeponet":
-            self.net = DeepONet(cin=11, p=256, tw=256)
-        elif kind in ("fno", "ufno"):
+        if kind in ("fno", "ufno"):
             self.net = Fourier(kind == "ufno")
         elif kind == "unet":
             self.net = UNet()
-        elif kind == "resnet":
-            self.net = ResNet()
-        elif kind == "attention_unet":
-            self.net = ThermalFieldNet(global_context=True, width=32)
-            self.net.out = nn.Conv2d(32, 2, 1)
         else:
             raise ValueError(kind)
 
     def forward(self, field, scalar):
-        if self.kind == "attention_unet":
-            return self.net(field, scalar)
         return self.net(packed_input(field, scalar))
 
 
-BASELINES = ("deeponet", "fno", "ufno", "unet", "resnet", "attention_unet")
-COMPARISON_MODELS = (*BASELINES, "geouno", "resid64_p1")
+GEOUNO = "podmix512_p1"
+GRID_MODELS = ("fno", "ufno", "unet")
+BASELINES = ("deeponet_p512", "pod_deeponet", "mionet", "mionet_fnn", *GRID_MODELS)
+ALIASES = {"geouno": GEOUNO, "deeponet": "deeponet_p512"}
+COMPARISON_MODELS = (*BASELINES, GEOUNO, *ALIASES)
+POD_MODELS = (GEOUNO, "pod_deeponet")
+H, W = 160, 128
+
+
+def canonical(kind):
+    if kind not in COMPARISON_MODELS:
+        raise ValueError(f"Unknown comparison model {kind!r}. Choose from {COMPARISON_MODELS}")
+    return ALIASES.get(kind, kind)
 
 
 class PhysicalBaseline(nn.Module):
@@ -260,6 +189,8 @@ class PhysicalBaseline(nn.Module):
             scales=list(scales),
             pressure_residual_scale=float(pressure_residual_scale),
         )
+        if kind not in GRID_MODELS:
+            raise ValueError(f"Unsupported geothermal grid model {kind!r}")
         self.predictor = Predictor(kind)
         self.register_buffer("scales", torch.tensor(scales, dtype=torch.float32))
         self.register_buffer("pressure_residual_scale", torch.tensor(pressure_residual_scale, dtype=torch.float32))
@@ -268,31 +199,213 @@ class PhysicalBaseline(nn.Module):
         return self.predictor(field, scalar).float() * self.scales[None, :, None, None]
 
 
-def build(kind, scales, pressure_residual_scale, bank_path=None):
-    if kind in ("geouno", "resid64_p1"):
-        from ..model.final import FinalGeoUNO
+class MatchedBaseline(nn.Module):
+    def __init__(self, kind, scales, pressure_residual_scale):
+        super().__init__()
+        self.config = dict(
+            architecture="matched_basis_baseline",
+            kind=kind,
+            scales=list(scales),
+            pressure_residual_scale=float(pressure_residual_scale),
+        )
+        if kind == "deeponet_p512":
+            self.net = DeepONet(cin=11, p=512, tw=256)
+        else:
+            raise ValueError(kind)
+        self.register_buffer("scales", torch.tensor(scales, dtype=torch.float32))
+        self.register_buffer("pressure_residual_scale", torch.tensor(pressure_residual_scale, dtype=torch.float32))
 
-        if bank_path is None:
-            raise ValueError("GeoUNO requires the training-only POD bank (--bank)")
-        model = FinalGeoUNO(scales, pressure_residual_scale, "resid64_p1")
-        model.initialize_pod(bank_path)
-        return model
-    if kind not in BASELINES:
-        raise ValueError(f"Unknown baseline {kind!r}; choose one of {BASELINES}")
+    def forward(self, field, scalar):
+        return self.net(packed_input(field, scalar)).float() * self.scales[None, :, None, None]
+
+
+# Geothermal adaptations of the POD-DeepONet architecture of Lu et al.
+# (CMAME 393, 114778) and the two MIONet variants of Jiang et al.
+# (Reliability Engineering & System Safety 251, 110392).
+def fnn(sizes):
+    """DeepXDE pytorch FNN: Linear layers, ReLU between them, linear output, Glorot normal weights, zero biases."""
+    layers = []
+    for i, (a, b) in enumerate(zip(sizes[:-1], sizes[1:])):
+        linear = nn.Linear(a, b)
+        nn.init.xavier_normal_(linear.weight)
+        nn.init.zeros_(linear.bias)
+        layers.append(linear)
+        if i < len(sizes) - 2:
+            layers.append(nn.ReLU())
+    return nn.Sequential(*layers)
+
+
+def conv_block(cin, cout, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1)):
+    """baseline_networks.ConvBlock: Conv2d + LeakyReLU(0.2), PyTorch default initialisation."""
+    return nn.Sequential(nn.Conv2d(cin, cout, kernel_size, stride, padding), nn.LeakyReLU(0.2, inplace=True))
+
+
+class Encoder(nn.Module):
+    """Spatial branch adapted to the 160 by 128 grid of geothermal simulations."""
+
+    def __init__(self, cin=6, dim1=32, dim2=64, dim3=128, dim4=256, dim5=512):
+        super().__init__()
+        self.net = nn.Sequential(
+            conv_block(cin, dim1, stride=(1, 1)),  # source: 5 channels, stride (1, 2) for 96x200
+            conv_block(dim1, dim2, stride=(2, 2)),
+            conv_block(dim2, dim2),
+            conv_block(dim2, dim2, stride=(2, 2)),
+            conv_block(dim2, dim2),
+            conv_block(dim2, dim3, stride=(2, 2)),
+            conv_block(dim3, dim3),
+            conv_block(dim3, dim4, stride=(2, 2)),
+            conv_block(dim4, dim4),
+            conv_block(dim4, dim5, kernel_size=(10, 8), padding=(0, 0)),  # source: kernel (6, 7) -> 1x1
+            nn.Flatten(),
+            nn.Linear(dim5, dim5 * 4),
+            nn.LeakyReLU(0.2),
+            nn.Linear(dim5 * 4, dim5),
+        )
+
+    def forward(self, x):
+        return self.net(x)
+
+
+class MIONetField(nn.Module):
+    """One output field: MIONetCartesianProd(branch1=Encoder, branch2=FNN, trunk=FNN, merge 'mul',
+    output_merge 'mul', output merger = None (vanilla) or FNN [512,512,512,512,1] (MIONet-FNN)), plus bias b."""
+
+    def __init__(self, fnn_merger, p=512, n_scalars=4):
+        super().__init__()
+        self.branch1 = Encoder(6, dim5=p)
+        self.branch2 = fnn([n_scalars, p, p, p, p])
+        self.trunk = fnn([3, p, p, p, p])
+        self.output_merger = fnn([p, p, p, p, 1]) if fnn_merger else None
+        self.b = nn.Parameter(torch.tensor(0.0))
+
+    def forward(self, maps, scalars, points, inverse):
+        y_func = self.branch1(maps) * self.branch2(scalars)  # [B, p]
+        y_loc = self.trunk(points)[inverse]  # [U, N, p] -> [B, N, p]
+        if self.output_merger is None:
+            y = torch.einsum("bp,bnp->bn", y_func, y_loc)
+        else:
+            y = self.output_merger(y_func[:, None, :] * y_loc).squeeze(-1)  # point-wise FNN on b ⊙ t
+        return y + self.b
+
+
+class MIONetBaseline(nn.Module):
+    def __init__(self, kind, scales, pressure_residual_scale):
+        super().__init__()
+        if kind not in ("mionet", "mionet_fnn"):
+            raise ValueError(kind)
+        self.config = dict(
+            architecture="stageb_baseline",
+            kind=kind,
+            scales=list(scales),
+            pressure_residual_scale=float(pressure_residual_scale),
+        )
+        self.fields = nn.ModuleList([MIONetField(kind == "mionet_fnn") for _ in range(2)])
+        self.register_buffer("scales", torch.tensor(scales, dtype=torch.float32))
+        self.register_buffer("pressure_residual_scale", torch.tensor(pressure_residual_scale, dtype=torch.float32))
+
+    def forward(self, field, scalar):
+        b = field.shape[0]
+        times, inverse = torch.unique(scalar[:, 3], return_inverse=True)  # trunk evaluated once per distinct time
+        xy = field[0, 2:4].reshape(2, -1).T  # (x/400, y/500) on the fixed grid, [N, 2]
+        if not torch.equal(field[:, 2:4], field[:1, 2:4].expand(b, -1, -1, -1)):
+            raise ValueError("MIONet expects the same spatial grid for all members")
+        points = torch.cat([times[:, None, None].expand(-1, xy.shape[0], 1), xy[None].expand(len(times), -1, -1)], -1)
+        others = scalar[:, [0, 1, 2, 4]]
+        out = torch.stack([net(field, others, points, inverse) for net in self.fields], 1)  # [B, 2, N]
+        return out.float().view(b, 2, H, W) * self.scales[None, :, None, None]
+
+
+class PODDeepONet(nn.Module):
+    def __init__(self, scales, pressure_residual_scale, modes=512, hidden=1024):
+        super().__init__()
+        self.config = dict(
+            architecture="stageb_baseline",
+            kind="pod_deeponet",
+            scales=list(scales),
+            pressure_residual_scale=float(pressure_residual_scale),
+            modes=modes,
+            hidden=hidden,
+        )
+        self.modes, self.p = modes, modes + 1  # 512 POD functions + the constant
+        h1, w1 = (H - 5) // 2 + 1, (W - 5) // 2 + 1  # Keras 'valid' padding, stride 2
+        h2, w2 = (h1 - 5) // 2 + 1, (w1 - 5) // 2 + 1
+        self.branch = nn.Sequential(
+            nn.Conv2d(11, 64, 5, 2),
+            nn.ReLU(),
+            nn.Conv2d(64, 128, 5, 2),
+            nn.ReLU(),
+            nn.Flatten(),
+            nn.Linear(128 * h2 * w2, hidden),
+            nn.ReLU(),
+            nn.Linear(hidden, 2 * self.p),
+        )
+        for m in self.branch:  # Keras defaults of the source branch
+            if isinstance(m, (nn.Conv2d, nn.Linear)):
+                nn.init.xavier_uniform_(m.weight)
+                nn.init.zeros_(m.bias)
+        self.register_buffer("pod", torch.zeros(2, modes, H * W))
+        self.register_buffer("mean_function", torch.zeros(2, H * W))
+        self.register_buffer("scales", torch.tensor(scales, dtype=torch.float32))
+        self.register_buffer("pressure_residual_scale", torch.tensor(pressure_residual_scale, dtype=torch.float32))
+
+    def initialize_pod(self, path):
+        from ..training.pod import read_bank
+
+        bank = read_bank(path)
+        self.pod.copy_(bank["basis"][:, : self.modes])
+        self.mean_function.copy_(bank["mean"])
+
+    def forward(self, field, scalar):
+        coeff = self.branch(packed_input(field, scalar)).view(-1, 2, self.p)
+        with torch.autocast(field.device.type, enabled=False):
+            coeff = coeff.float() / self.p  # the source's 1/p output scaling
+            values = torch.einsum("bcr,crn->bcn", coeff[:, :, 1:], self.pod) + self.mean_function[None]
+            level = coeff[:, :, 0:1]  # coefficient of the constant function
+            t = (values[:, 0] + level[:, 0]) * self.scales[0]
+            p = values[:, 1] * self.pressure_residual_scale + level[:, 1] * self.scales[1]
+            return torch.stack((t, p), 1).view(-1, 2, H, W)
+
+
+def _new_model(kind, scales, pressure_residual_scale):
+    if kind == GEOUNO:
+        from ..model import GeoUNO
+
+        return GeoUNO(scales, pressure_residual_scale)
+    if kind == "pod_deeponet":
+        return PODDeepONet(scales, pressure_residual_scale)
+    if kind in ("mionet", "mionet_fnn"):
+        return MIONetBaseline(kind, scales, pressure_residual_scale)
+    if kind == "deeponet_p512":
+        return MatchedBaseline(kind, scales, pressure_residual_scale)
     return PhysicalBaseline(kind, scales, pressure_residual_scale)
 
 
-def load(path):
-    checkpoint = torch.load(path, map_location="cpu", weights_only=False)
-    config = checkpoint["model_config"].copy()
-    architecture = config.pop("architecture")
-    if architecture == "fair_physical_baseline":
-        model = PhysicalBaseline(**config)
-    elif architecture == "geouno_simple":
-        from ..model.final import FinalGeoUNO
+def build(kind, scales, pressure_residual_scale, bank_path=None):
+    """Initialize the neural parameters from scratch and attach fixed POD buffers where needed."""
+    kind = canonical(kind)
+    if kind in POD_MODELS and bank_path is None:
+        raise ValueError(f"{kind} requires the training-only POD bank (--bank)")
+    model = _new_model(kind, scales, pressure_residual_scale)
+    if kind in POD_MODELS:
+        if model.pod.shape[:2] != (2, 512) or model.pod.requires_grad:
+            raise ValueError("Expected 512 fixed POD modes per field")
+        model.initialize_pod(bank_path)
+    return model
 
-        model = FinalGeoUNO(**config)
-    else:
-        raise ValueError(f"Unsupported comparison checkpoint architecture {architecture!r}")
+
+def load(path):
+    """Restore a comparison checkpoint including its POD buffers, with strict key and shape checks."""
+    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    config = checkpoint["model_config"]
+    if config["architecture"] == "geouno_simple" and config.get("variant") == GEOUNO:
+        from ..model import build_from_checkpoint
+
+        return build_from_checkpoint(checkpoint).eval()
+    kind = config.get("kind")
+    if kind not in BASELINES:
+        raise ValueError(f"Unsupported comparison checkpoint {kind!r}")
+    model = _new_model(kind, config["scales"], config["pressure_residual_scale"])
+    if config != model.config:
+        raise ValueError("Checkpoint configuration differs from the comparison architecture")
     model.load_state_dict(checkpoint["model"], strict=True)
     return model.eval()

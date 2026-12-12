@@ -1,6 +1,6 @@
-# Supplementary architecture comparisons
+# Historical PCNO and PNO comparisons
 
-These programs reproduce the paper's model-specific PCNO and PNO comparisons. Run them from this source checkout after installing GeoUNO and obtaining the geothermal training pack described in [DATA.md](../docs/DATA.md). They use the same existing pack and numerical metric functions as GeoUNO. The common 99-epoch Table 1 comparison has its own [training entry points](../docs/TRAINING.md).
+These programs preserve the earlier PCNO and PNO experiments. Run them from this source checkout after installing GeoUNO and obtaining the geothermal training pack described in [DATA.md](../docs/DATA.md). They use the same existing pack and numerical metric functions as GeoUNO. The current 198-epoch Table 1 comparison has its own [training entry points](../docs/TRAINING.md).
 
 Set the input pack and output directories before running the commands:
 

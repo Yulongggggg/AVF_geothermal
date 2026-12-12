@@ -1,10 +1,80 @@
 {
   "repository": "Yulongggggg/AVF_geothermal",
-  "release_tag": "artifacts-v1",
-  "release_url": "https://github.com/Yulongggggg/AVF_geothermal/releases/download/artifacts-v1",
-  "artifact_branch": "artifacts-final-20261101",
-  "checkpoint_sha256": "f39894ff83e04f47b2a9098f0e387540e1390cf12b9d7f8726dc815dffd16dbb",
+  "checkpoint_sha256": "d99337a1ea43d8e1be50bc0e62f43557795f1c67767c291311788f5e292c127b",
   "assets": {
+    "geouno_podmix512_p1_8c7913b6.pt": {
+      "group": "core",
+      "path": "model/geouno_podmix512_p1_8c7913b6.pt",
+      "sha256": "d99337a1ea43d8e1be50bc0e62f43557795f1c67767c291311788f5e292c127b",
+      "bytes": 98146210,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/geouno_podmix512_p1_8c7913b6.pt"
+    },
+    "prior_factor_64eb46fb.npy": {
+      "group": "core",
+      "path": "prior/prior_factor_64eb46fb.npy",
+      "sha256": "64eb46fb1200c68b2f715084ce4248db119bce68df4ed7591286bd3d6c28fb7c",
+      "bytes": 67108992,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/prior_factor_64eb46fb.npy"
+    },
+    "reservoirs_podmix_20261206.tar": {
+      "group": "core",
+      "extract": "reservoirs",
+      "sha256": "f5767d4bca1d6a005f252229aa1d1559250d967550fe3725939df09c2f2b7cb5",
+      "bytes": 89886720,
+      "files": {
+        "cases/test_01.npz": "4f7d4e6f50446d7c2334f2d49a9340cececcc4da5d6340353f92d044bb0031c9",
+        "base_inputs/test_01.npz": "25f22d4ee5614b40b79415a8e6a0f1eacdf316fcb82c7a9ca23a2bbd1942aadb",
+        "cases/test_02.npz": "5bcb9044d95cd9b3369955f4f7a4d04f5f7b873120f96a24d0af89765092c026",
+        "base_inputs/test_02.npz": "cbc59a759da5a1dc6038360a9d7c7c5eb096e3564077fb968930d3542c90482c",
+        "cases/test_03.npz": "744c5e0cccd0a68203eccbf6f1c87f8abd16e03ff90830fd00aa80d4314b8a8d",
+        "base_inputs/test_03.npz": "c990d452b2bc5014974fdb1f303e7e26d492c379ff577bb1a34ac9d16b4d46e3",
+        "cases/test_04.npz": "a90fb91922d1b96bc3260ad9a93ceb8fbbad43e13219ee10293c4349bc6de100",
+        "base_inputs/test_04.npz": "ae7b92f794eeb152b8e93005cfa1985de1cef79a5d5b29d190d5c1b964f081bd",
+        "cases/test_05.npz": "201b4a62f7e2f4624b313df4280715ea92f75ed4df3c4f3703417462f02d7e9e",
+        "base_inputs/test_05.npz": "9201030714d7f032393a076dbb33037476be44b88ab886fef43b38692f99da98",
+        "cases/test_06.npz": "18c5b8c6b233228b2cb5c634cd30d3cfaca19fc0b340b0f61ccb4779e73dc4b4",
+        "base_inputs/test_06.npz": "05d8a5257b3a17a7107790f7d8d82a7cbc3cf97cabbbb457b932d43fdee2548a",
+        "cases/test_07.npz": "6f9224aa2ca57642391f8363222f244889904860c19ae2998bb436a45d030651",
+        "base_inputs/test_07.npz": "4ecb0cef01139fffa73a0cb2d196897e3c7a9eb1ec88fcb24698f3b8d152642e",
+        "cases/test_08.npz": "4381782a4ceb55df114cf3e71b24558d85307282d0575e3f42fe873572fe8999",
+        "base_inputs/test_08.npz": "d213ed2623be06049c1c1908d31d666402a7b30f3318f2dea0fa801a5375a149",
+        "cases/test_09.npz": "9413c9ed67c337a1dc038a2c6dc04ca05e164530d5ab0844e8bbc8f01374cc01",
+        "base_inputs/test_09.npz": "3067aef2d513eb83379e27b4136eeed6cb0865657adfcda3326ff309ac9abcfb",
+        "cases/test_10.npz": "886bd4de6e985208ad001ec963673a3895dc7e21dcad7c095cd6239c9473eee7",
+        "base_inputs/test_10.npz": "c2bc3161921f76c30799c5a18939eb42e1763bcc1db46b4aea9fea770c75f400",
+        "cases/test_11.npz": "9d0e1fd1dbea4a233742aaa25109044702fafeab94ec400371c4c29386ccb4ba",
+        "base_inputs/test_11.npz": "68e20ef6ab8f08f1e37e4f72579404c1bcd95e9af78a213801595f005f17c8e2",
+        "cases/test_12.npz": "84e49c9b0ca8e2ffb6b1c85d6bdcd6470d0989b5ee7b7ec8343fbc02405ffc55",
+        "base_inputs/test_12.npz": "a2510d170956a7a14527cd56b29c47e150c212ceb6d15575ac05c9f931b914a3",
+        "cases/test_13.npz": "9ef02783f6de0b1f41d18d4d0fbf95a1f69bb1bf9c105719a458146baf494aa2",
+        "base_inputs/test_13.npz": "1ca5b9721d6e66a4edd90cbc4ff405231794bdcef2525ebefc78292a9085b9d7",
+        "cases/test_14.npz": "b7c5ea87ee3ea489e6f90747e92b1f10d11fde531af17eccb820b0e39de17451",
+        "base_inputs/test_14.npz": "7912635336db35c8ffd3dda24987cc5cae3b2d5e6e6d77c574eddbbb57995e3e",
+        "cases/test_15.npz": "b18997f0006a86bb5651d0df862888b47304cda92a74996691d664b4d9489ce5",
+        "base_inputs/test_15.npz": "f1495b0e7fe6a660dcd4064e79a0cbb268d740e3f628cba41405681c628ccbfa",
+        "cases/test_16.npz": "0486570fda435e1fac2d8f9e4e2e9eda193813736f66709482f0057f060212df",
+        "base_inputs/test_16.npz": "798ef095ef1b60fef39706a82c7a09fd37ea21cc90132160b7c0dce1b606105a",
+        "cases/test_17.npz": "5620f139623e1b7806de151a41f27051d230c1d1f68be972fdafc2ac3a91feca",
+        "base_inputs/test_17.npz": "c9b03eb111ece2b3cdfc3a2d578149a327f75f9a6c63ae5266e1562b9e086035",
+        "cases/test_18.npz": "0a30545b3820d96b9af9f2c6ce438a41caa015bc06754a890f17d583ed9304fa",
+        "base_inputs/test_18.npz": "5cdd8220edc1e4289eba7525ea884c1d10cee0f33fbbd2d535258dc833459ab7",
+        "cases/test_19.npz": "cc6f33aa9456897e0f7f5a92311ba5a4834ed7371d96d6b04ba47b1c0c8ca480",
+        "base_inputs/test_19.npz": "7d7fcaf45e949c7014fa7dce5d9cdd2b3841bfab0bf9236ab432f197f35bd46a",
+        "cases/test_20.npz": "02a4945eeed09f6b93d5fd9307635a32745eefb1f6608abead6241056a5037ce",
+        "base_inputs/test_20.npz": "54c7583d4031dcaa793b65e6ddd9cecbe4e75cb3d46d95b19972d2d30304d25d",
+        "cases/test_21.npz": "3a0cc703c8a2fe6bf1efc89adf50b67161e526d5e1f64ad802f4630352beddf9",
+        "base_inputs/test_21.npz": "4a409173c9a31b32a6231928ecba0b46229c1e6f69a74ae7bcc26ff19c895d0b",
+        "cases/test_22.npz": "59cf845ec6566c228c48d3374645e8495beffa57dbf8ba7b5a293637e6a2f3d6",
+        "base_inputs/test_22.npz": "c89d475ce3c16122e8274d5340614db39b2354434dabc9ea50e99abad13b13b2",
+        "cases/test_23.npz": "78065f25e3df72d560bc1d0d244f51a0b59a034b7b5cd8dfe676353fd6b6bb81",
+        "base_inputs/test_23.npz": "779ca075fa073d15058f7308bd2e957c45beb9cb071efbe6c2d6528deb1ad915",
+        "cases/test_24.npz": "06d635fa0c12100fdfd7099bd1c005f083bacda5c50e0cd4b6133593b034f00d",
+        "base_inputs/test_24.npz": "d62e2071630dc057521af8118d70b05dd6c11746dfd78326a8207476d2c1d707",
+        "cases/pilot_01.npz": "74336b39f3a7f45f5bf6414d97846edf573b86c2098ca3175014546124c00131",
+        "base_inputs/pilot_01.npz": "53835d8db794e9d3d66c9acd265b70404d7556dddcb07663a2affe0e4517f946"
+      },
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/reservoirs_podmix_20261206.tar"
+    },
     "prior_fit_inputs_v1.tar": {
       "group": "prior",
       "extract": "prior_fit",
@@ -19,792 +89,1377 @@
       },
       "sha256": "24756ea42804f7d0636c4c673957d33e2c007a352e472ee721168fd535ec4fbc",
       "bytes": 186941440,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/prior_fit_inputs_v1.tar"
-    },
-    "geouno_resid64_p1_f39894ff.pt": {
-      "group": "core",
-      "path": "model/geouno_resid64_p1_f39894ff.pt",
-      "sha256": "f39894ff83e04f47b2a9098f0e387540e1390cf12b9d7f8726dc815dffd16dbb",
-      "bytes": 182244813,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/geouno_resid64_p1_f39894ff.pt"
-    },
-    "prior_factor_64eb46fb.npy": {
-      "group": "core",
-      "path": "prior/prior_factor_64eb46fb.npy",
-      "sha256": "64eb46fb1200c68b2f715084ce4248db119bce68df4ed7591286bd3d6c28fb7c",
-      "bytes": 67108992,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/prior_factor_64eb46fb.npy"
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/prior_fit_inputs_v1.tar"
     },
     "pod_bank_296b9975.pt": {
       "group": "training",
       "path": "training/pod_bank_296b9975.pt",
       "sha256": "296b9975a490526b30840e45c01abe5c256d2af6e0fa7f60fa14fa6206d7a997",
       "bytes": 167938149,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/pod_bank_296b9975.pt"
-    },
-    "reservoirs_final_20261015.tar": {
-      "group": "core",
-      "extract": "reservoirs",
-      "files": {
-        "base_inputs/pilot_01.npz": "53835d8db794e9d3d66c9acd265b70404d7556dddcb07663a2affe0e4517f946",
-        "base_inputs/test_01.npz": "25f22d4ee5614b40b79415a8e6a0f1eacdf316fcb82c7a9ca23a2bbd1942aadb",
-        "base_inputs/test_02.npz": "cbc59a759da5a1dc6038360a9d7c7c5eb096e3564077fb968930d3542c90482c",
-        "base_inputs/test_03.npz": "c990d452b2bc5014974fdb1f303e7e26d492c379ff577bb1a34ac9d16b4d46e3",
-        "base_inputs/test_04.npz": "ae7b92f794eeb152b8e93005cfa1985de1cef79a5d5b29d190d5c1b964f081bd",
-        "base_inputs/test_05.npz": "9201030714d7f032393a076dbb33037476be44b88ab886fef43b38692f99da98",
-        "base_inputs/test_06.npz": "05d8a5257b3a17a7107790f7d8d82a7cbc3cf97cabbbb457b932d43fdee2548a",
-        "base_inputs/test_07.npz": "4ecb0cef01139fffa73a0cb2d196897e3c7a9eb1ec88fcb24698f3b8d152642e",
-        "base_inputs/test_08.npz": "d213ed2623be06049c1c1908d31d666402a7b30f3318f2dea0fa801a5375a149",
-        "base_inputs/test_09.npz": "3067aef2d513eb83379e27b4136eeed6cb0865657adfcda3326ff309ac9abcfb",
-        "base_inputs/test_10.npz": "c2bc3161921f76c30799c5a18939eb42e1763bcc1db46b4aea9fea770c75f400",
-        "base_inputs/test_11.npz": "68e20ef6ab8f08f1e37e4f72579404c1bcd95e9af78a213801595f005f17c8e2",
-        "base_inputs/test_12.npz": "a2510d170956a7a14527cd56b29c47e150c212ceb6d15575ac05c9f931b914a3",
-        "base_inputs/test_13.npz": "1ca5b9721d6e66a4edd90cbc4ff405231794bdcef2525ebefc78292a9085b9d7",
-        "base_inputs/test_14.npz": "7912635336db35c8ffd3dda24987cc5cae3b2d5e6e6d77c574eddbbb57995e3e",
-        "base_inputs/test_15.npz": "f1495b0e7fe6a660dcd4064e79a0cbb268d740e3f628cba41405681c628ccbfa",
-        "base_inputs/test_16.npz": "798ef095ef1b60fef39706a82c7a09fd37ea21cc90132160b7c0dce1b606105a",
-        "base_inputs/test_17.npz": "c9b03eb111ece2b3cdfc3a2d578149a327f75f9a6c63ae5266e1562b9e086035",
-        "base_inputs/test_18.npz": "5cdd8220edc1e4289eba7525ea884c1d10cee0f33fbbd2d535258dc833459ab7",
-        "base_inputs/test_19.npz": "7d7fcaf45e949c7014fa7dce5d9cdd2b3841bfab0bf9236ab432f197f35bd46a",
-        "base_inputs/test_20.npz": "54c7583d4031dcaa793b65e6ddd9cecbe4e75cb3d46d95b19972d2d30304d25d",
-        "base_inputs/test_21.npz": "4a409173c9a31b32a6231928ecba0b46229c1e6f69a74ae7bcc26ff19c895d0b",
-        "base_inputs/test_22.npz": "c89d475ce3c16122e8274d5340614db39b2354434dabc9ea50e99abad13b13b2",
-        "base_inputs/test_23.npz": "779ca075fa073d15058f7308bd2e957c45beb9cb071efbe6c2d6528deb1ad915",
-        "base_inputs/test_24.npz": "d62e2071630dc057521af8118d70b05dd6c11746dfd78326a8207476d2c1d707",
-        "cases/pilot_01.npz": "e95bedbc56fa0393d7893672028e1d7bfb4192be9083cb4dec245f0dff9284fd",
-        "cases/test_01.npz": "6773bceade73b308a340b0b48820f95dc051904fb6d04d26fb75a6152dd178c9",
-        "cases/test_02.npz": "be50005fb60b98452e4202e764f5dbced4835670aa1ccac5de2f8bfcf0166436",
-        "cases/test_03.npz": "71f0055fdae62cf72b2f9bea75a62974f8371a89e3c1d2c17b75faa633bf1e4e",
-        "cases/test_04.npz": "24bde8d168cb6065682abb709ce7bd9870c012e155071f618278ccd1cb1cc5d9",
-        "cases/test_05.npz": "1f09bd38c21619cf4a2871d52ef11dfb5ef1a0160f2a807bf853458e8f5cb4db",
-        "cases/test_06.npz": "74fb1096367bc3cc25af7ad3ffa3c8aa1af396f3bee728dd53f0c117f549663a",
-        "cases/test_07.npz": "97d40d29e544b7356217cc8d0f8e0c6bdeb2f7bc5e4a5306146f42a4bdc44ba4",
-        "cases/test_08.npz": "2bd7d85bfcab62ed632246f93744a318da793541e2e7f7c6743b38e9bf9f4d65",
-        "cases/test_09.npz": "b5e4fc0c5f2a5dc33f86fde2cde9f833935166b64b20e04cc97cc0780c2fd040",
-        "cases/test_10.npz": "fb5f62c4bb30d97c8e30535a46fc44c6bc56e78666e2cd89cea437f47b41cf71",
-        "cases/test_11.npz": "874566f28ca282c39fde5548e1c88002e32e604da974f88cbd941781288ef499",
-        "cases/test_12.npz": "911237712df5ce2e4144506b9d03485d343158776ef0f644136ac89694ce34cf",
-        "cases/test_13.npz": "d747ed8469ccb01778ddda0fbc0089166a75246e643d3b6519e007e37c218b82",
-        "cases/test_14.npz": "6e097febbc5235043f4ea828396e361e5081dba0b6164f5c2f0425c77330ae5a",
-        "cases/test_15.npz": "1010449abeb523973ef9b57cadd7e4dce7a386f91743362ebfadceda81b58b28",
-        "cases/test_16.npz": "f508d89c481bc375829175e82a1e819bccd51b783d7c8e2bbe6cf754e7187aa2",
-        "cases/test_17.npz": "51bd887d8e761896778870eb488c22bbdab95e463acfec4576c2a0fee47a8aad",
-        "cases/test_18.npz": "c21e4fc21d0bfb1aab8b2fbac694b64881321753ea13dfe6362651649337eb7d",
-        "cases/test_19.npz": "06bce174daa664ef4014fd121ef38ae2366182dee344d0af4d203e1c6be4e597",
-        "cases/test_20.npz": "75e84e2e6dd60fec58f45fce5234a77d9018b010ed155317ae66c94223d4fe5e",
-        "cases/test_21.npz": "cd9f1d582b0074acbc07f2e376524085fc18c3761189eaec28bc756ed962c32b",
-        "cases/test_22.npz": "f7ad5d4dd1724db7d18660b8ba527412fdb93bc2cf62beaeb3708b0c5771f196",
-        "cases/test_23.npz": "c986632bb9f9398c48712f99c5b8734ad8dc7eaa644729ef16b34f906410f69b",
-        "cases/test_24.npz": "7f9af47ab1a7f46651e299a4bd38e3b32a1a6da5790dee57a065f04aec2a3086"
-      },
-      "sha256": "c0d8ec6091f9f629713b2dc231815787ecaff7712f852279d9f26c59fc053ba1",
-      "bytes": 89886720,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/reservoirs_final_20261015.tar"
-    },
-    "nuts_test_01_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_01/chain_0/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_01/chain_0/diagnostics.json": "4e2d96c94babcaaca56abc593e7b703df66086600364388cc30e4d34a22f62ca",
-        "test_01/chain_0/latent_samples.npz": "b562e2fa1064ed4350a8ae9b70c3e7b1f95938af7d4452fb61943611005ac3ae",
-        "test_01/chain_0/progress.json": "99d31b31c5f0a8b8611e7c7d0e4efc2f84f8bf4c05ae39d83b2c73a741f4b3ed",
-        "test_01/chain_1/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_01/chain_1/diagnostics.json": "a9b3b1d32978cefeab696a9168a9dbcc6f548e9d4debf40bed0ea4450ba247d0",
-        "test_01/chain_1/latent_samples.npz": "821a23d1f523f125fded0940f4c691054e1d2134a7276c80407864c8a973c894",
-        "test_01/chain_1/progress.json": "1ce3682a52122f64aee9f1a0c4e2d5762677b0b46dd2d8168e807ae18f2ed17d",
-        "test_01/chain_2/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_01/chain_2/diagnostics.json": "44b88eb6bb0c25455a360dffdf7f5c01c4d445beb6a2448415ab0b157d1051e8",
-        "test_01/chain_2/latent_samples.npz": "12cf79b8dea573f96ce8f14e7139b101b8bf23bc1010d1354ea0a259ab513085",
-        "test_01/chain_2/progress.json": "1ec3443c331de5e9f964800f21bc427d5ac6e7f7a7c55dc601df8013c19c83e8",
-        "test_01/chain_3/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_01/chain_3/diagnostics.json": "ad0f9f27e6acb58a2f7db7aae61629b849d78348d26a03756409d7878137a850",
-        "test_01/chain_3/latent_samples.npz": "4ebbff94841c07219898594b9ba3a7334a5c5e2ecd6b60605f5c36b18bb5736b",
-        "test_01/chain_3/progress.json": "15734a6f267b4619e4b21b0d73d73cb50b39bd3078942c4737aa27e0d3668096",
-        "test_01/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_01/diagnostics.json": "09a4d3d22afa432a191e629a0be7b335d25925abcf40f8bca2b8ee9f74d22af3",
-        "test_01/forecast.npz": "3b7e763cce349716907b7cf892bb400a21bd60c84f9e5dd3bc675308f9c95455",
-        "test_01/scores.json": "dfc66816b2af1eb0eea5657b318f389e06083dc746b9a73eea240a613493b880"
-      },
-      "sha256": "c13e95e2c14e97e89beec80c715d787950f135fef7e86a5f92345ef9431a0a3f",
-      "bytes": 175636480,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_01_final_20261015.tar"
-    },
-    "nuts_test_02_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_02/chain_0/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_02/chain_0/diagnostics.json": "8558cc9445f7a29403e91291f4bccc408b9b3559a878fecb08b6af8fae8f75b9",
-        "test_02/chain_0/latent_samples.npz": "c484279661bfc9d9d42dc37675321a76ab686a134c16d6612260c7638b685026",
-        "test_02/chain_0/progress.json": "1a0680fd35aba66561c8ee59f2b71145cf21e459d044b4cc74b10cd7c03ebfb6",
-        "test_02/chain_1/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_02/chain_1/diagnostics.json": "7bbaaba325fe5cd9408bb135bc1243f28c988de2e77f543888d66d24299ebc62",
-        "test_02/chain_1/latent_samples.npz": "4ab4b9bd3f4e4ac002ac8b4c42eb6cfc2de6bf2ab3a623e1ed555bc42a33fdd1",
-        "test_02/chain_1/progress.json": "82312fb24f28bd375724c1c8e054c57c1868a6cf2d1eaa6b36d90f443e78bcc2",
-        "test_02/chain_2/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_02/chain_2/diagnostics.json": "3b683261e2ba0477bc67ee47eb7f654253d03b6d235846b35c364e5808aa0e0c",
-        "test_02/chain_2/latent_samples.npz": "092844477548e973592b6b6eb164e20a47936cb2a1b9402a6301147e7710c826",
-        "test_02/chain_2/progress.json": "1780319523af61bea6bcb4ec0cdedb082767c7ad588e7b3b41000eeb92c0d627",
-        "test_02/chain_3/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_02/chain_3/diagnostics.json": "930fc030c11cd00919847cae531e4e40378eafa3649093577f49184f4d61f869",
-        "test_02/chain_3/latent_samples.npz": "480a1d7d781687ab85dad78d8a9f6679578a2f1e09cbc8227065ef452a34086e",
-        "test_02/chain_3/progress.json": "adddf1c329844140a3cec1db1211feaea4eaa1141fbc46b198b4f1bfdb58efda",
-        "test_02/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_02/diagnostics.json": "9298350de84d667374c967a08754ec8bf1d0c7e57985ecd602df6ffa9d0eaf6d",
-        "test_02/forecast.npz": "caf47114d82e479d3411c4f7a2a0a02de9cd25ac15ee9485a7da3fc15db7978a",
-        "test_02/scores.json": "51a1774674b56fe812aede881de306c14693df554612129ddf72782bc8f542e9"
-      },
-      "sha256": "2d61b3f5f845eb660444435f149575148e6ae5cfa8082ce096103efadb220c31",
-      "bytes": 176476160,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_02_final_20261015.tar"
-    },
-    "nuts_test_03_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_03/chain_0/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_03/chain_0/diagnostics.json": "653cc5ed08a50ff4f49bb94e5f21c430ed41149cd74d7e3f1a0e6faedb8116e5",
-        "test_03/chain_0/latent_samples.npz": "c532f5c8d8fd241dc851b890fa7781226f333346c5a17a076025b3de3d5ff09f",
-        "test_03/chain_0/progress.json": "ca47649c9bc805ef298f256df097e3d7f56502fc1f90515ce83c8984b6832f22",
-        "test_03/chain_1/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_03/chain_1/diagnostics.json": "e2eed242c64a0c64df4b13cb50aa466089febaf71d3e525eeee44359c86ec8db",
-        "test_03/chain_1/latent_samples.npz": "46f4f6fe1a7e6cbc67c8705c90ca04bdbc76a7826396932e175fd77df7956ca3",
-        "test_03/chain_1/progress.json": "1ba1803683a8062d85b887c8ac1ce189b38e447b3625acd0fc638f97ef241bf6",
-        "test_03/chain_2/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_03/chain_2/diagnostics.json": "f36d3acefe8ebbe1f7367c26a04c8f93f856d7ca01af21400b84a8fd7cdf4754",
-        "test_03/chain_2/latent_samples.npz": "233edfd15bc9d25967381d0374921654398d1ed1ee1b5b2780f5b94433a912f7",
-        "test_03/chain_2/progress.json": "f3af5a52a1e554557442c054b5fe1162c98b5be4a52fb9ec403879fc3708da10",
-        "test_03/chain_3/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_03/chain_3/diagnostics.json": "94b996f8ea5640118716bef1d008f5b5fd23097fe5014b3ca1b92a8a962cfc0b",
-        "test_03/chain_3/latent_samples.npz": "705685e48615513dfef75521824c66f4fc3ec99cf8933c9ac9d535540bad3c8c",
-        "test_03/chain_3/progress.json": "692e4f6da3adb1134075cec19b295f860b34fadfa2e4434d834b4245c2783bdc",
-        "test_03/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_03/diagnostics.json": "ab72776a1a3d131082e994ae81d60111c39c357c090ff1814e1dda9f90a5796c",
-        "test_03/forecast.npz": "9e296cf0497ecce23b7f8a79f395c8643c3e6f0046f5d66c5bce05c3e7ec7d26",
-        "test_03/scores.json": "bb5eff6ea35f472078d8ee5b78f8508f2a30654441d7a413ebeeba6bdb4eed72"
-      },
-      "sha256": "c1bb72812a7abae1b92d461448b7e1dd5f4695fb2f85f8db79468a30b8c37844",
-      "bytes": 176568320,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_03_final_20261015.tar"
-    },
-    "nuts_test_04_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_04/chain_0/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_04/chain_0/diagnostics.json": "890262aeda504324cdc02f9ec37de3fa63a169390df76aab0bad14940402c1dc",
-        "test_04/chain_0/latent_samples.npz": "0be8f3811bda441d4e47f8225468db559f87373d8cc62ba2ba5a4d87da4f66b1",
-        "test_04/chain_0/progress.json": "dbba4864054dd89064ae815f01492a6f4e06f58c1af15fd3eb92f57ded736b9d",
-        "test_04/chain_1/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_04/chain_1/diagnostics.json": "0a211ef33e1782009be6146b65cc9e3c5eda016552b92ecaf4b70ba267853b1b",
-        "test_04/chain_1/latent_samples.npz": "f81344020d9ed2686ed3fba6a81f53f404b78968021ee47851e805887378ddfa",
-        "test_04/chain_1/progress.json": "7e2a3ecb95478692c74680dac5d41b328e617961b77a90294d4cf0a91968d44c",
-        "test_04/chain_2/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_04/chain_2/diagnostics.json": "833b1e6472e31db784273b08b26bc6af27feb4048283a85f7eab916d9944f508",
-        "test_04/chain_2/latent_samples.npz": "f12cbfcbf55809654ff7f51c5739ad1014e986a7e9fb9e2c369705cb37950d5b",
-        "test_04/chain_2/progress.json": "7e86b0737626242801cbd0979242f20c20b6ba8fe1c1c063ae5952cbb459e6e4",
-        "test_04/chain_3/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_04/chain_3/diagnostics.json": "6d418ba8c5a60711638934a81d8a4bd45415e7afdfd412c5ee214c98eaec0fb1",
-        "test_04/chain_3/latent_samples.npz": "7254415ba9c68355bc1ec5fd4b1feecc78d055b2d38bef713ff165631e9e574b",
-        "test_04/chain_3/progress.json": "a3802fef87f977f8322bdb3a68a9ea825beea32a8509a1900d460c69cc293316",
-        "test_04/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_04/diagnostics.json": "63b0bc2678dcb3a0a505341add85d2e1bff0e3a8e62bd091e86ee75d8b47c5a8",
-        "test_04/forecast.npz": "36e90a5f70c5eb660086fd2a769d80f01a49b9e554accf3340e1f429ab613fed",
-        "test_04/scores.json": "27cea620f7d47c09aed56c58fe80c5d5b572b540b929ca6398152d2bd21f2483"
-      },
-      "sha256": "b4a0c4c960fc1ecad2306f5f2503203894f350084781e53c73fb59ae3189b7cd",
-      "bytes": 176117760,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_04_final_20261015.tar"
-    },
-    "nuts_test_05_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_05/chain_0/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_05/chain_0/diagnostics.json": "b93d287cc1b03484d685e32284dc8851029e719d19c972fa992fac840562a6f5",
-        "test_05/chain_0/latent_samples.npz": "b69b0bf9d599565083dcd6aefaf04e0ea48e10791b880f686e3afa377ef936de",
-        "test_05/chain_0/progress.json": "91e10b4dee9164add15a1b9f2b5de386afa363896b9f632ececf144b76f1e779",
-        "test_05/chain_1/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_05/chain_1/diagnostics.json": "b3c26b15c7bc36a700085096ae6160bf2827d90a607e23519e4640bd977b0342",
-        "test_05/chain_1/latent_samples.npz": "a0347d7f9f2d86ce4dd861a3cef6f67ca662edb92c1fbead2f0dcd921108bbbf",
-        "test_05/chain_1/progress.json": "662152c357229e617d9b96aca788053bb22fe734dcbf1bd3262c74de02f715e5",
-        "test_05/chain_2/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_05/chain_2/diagnostics.json": "4cd281825f92ce937be0cdcdd5edc05e0b8fba513a273dd466aa7c34b3c96dcf",
-        "test_05/chain_2/latent_samples.npz": "801ccaf7d921e58e3b47caec1142d7bf2197c2dc1cddcdad5e705a871d615177",
-        "test_05/chain_2/progress.json": "7cbf3b67cee9cd0f3931edae8aa31309052025ce0e80470262557f71ffe6fbb2",
-        "test_05/chain_3/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_05/chain_3/diagnostics.json": "f4b9e301d3a9622ef11550bc585f4878de418005ac3a01beba8b01ee4037e525",
-        "test_05/chain_3/latent_samples.npz": "200052fc515beff4ba3b9d9914a320496eae9d9148793f1b265948158033520f",
-        "test_05/chain_3/progress.json": "52e4e3a170d048141bdb5c84f01f88def07044e90c2b562d53baa0de2541831c",
-        "test_05/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_05/diagnostics.json": "594a5b13bc954d5f7c28ae5abf0ec6be2b03409fc8038748cf00ab42116b2e51",
-        "test_05/forecast.npz": "e89278708b82a05430e6c894ab01d38b73e7fa12309324b112fcc95d04237f28",
-        "test_05/scores.json": "cb08aa7f159217a1de79d8910567684161432538fa18d87a801a5fcbb72298fd"
-      },
-      "sha256": "1ecb293ac0f435faf22a9e099ed3bd7e7c825a3cfc96b5a36883c923faa3e5e0",
-      "bytes": 176721920,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_05_final_20261015.tar"
-    },
-    "nuts_test_06_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_06/chain_0/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_06/chain_0/diagnostics.json": "dad5e102247cf2df10bd1daf8435cbf216162634188b3afc8aabe184857b8368",
-        "test_06/chain_0/latent_samples.npz": "61cd5dd8830883f9bd4ebbe195676c45a8047f1d2fa9886d3b16c049ccdd9801",
-        "test_06/chain_0/progress.json": "b8d65b42c3684650e911de82e8c447ef742d86811724b95c1f244c6867201d28",
-        "test_06/chain_1/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_06/chain_1/diagnostics.json": "3f0397e59ff0fa7973a890e9967126485caeeeb4d3e17e7787c90ba26c15e6d4",
-        "test_06/chain_1/latent_samples.npz": "d044f7edec5fb836bd03d6436ee59304dbe007d51329e2dc942930e446ffefb6",
-        "test_06/chain_1/progress.json": "84700c4261260b251a1b85e7df1e2c739cd44ec26d962e3aae9cb7bb3ded7abd",
-        "test_06/chain_2/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_06/chain_2/diagnostics.json": "7a8a294d18d81690de83d49037bf5adbd1e03b0e831335f4fdf147ce870cc950",
-        "test_06/chain_2/latent_samples.npz": "e22fa1fbaaa1fcacf67effd87b4b653b5436dc754217f2699963a8279f05943e",
-        "test_06/chain_2/progress.json": "a9f6683aa616d64c6d6dcc11e0fef95aa954a9ff5ee4bddbcb2648364cd94d43",
-        "test_06/chain_3/complete.json": "93010657693f1f8e3b940d30ec292475b7baefa3b5f8a392f95397afecc2eb7d",
-        "test_06/chain_3/diagnostics.json": "55702fbedf1628ca938ac3c0bc2aaa8fd14f1770a3a89ed79c8b0c0e38c7f494",
-        "test_06/chain_3/latent_samples.npz": "37b3b273d7865623abc9aef2042c0b320a9b8044c0b58e9b847f6335cec9eef2",
-        "test_06/chain_3/progress.json": "1b74d1308e3134426a757017d7a50b2cabbd132f644e6e8c2acbb0bc6fb5de2a",
-        "test_06/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_06/diagnostics.json": "0c2ad575db6af72f57c66d7d32a20df6fe8e32af2e435b12d4f00aca162657bd",
-        "test_06/forecast.npz": "03ba7ceef8ca59ac9c3937fe70b8476157f2feecd0897b2d90a15b2b1d2c3470",
-        "test_06/scores.json": "9bac3022386ff62dfc5bf7180ecb3695b478a03d1029f0ab7ca8cd7ea3b02e6f"
-      },
-      "sha256": "77d511d6a0e4395b2f2736388a98081172ec3aa78221dfd3568be104d64f3462",
-      "bytes": 177674240,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_06_final_20261015.tar"
-    },
-    "nuts_test_07_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_07/chain_0/complete.json": "755fa3dd39c8eec9908616e1cd68d2d1946ddcfd614fbc30f2c9506e58a25d61",
-        "test_07/chain_0/diagnostics.json": "59b8dd930eac2654c8099294906d2d975cddf04400f25814953bbe7347d50c9d",
-        "test_07/chain_0/latent_samples.npz": "b89dc1c7f482aa4d834a2a8a6c24f0012dc120227337e6236bd0316adf4dbeba",
-        "test_07/chain_0/progress.json": "1f9519ebb12dff74f7d99c9676899d3c26d13b69da6c79fb81b4591841298bde",
-        "test_07/chain_1/complete.json": "72ee025b132d55d3301ad8af8045440e7af8390a5e7e6b2ee8c9b3d9146f349e",
-        "test_07/chain_1/diagnostics.json": "0e4dd5ec7c32308d095df2fb4d949a41d5ed91517985fad4f5f1fd5b944f2d6b",
-        "test_07/chain_1/latent_samples.npz": "03c174b6e0fd0ae2bec6bfbb03d9b7aea6286334e3ea8285a64411d3ec33c459",
-        "test_07/chain_1/progress.json": "a739f4aaaaf01b7fda076f94954dae70638c71a4c24fa11e77817968ce547f7f",
-        "test_07/chain_2/complete.json": "1450baf88030bf54e59f4a3c8da8cb8cc9ff1f0e3ec42ebe7f39ca1126159ca8",
-        "test_07/chain_2/diagnostics.json": "8575e3e605837769be00a1b3278fc9d65408adc4df83e7e0cf901cc64aca2ea0",
-        "test_07/chain_2/latent_samples.npz": "f6898995358f914eb7aedc9a125c5281372e77851ab4791f7f153bafb7af0375",
-        "test_07/chain_2/progress.json": "13974ca58a3dd555da537a6ddfc73e0cdbb8d2d08f3799ebc55fccc4c3407270",
-        "test_07/chain_3/complete.json": "6101577ba121617cfb96fc51c2baf6dd473ecd634c537e6969d6568a5d0fb69f",
-        "test_07/chain_3/diagnostics.json": "bd8c767702af894567d8c816e0365c8c9adddf0918c1e7f01e67aa06a749545c",
-        "test_07/chain_3/latent_samples.npz": "c4007e700d70a80fe9cec488343723a2166ade422671daa9619b6e36ed83a9f1",
-        "test_07/chain_3/progress.json": "2156ec1655065eb58dd9a7e270911e5cd2866ddef221e7421f6e1a57e444d2af",
-        "test_07/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_07/diagnostics.json": "71800d167c83ef6b7b071c5bb911e7f116690344c3f86fe3db27eecd11bee871",
-        "test_07/forecast.npz": "37683bf2535f0c6d974e52dbc062c615768c2fd80fc6830225e31ff56e55e6b4",
-        "test_07/scores.json": "d60f9abdadfda3bc678c069f4715f15c758c3d919ae13b5274268bbad6391f14"
-      },
-      "sha256": "9c8ab0df8c87e438f296eba03bf0906155657fe0114048a8dd1978c7a33c74ce",
-      "bytes": 176773120,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_07_final_20261015.tar"
-    },
-    "nuts_test_08_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_08/chain_0/complete.json": "a09674bbfacbf27890d4e23a761178c8f407e8e0fd7cb16c23498b96e0b1613d",
-        "test_08/chain_0/diagnostics.json": "f8fbfe4a1edb0da467a5195cf34026b8f7b5cb47d41e13d9e3f8af12cb5543f9",
-        "test_08/chain_0/latent_samples.npz": "87b48e1ff6921900afb5b5e2410f6b208ce94c7fd3cfa0db4255cbe4a76bdd83",
-        "test_08/chain_0/progress.json": "c89606bd31c3755f6f518a1cc769c9623c57d049a47bfc07d4e68e4b4fbcbb79",
-        "test_08/chain_1/complete.json": "62cb9b81ea741f24fb77974f552f55c1e487725457153a7474b001ccfc2b29d2",
-        "test_08/chain_1/diagnostics.json": "9c5544989595c3fcecc9ba01bc120a6804f0428af23a1c0b399f9540f9314c91",
-        "test_08/chain_1/latent_samples.npz": "2f37b42d080989047638546be8acb1d763b08d28dc9d3ee9e48c3fc9e6aa52ed",
-        "test_08/chain_1/progress.json": "49acefbe4b5a05298f2049bc9bfbe08208775ad9aa1808d9d3925e015a602029",
-        "test_08/chain_2/complete.json": "44af310dad767d184ef3d2c551d901d80416861c9d2d16907d36adbb62715d83",
-        "test_08/chain_2/diagnostics.json": "aee4c4daa922a246126df638b76753e1741e5f4dbe85424be9e29962389e5338",
-        "test_08/chain_2/latent_samples.npz": "f97a36311094f18daea695fd48cc4696ff941f2ab6eeb3a4cb8193ee008712ef",
-        "test_08/chain_2/progress.json": "f8a73f69b73c193037cdc7b79fea36242c0a3ab8c8422fff0f1d9eaacc2fd536",
-        "test_08/chain_3/complete.json": "94fa5b3a81bc01cdf24a532b83eaa6f9f7477b7165fb603b675a207c61e5325b",
-        "test_08/chain_3/diagnostics.json": "ca0fb74dfe8dcd5e0ea1a1c91af3ce503e027dc650b2c2cc1607d270185b872a",
-        "test_08/chain_3/latent_samples.npz": "38624e8674ffd5a66af64a2d2d0f9903384922956150d78c749a1175e246a984",
-        "test_08/chain_3/progress.json": "2b8d6b277c3af09f00bfd38e958e9260460cf000c9224bcadad71fbac45a482b",
-        "test_08/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_08/diagnostics.json": "27c6f64029a300b5a6e84dfd3218c1a870a0e2a43bd9b7f500eca2946aadf72a",
-        "test_08/forecast.npz": "4aa2604b34ac665bc2547920c3cdb46ce8e40c0b39b37abd59dff2e67d27b9b9",
-        "test_08/scores.json": "04b5b92c3af5fb8043457aab387592461a26107a6f8526531621b72c02a75020"
-      },
-      "sha256": "57de2ee3b8685d74906336dd9ad53b74917a3787789985bbea4943b85f50e933",
-      "bytes": 176076800,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_08_final_20261015.tar"
-    },
-    "nuts_test_09_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_09/chain_0/complete.json": "fbc27b60ce5ca14a2e11da6c94ce52264f528631a2d1585ac0c3c8f188eddeb8",
-        "test_09/chain_0/diagnostics.json": "cb5f3608add7d82104ef1ed4ab7206398097c8fe0200492c585f33a3daa50204",
-        "test_09/chain_0/latent_samples.npz": "686b95167b0de593f20602569a42e6da249fc0e5f8a171444697e65ca6729e04",
-        "test_09/chain_0/progress.json": "ce0a6a1bb453570577dcaec26af81bc051fb66857edfedda0e635b32df1b69e8",
-        "test_09/chain_1/complete.json": "d650a500aca2aac71183d18bbb9323f3092c4476d7e999d44b35556c4dbaa916",
-        "test_09/chain_1/diagnostics.json": "c86f0d534ebf2e87176c47fb63161249a4576a1a9a533c9d0e58db2d9b576fb8",
-        "test_09/chain_1/latent_samples.npz": "e56e02e1983215ccd0024caa16405949706b1bf28af3ff1827a59627ac36e448",
-        "test_09/chain_1/progress.json": "c4561ce2c9c8808950b6768f1ee08bcffa504415ca234c96cce4be7463493748",
-        "test_09/chain_2/complete.json": "e0ce5563cc4da46be9a1cd8eb8f8407fe56e7da038b88c19b09c9476dba4ce18",
-        "test_09/chain_2/diagnostics.json": "4172f59c929be790306d6f6d2a7f13565f6081396b94863667ec985aaa5f81e2",
-        "test_09/chain_2/latent_samples.npz": "d998763d105d44c5b7571d41c3c7a863676d2d1238bb3840932eff2367c430bd",
-        "test_09/chain_2/progress.json": "1685ac3bc11025f728660a06eae94b72538f8473272f30ba6d23a90e655ae3f7",
-        "test_09/chain_3/complete.json": "22c832536c44eba5a9c046fb03cef7d46a4d878ab336645e32cb5d9fd35eff55",
-        "test_09/chain_3/diagnostics.json": "51a4dc7ac86b7744127fa4be3b8fbb2f181eb9537645887d04095edb9654de72",
-        "test_09/chain_3/latent_samples.npz": "b04778492a69bcda0d76684a431112447efc8e886df19cd20cc585f300069cbc",
-        "test_09/chain_3/progress.json": "6603fc6b85b6a1e085cb82c7ed1a2836a2011d406642e4eff8dd7fc76e6ff55e",
-        "test_09/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_09/diagnostics.json": "5564ceb7e647188c5a7a63acbd67ba9abe6c3f51cdb94f3f42ee01eb0615e1ec",
-        "test_09/forecast.npz": "d8ee9200801270bafbd0574902d872d101ed060d4ccf0fca0206a2c9ebc9b1d5",
-        "test_09/scores.json": "dd6886c96fa2c886349b4e3bbef1c39bef371e7c5c256d6b2f18e519341b4965"
-      },
-      "sha256": "78e9688f155853ceaf1e416a939df5c9d681fc25b0c03471382ee99ac4c6f66b",
-      "bytes": 176220160,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_09_final_20261015.tar"
-    },
-    "nuts_test_10_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_10/chain_0/complete.json": "60572755577d33ff94b1e8e94df9eceda6acca859580b404ddf1bc0fc8793358",
-        "test_10/chain_0/diagnostics.json": "7606f9372f0b6e9217122c69614317d592500d6a9db1e0ea0e4324440c59d954",
-        "test_10/chain_0/latent_samples.npz": "c6f90da2e60baf5bf0f9638ea8ed81cd0b18a46ee40e3a7afbcbc542b808d9c3",
-        "test_10/chain_0/progress.json": "fe71a84c6941be788e82a2b724cbce3ddb9f859d3df77c84997f34b3e04ab66e",
-        "test_10/chain_1/complete.json": "72d10ea77a14865dee0be5d4ed32534dde4d9e9b3184ba826a90fef14f9e8be4",
-        "test_10/chain_1/diagnostics.json": "d36bb4d9aec63d7952f5b99ea0f8895b07b0100bcf8d07f9e825bcfd5ff7d01c",
-        "test_10/chain_1/latent_samples.npz": "dc49f286f09bc470c1e63ba02b548ebe09e3276f4e3f0918f31a6541502e23ce",
-        "test_10/chain_1/progress.json": "0f60d71c96574f49078b0e3df0d62e5c35a31dc9de10ec2791538416295d1832",
-        "test_10/chain_2/complete.json": "b5ee1e1992d05b9c936f74af87b6b7c0d41be84465bf9aa03d86936463fefc5a",
-        "test_10/chain_2/diagnostics.json": "e5b454bdfda880c1c18d543f79a8730f612f524c469cedafc550281c3c74dfd9",
-        "test_10/chain_2/latent_samples.npz": "611758314450863f02d032368ecc4f051db2236c308bc3931aa568028f971180",
-        "test_10/chain_2/progress.json": "7643f9a2df3d38cba7107bc9defa8f7d696f4603eaa4b87c11857c2931a7b1bf",
-        "test_10/chain_3/complete.json": "7ac35fe3b35e79edd4cbbf4804701c6e32199abbd5ef98f93f90cacdf071ad2d",
-        "test_10/chain_3/diagnostics.json": "bcf3b97ad3e5e81b4ee189306aca4c0c6ada5c0f9d4af415f8cafca55937f40f",
-        "test_10/chain_3/latent_samples.npz": "865b5e8b3b8a0aa7190f2235845c3a40f7109f7821463cccf46120d5e5e35b96",
-        "test_10/chain_3/progress.json": "7cb24550f11bb9da6bd556f93276332152cd6aef1802140caf2bde5d24ec8ef8",
-        "test_10/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_10/diagnostics.json": "e072e6718ee26ab9fb26d4db4fe3690a9cf8478d8fd160213fb715a46fbb307f",
-        "test_10/forecast.npz": "6a26cc47d036fc1745c28920ed3a2cda535c38392276539e5fed581e127541f5",
-        "test_10/scores.json": "a74f650310e631560be9ed2f496e9da37349140b561e008fe89f83e9acfc4f5c"
-      },
-      "sha256": "0147cec97fc7d39805eca0768099bb91ed02f8af325e03e9c1bc3f1556f03d9a",
-      "bytes": 176404480,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_10_final_20261015.tar"
-    },
-    "nuts_test_11_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_11/chain_0/complete.json": "d9bc7bda6ac8c7b8af6814ce2e108697d3a9789fa1a095bec5c48ad2ac1feb7f",
-        "test_11/chain_0/diagnostics.json": "d16ccb485fcf7e24779256ca87d334b6354f5712602b8415492c237673cabe4d",
-        "test_11/chain_0/latent_samples.npz": "e6612880fbb80ef78c62510e83b0d08b29869ade26a78e6fb6d8b8c698e97b71",
-        "test_11/chain_0/progress.json": "06e6849c595332cab7ffb8717f2b285d15d52377dce36f58368d3d8e9db10e49",
-        "test_11/chain_1/complete.json": "b155253dd3810a5538a51971e3e69765b5a1a21734b7f506bc2dd998c5ef5545",
-        "test_11/chain_1/diagnostics.json": "3451365aa374b9f822ec8afda50bcf03d2b0adc28820d5143ebf4eb75966c337",
-        "test_11/chain_1/latent_samples.npz": "88e27226b144097548cfbacde83e7d0f18741cede878903770c2242dd06ad315",
-        "test_11/chain_1/progress.json": "cadbb69e3e2d2f7df176cb74f909a3c2c9224a1429709b561f21201fb8602aa5",
-        "test_11/chain_2/complete.json": "286676d6fbf858998f8b47ad5b1eb4f34db542fc01410ef7b5a39662e233ebeb",
-        "test_11/chain_2/diagnostics.json": "b3acda77915dd6e28005aabb2f0a4ce84a5425f193921a6185ddff35c00c221b",
-        "test_11/chain_2/latent_samples.npz": "3579b1f3428884397f415745b784640f279a164f7691d8fffd246594887aa838",
-        "test_11/chain_2/progress.json": "a49e1479672946e9675018e0bdc88f54ce887c5f5df7b4e7f87c85cc94d0b2f4",
-        "test_11/chain_3/complete.json": "baec39e39c644e0a6780cf04d0bc5e4930fb73688e5981e89ff87eebb7652fdd",
-        "test_11/chain_3/diagnostics.json": "ed9be031d6fd25663987a88317ea94936d51d4e917b926507b206b0b74945b6c",
-        "test_11/chain_3/latent_samples.npz": "146a9fa4c352e0f36f8046939db79e3bf568ba074798eb656b38a833f5b7dbfe",
-        "test_11/chain_3/progress.json": "9a75208e84346379090dd467553c73e694484d567eb41d114b2b8d46ad404a1b",
-        "test_11/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_11/diagnostics.json": "b9b12a16f09f037886611eb0a2e4952c00f5cd2b29aacf4ca55e27aa819db66c",
-        "test_11/forecast.npz": "aa3ca12345b6a969a14d48a46816ee898aaed7fd6c61514dbe3bc2e3aa4109f7",
-        "test_11/scores.json": "e249f78fcade72ceeac3d0a5473e46a067510b75c24fbd1e1c83f0d72971cd0b"
-      },
-      "sha256": "431e394e952a5f5d3fff897df87bc1a46b3e894651d8ff36587ef8e04570a730",
-      "bytes": 176250880,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_11_final_20261015.tar"
-    },
-    "nuts_test_12_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_12/chain_0/complete.json": "655ba7ba64f71644a8e21c6cecd1c58a2fa159af852ec5058050f7ef6440cfe5",
-        "test_12/chain_0/diagnostics.json": "2698dffde45a3d2c497a1ce682966a6eade2f978fcd8f8e7a02e516bd9356bde",
-        "test_12/chain_0/latent_samples.npz": "10f1de5e44209a332ae5cfa8b4c9f0ee637c23d0797dc7f3d6dd17b14eb036e7",
-        "test_12/chain_0/progress.json": "b24a8326e1e8d31dc028e9d4f5258199a96dd96ac56b06969b6c007d2799002d",
-        "test_12/chain_1/complete.json": "d75f4bfc7154ff14e01ac0281a964933a50280d7073182518daee05151f17e08",
-        "test_12/chain_1/diagnostics.json": "26fe33c1e15e5b2f7742bf977ba73f0cca19d1aa215de5447a665f216345c385",
-        "test_12/chain_1/latent_samples.npz": "1fa294833da131405186c9349878ddb108ab1e036b88c51016c70afeee4745ea",
-        "test_12/chain_1/progress.json": "e2f17cfac031417484fbdab4bd6e968c0cdd0628cede130d1ee222c4a87a0e4a",
-        "test_12/chain_2/complete.json": "34e2a1b0df934518e3c6dcb8676884a01e1b3bba5a1779514af2337a9b9dee26",
-        "test_12/chain_2/diagnostics.json": "a16e441ce3cee4b5a1f5a39912c6c0253d3d794757228a4b614b8b64c5f78265",
-        "test_12/chain_2/latent_samples.npz": "422984a2dba280580faaafc763d5b2b139a824acea673f9fc54648be9a29beba",
-        "test_12/chain_2/progress.json": "1c6b71ae747a41560928954aeea45390bdd997796dd03777fe744fb682117931",
-        "test_12/chain_3/complete.json": "5faf6bcb9c930e7ca20b80f9c0b7ed608fc8ddb22ca29804ce1264b1c83890fa",
-        "test_12/chain_3/diagnostics.json": "42d13e272ba9536273806ad7ba10ad248e3b2719a54f3cde0a7cdfd54c916a15",
-        "test_12/chain_3/latent_samples.npz": "1061a108f3ba68f4e96ba815208629aea6e87101e8a89367afe238e435ea9cec",
-        "test_12/chain_3/progress.json": "e613e27936bfe75f49b673b4d75a0da967f418343f67e9bebe0d825de070655b",
-        "test_12/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_12/diagnostics.json": "499b72a9d32341f9c8542c4ca0c98376276e192ecf939e4b044feb01a02b6bdd",
-        "test_12/forecast.npz": "2f971b2c5847eb1ff2108cd00ae6b200ab0f72a1e95f3bf86ca2c38e97f919c2",
-        "test_12/scores.json": "c17dc3151c63bf0cb6494e52c4e65d4d6618d53d373893d42e352ed3f9d97ef8"
-      },
-      "sha256": "0d0420e39c5a27f282263da71bc9c97590a00bbf6eb58d32ae8e2f0b7e00c7b3",
-      "bytes": 177336320,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_12_final_20261015.tar"
-    },
-    "nuts_test_13_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_13/chain_0/complete.json": "d9c60ba29c4d87af64308a125b6bccadb45d237c81c83df45b7f9ea77f30f2b9",
-        "test_13/chain_0/diagnostics.json": "ed3399f0585e83fd0b88a80378b18446e011c28bbd872446d5db45896faa346b",
-        "test_13/chain_0/latent_samples.npz": "b11a9c2d7ccd7f18ed7f03a8d4d01aba7f82376ccf24e08605275a7660ade9b3",
-        "test_13/chain_0/progress.json": "b8f8f875a511f197c76f5d305f0ae33ed8e95f7703eb9acc6f69a4467b9a6c89",
-        "test_13/chain_1/complete.json": "a67faad2519e515c4b86a8327ce2080bf0662365d5e81800bb413b2faab448f0",
-        "test_13/chain_1/diagnostics.json": "c65bf4884b568c2271090934e2618f51edd8a1f8c443f27885a1de621b44effc",
-        "test_13/chain_1/latent_samples.npz": "1b5cad2cc2e56fd3ee99f7476bb6e7f8b69a28bef9b5036444471e411fff84da",
-        "test_13/chain_1/progress.json": "53db28b9f70db2d153837700928e565d979ff6648d5fa23554183f10b5e64ca0",
-        "test_13/chain_2/complete.json": "086f06bf1f394692fb986c033fc86913b3a682da5d07269a58d38be16910ccb1",
-        "test_13/chain_2/diagnostics.json": "5340bcd96f643bba1a3db22223c6c44c82dd546a0ab71bbf036ddd2b6d670db1",
-        "test_13/chain_2/latent_samples.npz": "265dffc2bed93a6ac55a15be4c5640ae62636a6707be6119a107beabb259763a",
-        "test_13/chain_2/progress.json": "8a51eef7cc92ddb1d909337c9b690bfc32ab35e472094dbe3789e5ddc3c158f5",
-        "test_13/chain_3/complete.json": "3226fd9457a41cfc16f6b0180071a0915a4e70fdccbea2bd2bc5747b9617fa3f",
-        "test_13/chain_3/diagnostics.json": "63a9d35fca29c39567e2229d18d255f52933a0ffb1a42356d4b40a947a59c131",
-        "test_13/chain_3/latent_samples.npz": "3374b40cbe268e85870404c734b547eb4d0039e6a73a69176b833ee345cf6088",
-        "test_13/chain_3/progress.json": "d27e41361b5f9d0cdfa104a1e15aa08fbe1b5e3092644358a223002d7823f354",
-        "test_13/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_13/diagnostics.json": "0cecd878ff1594a8be259873ff945e1c71f17090655cf2acca762cca6fe07929",
-        "test_13/forecast.npz": "c9f49cd0834c5761466267e7e3b2a09efd21a3e10e189ad3971e75917cce5d76",
-        "test_13/scores.json": "fbf9f260cee8d4255865150f965ad58c29c1c774f138edefddc47cf8bd77568a"
-      },
-      "sha256": "59749987e013708d69410a991373f2fa67787a52f24314aae7b14b8bd633303a",
-      "bytes": 177735680,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_13_final_20261015.tar"
-    },
-    "nuts_test_14_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_14/chain_0/complete.json": "3d4d523280c7a998987a4f4ee36c1abcbf57641e34292aba15cdeeb9a1d88e3d",
-        "test_14/chain_0/diagnostics.json": "79f992ea4c360b5c9827f577f9baef6ce40c2caef21030667ec57b46be923f18",
-        "test_14/chain_0/latent_samples.npz": "bfa5dfbc6c3e208ce26ca4c55a8ce68699dac6a05d1edde42433823b032aa53b",
-        "test_14/chain_0/progress.json": "03da47947111e765a92ecbbab78b9b92599234d9f3a3d6835772f592e186a9b1",
-        "test_14/chain_1/complete.json": "05ec78cc59c5985c27942819b503ee2c034484783dff6843764c8d5fdb6234be",
-        "test_14/chain_1/diagnostics.json": "7fe10849c83aae23fb5ba1a798d4a1bb32ab33cb8a64c850d05001d6cfcecc4d",
-        "test_14/chain_1/latent_samples.npz": "da1da238e72103a18384ed3eeddfbd6e8a411f3ea72147a414aff4c6d693c131",
-        "test_14/chain_1/progress.json": "334d8005b2f3cc85d1c683e47966faba4bc11f88f8132654b5a6d91acb34b651",
-        "test_14/chain_2/complete.json": "2b2bacaac648f68dcbe927eb5752f5acb22eee4c2f834c23789b1fd5b93ac6ca",
-        "test_14/chain_2/diagnostics.json": "e10db2db612e638d03a6ba8fa43908d45913c25f48a8597da47c33e1d3a80d14",
-        "test_14/chain_2/latent_samples.npz": "e765a2452c9e202e4dc15e8fef2983b9d5998ecdf6840adb30b8be41177a2772",
-        "test_14/chain_2/progress.json": "9d46ed3e174df36a70a2aecd0f8bf6126f7266da49a33622b1bd487fc01321bf",
-        "test_14/chain_3/complete.json": "6e8f807e1615fe0e6dca39500d7edc65dbc340b4ee0d595ccbcf3bca65747406",
-        "test_14/chain_3/diagnostics.json": "dcab8b30a3ee92e08af0eb16b87846a2b9cf41d36ac6c35f899a3e75168db8a4",
-        "test_14/chain_3/latent_samples.npz": "b8f3276c9a74155081d5255ce8690df927b929c2b21b405e105c6e9fbf3765ae",
-        "test_14/chain_3/progress.json": "7a85dc76c4aa1e60eab2b0bb2b67f2426e3ed824224e1dc74da04180229dd214",
-        "test_14/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_14/diagnostics.json": "45627d8888ab8366792c2ea31817a2a2521a87f4756a195f14d7b7e09577ace8",
-        "test_14/forecast.npz": "3b08e19e32626a595e6b40b0e3fae77783c7e8e259fa11321a0721e0106e4ef3",
-        "test_14/scores.json": "11129bc3015f772bd11e6cb0a97c5dbeeddc7b510710bcb796ee04e5efc2759d"
-      },
-      "sha256": "ca14771462688717c88de523a3dd3dc3507b7d666a268809bb2db1de981943f9",
-      "bytes": 176322560,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_14_final_20261015.tar"
-    },
-    "nuts_test_15_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_15/chain_0/complete.json": "d030e95e4e371a76cef98a401288b83cfca8ff49b8f053a58056927ca8c2547b",
-        "test_15/chain_0/diagnostics.json": "56e5a3f78c40bb9b6f6136f3c9602ea80f4f87ace8f0a3827db38117172533ae",
-        "test_15/chain_0/latent_samples.npz": "db083b013eabf2bd6afd2217d6a6be81167182a71939589c6c1fdce907200f66",
-        "test_15/chain_0/progress.json": "e5b13d70981cf33b7f6f3a76b590f31a9bd4dca810307d23c2950f7847f93f53",
-        "test_15/chain_1/complete.json": "64c47f81da0b114abb2cdba75e69e94716e94cf2ce6d0293d7f7e5784adcee1f",
-        "test_15/chain_1/diagnostics.json": "014bf88ce54405b7b900c43ac21f1248beec2d92721c436158d41c04913d18cc",
-        "test_15/chain_1/latent_samples.npz": "91d8b71aff2771040521b0a4fee5b3a82269b84a35ba5480f7a8a5258aac4a3f",
-        "test_15/chain_1/progress.json": "9de81e9e14c3a349e93462176597af84c1ff58754438cc425a969c1621ba948f",
-        "test_15/chain_2/complete.json": "83d7d9ac8b1568fa4bcb733689644dcd85a1186a7ce7ae7495cc908c6afc890f",
-        "test_15/chain_2/diagnostics.json": "da61de02db77510b6359829865139861a167444ad937d28d77d68760c2c2efc3",
-        "test_15/chain_2/latent_samples.npz": "a0b0629f0512f534b9759b95f08e40944d429ca7ea5bdf751da2c97103d6af59",
-        "test_15/chain_2/progress.json": "b877649ad19b82ceec639966d6b41b41e8029dba68c9926589b2370326285afe",
-        "test_15/chain_3/complete.json": "d0546fa034a74ff15722c1dc2a0fc5210350624b4cf06c815cc6e1feccb6a153",
-        "test_15/chain_3/diagnostics.json": "992d8215d28dd4d91274e0450d9dee194dcf56e76a9d07c75dd37dad4ac19f06",
-        "test_15/chain_3/latent_samples.npz": "c6d71831aaee0f2f8d0f049d9b049721ef53a04e1ec057c10d422572f47ee781",
-        "test_15/chain_3/progress.json": "afcd4e24a7bc3225f79fd79c0f5292addc17e53b860762db86584e145ce9c733",
-        "test_15/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_15/diagnostics.json": "11ffebda62178df9f58fefb793f59b210f7be6baa948bbbbfe43123b9e38d31d",
-        "test_15/forecast.npz": "bb5a2cb0db3823851fd76054319ac16fd2129f50f7cc195b53aa1021fe77a073",
-        "test_15/scores.json": "d646134fb501d14c98388e1fec13631c1f1f2ed50ab414c77110f9c4bd156850"
-      },
-      "sha256": "dafbbf4accd06a8fa7bdaee9db6ea86910c2719001dcbef27249eb5333503bc5",
-      "bytes": 175902720,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_15_final_20261015.tar"
-    },
-    "nuts_test_16_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_16/chain_0/complete.json": "506054abebc3a5a2ccc20b65fe1703c9cdf5161c85a1cc1d9e66c05f498dd7ac",
-        "test_16/chain_0/diagnostics.json": "06d233609c16d43c0a99b6addffc4b3103f093c54f9147420aaa9e0d5b554445",
-        "test_16/chain_0/latent_samples.npz": "b26b9adde078fcbc8c17525595a5103dcd7e972e6ae092a5fa9b288c5ab5b607",
-        "test_16/chain_0/progress.json": "64f404bc9fcaa3b1eaa1d37c3bd70eddb0a4507ae9ace6df2aa4de640a606daf",
-        "test_16/chain_1/complete.json": "38cc42979fa6e4485971ae88ac347df030f421cf52c78d90c137e89b95786d53",
-        "test_16/chain_1/diagnostics.json": "016799851fe55b0c53c5b059b508884007354adb3e794556d0fc21610f877db0",
-        "test_16/chain_1/latent_samples.npz": "d858147cb2adf9e07116eb2eb9401ec930ca2403069d57a57147afe81800b2a9",
-        "test_16/chain_1/progress.json": "733d43b3bbe1a10ac41ab373b8fc88356f173e1adef4c74a45de0586e67d685f",
-        "test_16/chain_2/complete.json": "352b78de1721e201771b3cd4e7c31ceee59fa5904ffc187426af7521e4c464ff",
-        "test_16/chain_2/diagnostics.json": "bb57fa60585f215b46138ca8d9a1239d09c25d37b7ea33e72c0c3b611fb89a07",
-        "test_16/chain_2/latent_samples.npz": "50adff35a92a3a615960dfd8e88df6a7a0cdbc4ce2d3cae051fa42249568437d",
-        "test_16/chain_2/progress.json": "b88162420a79c9ee57de7f8e41ca017f083f832189f8ca880854140de8a4df88",
-        "test_16/chain_3/complete.json": "e4bd422015df1f611d3d643005cb18fbd4ba15815eb9f9426f56051d687bf9a6",
-        "test_16/chain_3/diagnostics.json": "f22778c5190dc3375d8906f204247851f75b4131ff99c29e317e225318a70924",
-        "test_16/chain_3/latent_samples.npz": "7a3e55e071b606aeba371065370ef2012c8237c310ae83505a6965970efa56cb",
-        "test_16/chain_3/progress.json": "10dcfc1eebf7a35bcdd33cdf8f131ba66abfdad5e5e71fcbd71443a4056e0a0c",
-        "test_16/complete.json": "61dcd19176fb2617f5b6877857ec8f220989b7ec1797f0128bdf7484af11a10d",
-        "test_16/diagnostics.json": "32161e39f6a2415b521b06bcba1ca01ac4a3d348a8761506440b251f56a0365d",
-        "test_16/forecast.npz": "049faa8b191eb2485d63e942506971e7b61f9af04bdcd765419bcc355e6193c6",
-        "test_16/scores.json": "86cbff44f9ee423d0030e4cf100476b44db570b7a059bee746e21d0d2b716b94"
-      },
-      "sha256": "674c2ec8f57b60f0ef8f013b0eb86aac89cf3a4e959bfe46db054f18a7063f85",
-      "bytes": 175923200,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_16_final_20261015.tar"
-    },
-    "nuts_test_17_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_17/chain_0/complete.json": "d27082b845a5ac72eb706eea0a2673c55004814f9314ffa504ebc7734406288e",
-        "test_17/chain_0/diagnostics.json": "e3628a289deb51ce8147af3c76f8804b0e078df7e3c1704c1f69e4ad062d3cbb",
-        "test_17/chain_0/latent_samples.npz": "f923602e46279b8a649db8665e0bb4085790e914d68c19d8be2b601803ef4b3e",
-        "test_17/chain_0/progress.json": "6f026e977bb1352484f0bfac18e05b267a820d8922b02a7c5b34d58ec4621e7e",
-        "test_17/chain_1/complete.json": "900c3c35eeef8c6898b55b030a6a14a819c5d828ed1b83bd120dc6018a7a6952",
-        "test_17/chain_1/diagnostics.json": "b1c00a92f0d124974df894096fa7bea83539139514f232b7bf2c63681bd450c1",
-        "test_17/chain_1/latent_samples.npz": "8cc745c7286d0f40baac92c0c810f2b1b1c6f6059d5d478bd5273597c3158078",
-        "test_17/chain_1/progress.json": "feed656be7bfbdb673ac463b8edc6e4859af55c974aa45078861dc18634b5a1d",
-        "test_17/chain_2/complete.json": "f21bb429ff36ca76c9f4300ddce51af993c9cb592a57a2c8b7ba63bd5a5589c0",
-        "test_17/chain_2/diagnostics.json": "b2fc2a1edbdbe8aec8be2fefe8bf2cb88e7b9f162a276d85b645bd6aeb4a536c",
-        "test_17/chain_2/latent_samples.npz": "5f34d2f5c80f9313e8e43fbacd76434168c4f1400c56228e3001791bea9772d1",
-        "test_17/chain_2/progress.json": "2ec76039d6fdc29821dd0ba90d74faf7a959a5192284c5bfcdf28bdd3efe2b3c",
-        "test_17/chain_3/complete.json": "e07fabee8491e142cef4d2760145eb6453cca540c4e59eb27fecfe531564052f",
-        "test_17/chain_3/diagnostics.json": "3e29702412ac222bdd2c7bd583acf678062938113e52f8209f51e132526ba0b1",
-        "test_17/chain_3/latent_samples.npz": "0d07941b4bb6fe10157c39007bf134d064252b6c47adb4775f8863e7cf516bbe",
-        "test_17/chain_3/progress.json": "8a48996a42872c9f24fcce24f0567b59b998d294445e886d9daec5bb8416fc4e",
-        "test_17/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_17/diagnostics.json": "e3ebdc509cf492753e4b0e25ff7ed9971cc172af21ca2f6a490135a1541dda97",
-        "test_17/forecast.npz": "c0250169ca201567357e5ca838f5787a985c5b1d07c382fc8c0e8b4a39a1a185",
-        "test_17/scores.json": "68a2201c8ec01e209581df05d40e783e222fe64d56cf7bf2cc4b2b9236e4eece"
-      },
-      "sha256": "b51bef74ba993885d2a52558e53dfcb8a4e4f6930b244cd4cb9eb01507e4d20e",
-      "bytes": 177162240,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_17_final_20261015.tar"
-    },
-    "nuts_test_18_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_18/chain_0/complete.json": "f40b0dda483647266a66dfcddb036760ff13d48225cc6e6e2c881b3c30492149",
-        "test_18/chain_0/diagnostics.json": "078cc1298b419e780396d7f86dc47a960f459586c0c4b7b5c3eb9736f1e83047",
-        "test_18/chain_0/latent_samples.npz": "e96cfedc27ef78be4013cbc940c2781e6513f90f9c4ea61466afd756618adc61",
-        "test_18/chain_0/progress.json": "0629bcd93b96b75e2dafd8e66d70e9db9490ceffa5d2ad5f194b33e8a88b66ee",
-        "test_18/chain_1/complete.json": "ad2a2409aec1edda12817580af3028daac8bdd46c4c77a4e354079a8cd4f7414",
-        "test_18/chain_1/diagnostics.json": "265df6466f1c9ed208470aa57ebedfbae0311f463a22e6d386fb6d79ca5853a1",
-        "test_18/chain_1/latent_samples.npz": "0e3b34eb748bc73e5a67ec0626c5749f4b077acb6ff948dfe6c7cb4fe2a9567e",
-        "test_18/chain_1/progress.json": "322be176eabf4099c30a0233977ba993881a9077187f9f4dbf9205f917fb8243",
-        "test_18/chain_2/complete.json": "06bc142cf86f6ff9d85cc4283a48e3681ae8c71d86c83b21d7a18c30cd42d339",
-        "test_18/chain_2/diagnostics.json": "9b39c4c02eac179b66ca89a226cdf1ad658a29d05ff5cba5e3d6190a9e43d079",
-        "test_18/chain_2/latent_samples.npz": "cbea4a58c2a637facc79251057487fce7b7c25fd238567511e6785fb07d89488",
-        "test_18/chain_2/progress.json": "4445cd331e8221f38255103fc6f879984a3e08fe619663a4493c46f08753d404",
-        "test_18/chain_3/complete.json": "ab074c40289a8c599015b93a76eff80fed84035c0577665e8eb574c653c22e14",
-        "test_18/chain_3/diagnostics.json": "6ce07d6969e8a0b5907fc29a62a8b706aec4af5b4aa7e522bafa1cc8bff62998",
-        "test_18/chain_3/latent_samples.npz": "45ba541f15e4dabf24667498f32d11e79a02e3f7eec552a5c0eed1f9096b76bb",
-        "test_18/chain_3/progress.json": "d6e4c12b1c2e3e58175464168658631e09e9bad4d055508044d6dd1080960d3b",
-        "test_18/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_18/diagnostics.json": "ae154c87221dfdb075d6bac7702d7420c56a6c3fccf21407decba81c212ffa07",
-        "test_18/forecast.npz": "8124bec0c75867f6325f5f0aba51d956db26241b204b094726a19740dbe64a8b",
-        "test_18/scores.json": "ecf3d47b018799d2e7a9ac0cd38f254db542239df15b87b9f7ff28a7d5ef72a4"
-      },
-      "sha256": "2ad63d18a5c9a7be991e078bf16305b0adcb7c697b8a7c767f7d3bde5ac33822",
-      "bytes": 174745600,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_18_final_20261015.tar"
-    },
-    "nuts_test_19_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_19/chain_0/complete.json": "fda55fc21f33a8bc2f4549e5f4fa151cc4f5eb3d165f13248952f4b538478179",
-        "test_19/chain_0/diagnostics.json": "20d722faf7b64017f30577ad0e8429145461c34832c7a5a872e482cab199d451",
-        "test_19/chain_0/latent_samples.npz": "aed83930f5680c9ec416cd0bc97d6b71f4c9e4e0ed1fcc222a3d3ba7a21b22ca",
-        "test_19/chain_0/progress.json": "95ad4d5deef60ee9287e9884e14d36019e8ad49717d3c2a9564d9da923ef56ca",
-        "test_19/chain_1/complete.json": "0d44330f0262b0610f1dec049001328b0d26544be5513d46042c0308298ac77c",
-        "test_19/chain_1/diagnostics.json": "6d058595a831d45618a415a855732e472196313c27081c5c88b62c24c94f065c",
-        "test_19/chain_1/latent_samples.npz": "2c55bb1571fc3a3d0c32effed329040faa6627c1b0f7ad3bf49865585ddbd8e2",
-        "test_19/chain_1/progress.json": "f71a5caf8c833ba12da4cedb4f4ae57b0762b6f632e30551434016e927fdac0e",
-        "test_19/chain_2/complete.json": "e5d51cf1beb9f7c72c4adff6e71e11dbb20b8d3a74b68f4c46df77309f2f42fb",
-        "test_19/chain_2/diagnostics.json": "84127fc1c3db4a643770751d0606c39c4a49f8dd52621fbd60c630705b0f0a2c",
-        "test_19/chain_2/latent_samples.npz": "1130bcfd39ce82531852359b537f8c0d2d52bb838070cc6b459236cc6abe64f7",
-        "test_19/chain_2/progress.json": "7053df60fb617fbe66b2d2e2135ae058a8a12327edb957cf3a597cc315653a05",
-        "test_19/chain_3/complete.json": "bf6bed666dcc389922e04ef572f8c955f4c72057a778984a0157d3f2e4532193",
-        "test_19/chain_3/diagnostics.json": "30df2dae67aa7324c1267014328dfaade9ad80920dc96d1a85f88a71303c3f87",
-        "test_19/chain_3/latent_samples.npz": "7e746e1dcb0517290fcb2990bba44b30e790af5577fdb2e9f04e2249beda6672",
-        "test_19/chain_3/progress.json": "6d56d6730c0fba62fc902735a1925988af6da4cf495df5ff3a2b6ccb355022fc",
-        "test_19/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_19/diagnostics.json": "e22e646bf9abf79cd7a827cbe7fe7c245cc3f10126ac0098d919ab29ac31f917",
-        "test_19/forecast.npz": "e25f9b06628f0c3e2c40943abe7cd04bb149ff6d3c67a4744edfe9ecbce1ae0a",
-        "test_19/scores.json": "2ca57cad09d3a76f86aae8b5208af9369bbfa8a96cf47c1bfb0475935bc5f4c7"
-      },
-      "sha256": "f8a23c9963277e6cd99beb28f63b9362a0e44f792080aab100ebb484e29ccab9",
-      "bytes": 176783360,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_19_final_20261015.tar"
-    },
-    "nuts_test_20_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_20/chain_0/complete.json": "d122b6c3582e2a9a150ed18357cf7ce51b4bae9bc0686aa71152718d2747026c",
-        "test_20/chain_0/diagnostics.json": "acefdf056ddbac81f8284b2a67f7ebf0a6cd6e8cdfe2e9521a9bfe1da7ff21ac",
-        "test_20/chain_0/latent_samples.npz": "5ca3497b04d9f7f186eb4d1ff704d26ef22bfca30468e63d0c6ffe372d6e34d2",
-        "test_20/chain_0/progress.json": "3b00dfee548e231af78c941d38d1594a9677fd2f2a0b64d367bcd68c6f86df8b",
-        "test_20/chain_1/complete.json": "b87b0c970b50685a9698f56c895abf0a20d3d8b1c4fc6a1becf944d0646beb21",
-        "test_20/chain_1/diagnostics.json": "a01fdcb5ad799c8fdc4b0cd410d08a7b8c88e526215c78261c1a404cfeafa2ec",
-        "test_20/chain_1/latent_samples.npz": "05606c22545640732f94ace4ad4681e7ab26d80308da1ffbe0051dee51ecc590",
-        "test_20/chain_1/progress.json": "dad8b9ef6d8eb028b250fa46e2cb5703ff738b50f6d7f49102de022c945056cb",
-        "test_20/chain_2/complete.json": "8ba324de87acd1495182722c7e6105dcba06cf85df529f0fcb5b6ba22f174364",
-        "test_20/chain_2/diagnostics.json": "cb6412678f42eb438861beea8eb240796c52c58d78f76d43fa1fa485aa4b85e9",
-        "test_20/chain_2/latent_samples.npz": "ab3cdac82f7349fb5a4b81bae6b165945d97871ad1d99a207cdf627fbe27f720",
-        "test_20/chain_2/progress.json": "5573c1aeade5e58fd37add55123d1e77108c033660ce6a7d1cfc32e7d7d6d1b3",
-        "test_20/chain_3/complete.json": "054b23eb429edc664eef0da2e5a09ed295473311a63b29672933a53b0c27f7a1",
-        "test_20/chain_3/diagnostics.json": "a7bab8fb47af3912283551bc238f309e500f21bd1fb6f0c77883850807da37e6",
-        "test_20/chain_3/latent_samples.npz": "1ef463477255f5911bf13e168c7f63f43cec4d7fd1dcb43319a7eb2dbf33c0ea",
-        "test_20/chain_3/progress.json": "2cebc1355ce3b1c421b74ac8ec0ee9df04f260fe591c170c353eb1a771ebadce",
-        "test_20/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_20/diagnostics.json": "605cdfea227445ed2f9e9d194e5a2d6d19a14c143ee652dd72d469782e23bcaf",
-        "test_20/forecast.npz": "fbb1db61f3fc30e1ed208d0d6ccd87410d3deeaa8200dc74ddabace0605e3c56",
-        "test_20/scores.json": "359ccbad7b310468e125d54fa13db577015549723060285e16fe79fe6448f7c2"
-      },
-      "sha256": "3181436da88517d11e56ab08ec8599b0c425527e9cb63c90fd6c560a82a2cf08",
-      "bytes": 175421440,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_20_final_20261015.tar"
-    },
-    "nuts_test_21_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_21/chain_0/complete.json": "e411d6d5d9ad3a3d1cfc6f23f5762eb975a33738f0e724848555a9a687ce6366",
-        "test_21/chain_0/diagnostics.json": "bc490aabed0e0151f9db0cc7bd98c9401b3bb179fde329b1bf49b42b878e9efc",
-        "test_21/chain_0/latent_samples.npz": "bd27cf5b97ec82db02c1d06e0eca17501393102c091b301c349bdaab08e26376",
-        "test_21/chain_0/progress.json": "d43ab0c5310346d84d94c4234a05f0cb28de7c08993ee782b033cca472ae626a",
-        "test_21/chain_1/complete.json": "e1a3ca3c9423ce3247d40c7cf6f227f5f25cbc0fbd732e015db9a48ccd365b77",
-        "test_21/chain_1/diagnostics.json": "c234815f90478cab5863585b289de8c029f130fb10d46fca092d55b484be4583",
-        "test_21/chain_1/latent_samples.npz": "416fc33ff3c21db839e2756ea9397acc38eef525a785337de4bb6d1300145c22",
-        "test_21/chain_1/progress.json": "b10b9d97c146107f981ebcdc12df14a8422d297895f6a9d91f385c7a3958dea7",
-        "test_21/chain_2/complete.json": "12448641ddbf72a23752c11e605301a119ea4d724756b03398284672aa2710d2",
-        "test_21/chain_2/diagnostics.json": "d62e5c9378a9c73bfa49efc2b929f4ec08d85b615f5580973def00899624983d",
-        "test_21/chain_2/latent_samples.npz": "967496d9f1593606c43be79d8e02d7ae3df0727ff1fcf713ad4341abd43efbe6",
-        "test_21/chain_2/progress.json": "22cf95619cdb72d5decf99ccd02c6b442e91cc7a1fff670875e7dca13a7c040c",
-        "test_21/chain_3/complete.json": "b3449786e5a4dc1348f4dee22781d41b8f301bcdef2b487b4fde1c2ad4c633e0",
-        "test_21/chain_3/diagnostics.json": "247fddd83f856586aa013302bf9026e62b1e82ad72aeb48dfd90c70694bf6249",
-        "test_21/chain_3/latent_samples.npz": "ec1065a954c7d2875456f58f357503b9e887ad9efb05b172776895bbe0419e32",
-        "test_21/chain_3/progress.json": "3b7e2a5c210c245ad177a578dfb1bbb60301e1f2fd3beac668524833fe180947",
-        "test_21/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_21/diagnostics.json": "7977fd6568bcaf72316a8a8a2671c67bf27b12c754ac47539b097c182ffc2b26",
-        "test_21/forecast.npz": "752ab4ab8d61ea41fd04a9e3cffbb9c20d0939d1533ac5c02f705aa0229a618c",
-        "test_21/scores.json": "9357d4146ca20c6b8cfa25468c7975afaf2271ebce243a2e6dea23913c28cd9b"
-      },
-      "sha256": "269b371e7406b5f7a5427e75525efd5ff0a9a71829bb1ecb88d225250489ed5d",
-      "bytes": 175677440,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_21_final_20261015.tar"
-    },
-    "nuts_test_22_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_22/chain_0/complete.json": "8c8790073e4819915a5b4f24a1746d6b60e7eb26620358a687b92a98120688d7",
-        "test_22/chain_0/diagnostics.json": "0c2df61d57a854317bb827f37f274208aea3549818334e0b2f2016feed9c95ae",
-        "test_22/chain_0/latent_samples.npz": "0fd26c3c91605d04489e3148eb6a5b737ac3dbec478255a5ffd35042cb91b1c4",
-        "test_22/chain_0/progress.json": "984081df541f4fff6e199ea5d8b5f89960c440e360f4499696c6988f53220b18",
-        "test_22/chain_1/complete.json": "f2c944594f79df7f9b09cf0568afe0509911adc5c7b7add767813cb496c40cb3",
-        "test_22/chain_1/diagnostics.json": "e444b6bfae93c59684b2bdeddd1aa38c2d5a510853f4403d94ad3de0aa171800",
-        "test_22/chain_1/latent_samples.npz": "a831a0959e9588f8961b6ada37ac5caa34117d71e975ff3e47d4c356ecdf6aad",
-        "test_22/chain_1/progress.json": "e13140949e161c4d43e59e6199d568bcff25b3ec95c4737f34b34cd2506cd88b",
-        "test_22/chain_2/complete.json": "96463bc75edef0c0deedb2c30139e82188e1409fad5457d5a05e1b32f7aa5399",
-        "test_22/chain_2/diagnostics.json": "758fa19301c9e83d895367e485720ce44e2243c76f646babd598a8f75c1553c6",
-        "test_22/chain_2/latent_samples.npz": "21ea5bf8bd42432b8742a2a78a1dc55fbacb6d05f6f709eb53e1de3799cf80c9",
-        "test_22/chain_2/progress.json": "f9aa83f01c1ed64f0983bc1e0eeeb1a02f75a2f6c4c83fa74697faf4fed8c23c",
-        "test_22/chain_3/complete.json": "a821343267c47796f512180ae51e6059162f30dde18a9f8f5818feb9f38888f3",
-        "test_22/chain_3/diagnostics.json": "8f2027e44dd3fb7afa17759c8ec9479696b2a7ec443fadcae66eca042a912704",
-        "test_22/chain_3/latent_samples.npz": "20c81b310a3b2426c06ed8ec88ed5fa6b0cce7ccfea7183b1c59f08222e68002",
-        "test_22/chain_3/progress.json": "df01f2d60af35da007dc1ebf9ed85bcf736192c1311e509d93d32fee74843487",
-        "test_22/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_22/diagnostics.json": "93b1afe73306b9d3c56342ce85dc08d6d04ed1f845c41fdd88dbfe556bcf8c21",
-        "test_22/forecast.npz": "feca8636015ef34c2cad296aa063309640a8cccf06ed9e250c27b563a1d3b4da",
-        "test_22/scores.json": "1caf6d41a240546e21c0743ccba30ad4d1ff816232b68da22e17532ac57be484"
-      },
-      "sha256": "4a462a3adca1fe8e7796081a9b3357e10353cf78d53f33e13322c407eb8829c4",
-      "bytes": 176547840,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_22_final_20261015.tar"
-    },
-    "nuts_test_23_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_23/chain_0/complete.json": "4ff494f4fe05016f8e650c33640ebc313b05239305e3e14ad96deae5487e43f6",
-        "test_23/chain_0/diagnostics.json": "4e4fd5084cfaba7db742d4c1eec2bf9d5f569cafda335b2d80d8e3964777dbbf",
-        "test_23/chain_0/latent_samples.npz": "a7e95087dd8c6dd70784e0eb023254c08ad40dae6f8900bb1aaba82fd8271739",
-        "test_23/chain_0/progress.json": "f480eccf9886c1f88881cdf8dc26ce1a28c43cc0966e2566ccf46f85c8eb5267",
-        "test_23/chain_1/complete.json": "630cb1c4ed7d20c8f378e46a85c1f532fe09d41be14a21f427e93954ff32f39d",
-        "test_23/chain_1/diagnostics.json": "776049cbd042496c281d5aec6a188b1a8c2baf903abcfbdcd419b0d245f95d75",
-        "test_23/chain_1/latent_samples.npz": "3a486c4daa013e5614391952dae6696cdaa926d5f8264cb594459e2dbf128fe2",
-        "test_23/chain_1/progress.json": "acc7c50a1b34d9e18f5f534d702b8f86ce3315864f96f36f450a2ccacee683d7",
-        "test_23/chain_2/complete.json": "53fd2f5a859484715072e1682d88be3e67e469f113137fcd3502c0c785071aba",
-        "test_23/chain_2/diagnostics.json": "77efa98019d5a2a28744ffbfbe5fb1d0a005836a25f709b332b61c5c6b688045",
-        "test_23/chain_2/latent_samples.npz": "01afdbde04ecdc4199284f4f6d63fd8a48697dfcf3d17d45d99a22e2959e327d",
-        "test_23/chain_2/progress.json": "78cf27de7fe5f087972acae4f4a88ae7a0a9c4464d50aee861953abe5ab5e202",
-        "test_23/chain_3/complete.json": "faab47a45b9d78361e071ad01fb0870991b4a474f382721c8e056da548c98e99",
-        "test_23/chain_3/diagnostics.json": "7b007472b7b9f0e49f89c1d02a2721f48d95dfc9daef2e8827b40a57bfa407d4",
-        "test_23/chain_3/latent_samples.npz": "688a6851166a83d477d4876075de7dbaa235915b807a6d67d5b2d2fcb28abbf2",
-        "test_23/chain_3/progress.json": "d12602dd9934d29aef0da2721c024d482f7a7b34eb38bb7ff2abfabc7758e799",
-        "test_23/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_23/diagnostics.json": "c43b3f3d471cb77775b3ff9ba29fb6602cae0bfa7a40bc4a16a6f00826fee97c",
-        "test_23/forecast.npz": "def2c9a43fe7817f4afb5af643535e900cc09e085266f0996e833acee09224f9",
-        "test_23/scores.json": "07bf1d177f11687c6a9189b0b00d22bae8722739cfa75001e82ff0beee1ae8a7"
-      },
-      "sha256": "1fdaac48316b84522a5570932e1f389a3a3d3d9bd414ea73ed29b2b831ab3c6b",
-      "bytes": 176998400,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_23_final_20261015.tar"
-    },
-    "nuts_test_24_final_20261015.tar": {
-      "group": "nuts",
-      "extract": "nuts",
-      "files": {
-        "test_24/chain_0/complete.json": "06c0a6f4d85739ab79f4117aca75f049e4176447c1af50e430731a95450a914b",
-        "test_24/chain_0/diagnostics.json": "251f66a2b6d60119498d6c329ff36373b74e0e0779778f14d2fbab45112943f4",
-        "test_24/chain_0/latent_samples.npz": "02f4f7642de5544f0255a76a68274161ab2ee096a1449cab67c2c96dc7ba75d4",
-        "test_24/chain_0/progress.json": "fc3f6ce4713a09547c8173fa7fb61987d5785f7c4ae6e969dd2894ce36ef5386",
-        "test_24/chain_1/complete.json": "66767aa77a6be87d7a687b9a6bfb36ab96475c3f94467b3b075792ff6864abd6",
-        "test_24/chain_1/diagnostics.json": "aec897d982bb5afe92913be34c620875059e02e0feeef8761dd2b644bd0e9786",
-        "test_24/chain_1/latent_samples.npz": "afdf96fbfb63ee74a0ec41d523643c3a24c2da7ec70d39827f5f8dc896897a7c",
-        "test_24/chain_1/progress.json": "73865a66216480177edb34e090f0295748369d9e922c949ef8752083e85cfbcd",
-        "test_24/chain_2/complete.json": "d728d91d2894186fc96fce4a463e6100bc883d40b8f08734185107d0bc968c62",
-        "test_24/chain_2/diagnostics.json": "51aa71eba8b1791fd1f1b703d43fcfd8a9ade65aa27217892782b3d8e406c003",
-        "test_24/chain_2/latent_samples.npz": "80c68bdfb8efed1f6b87d68560701e6d1795cbb76e2435d23a548e634adc3578",
-        "test_24/chain_2/progress.json": "24aa87bddea5dee1ebfeb7954f197da1630a7e3fed032143f634ffadacb4a144",
-        "test_24/chain_3/complete.json": "3c063bef6a7ebbf40a1c19006e86b5e74f9fcf5be97bdc978f91a95b6ee6e2bd",
-        "test_24/chain_3/diagnostics.json": "e0c13cd356a89e9da19a7c405a93e53fcf8331d501b7bcb2513865be2924f565",
-        "test_24/chain_3/latent_samples.npz": "bf6927e1ded62c43739b2de90c030ed44ae74d1d22b283743b1cc1405bd51c72",
-        "test_24/chain_3/progress.json": "ca13714b85dae99835921b13e2b397b716baf136f04dae6e9471e2d8e1c6d3f9",
-        "test_24/complete.json": "7a9e554330f8fb3f3d88362a4db84e378c2310863ec89f4792116751576a0e45",
-        "test_24/diagnostics.json": "685e9125a853f30fdcc6d81876c713d853689962a7633a6fe1e03a6bdf87a34f",
-        "test_24/forecast.npz": "1923517b1ec1f1c3e9e2f3538efb1f7cab8374cd9130cfa999af991358532ad6",
-        "test_24/scores.json": "39ba7f5e460d3fa63315c4646321d4438b086f705af5baec39b7381192f33d93"
-      },
-      "sha256": "46d6ab80bcf6498f4315da70542fc0c4ec31ad828cb6f12d34a2ad7996e63f4c",
-      "bytes": 177336320,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/bfbe3aaf483a5d48bc28df3f2efdf1188097e412/nuts_test_24_final_20261015.tar"
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/pod_bank_296b9975.pt"
     },
     "fe_sampling_cholesky_fdc8c5e.npy": {
       "group": "fe",
       "path": "finite_element/fe_sampling_cholesky_fdc8c5e.npy",
       "sha256": "fdc8c5e1ed73f3e25b6564ad679beb6d50c738da439a9631dbe1f39c06cacf11",
       "bytes": 134217856,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/360734bd9138682c1c011064bd0971c926682355/fe_sampling_cholesky_fdc8c5e.npy"
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/fe_sampling_cholesky_fdc8c5e.npy"
+    },
+    "nuts_pod512_test_01_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_01/chain_0/latent_samples.npz": "97cad26ae72f809a8cc99c22e97e694d6185b2ede70583cf31cca8207e0c3d01",
+        "test_01/chain_0/diagnostics.json": "7f2e90a5288f7c3fd0ce6fd5b97deaf593184d2cf7937a8c0874798bff2c2a6a"
+      },
+      "sha256": "ae8c0394de4e888987786ec3a0da7b0468d6d7d455abc45033f2ed89c98bd669",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_01_chain_0.tar"
+    },
+    "nuts_pod512_test_01_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_01/chain_1/latent_samples.npz": "3e700668a27749dfae4baa86ba8e50cde6e640816a24b943e51a533728e6ebe2",
+        "test_01/chain_1/diagnostics.json": "7ba9169f715d5c012ae1bb658c3afacef5f0634426e7c9e443eb333a15e451ce"
+      },
+      "sha256": "3d80b5214f370822e09e710968c48c99c13ac9068c54bbb021724212b8abdb4a",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_01_chain_1.tar"
+    },
+    "nuts_pod512_test_01_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_01/chain_2/latent_samples.npz": "a04da7a63a9959e2f2908bb7c98a1f3f3494610c66aeef44d624a28aa58db001",
+        "test_01/chain_2/diagnostics.json": "472d34df429c82aef944aeb9c21174a29f276b0a2a286cf44c09c7c8b0506daa"
+      },
+      "sha256": "901514281d4d1723297256bd80b508c41c39d0984f3190a332e841c69c1c4f12",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_01_chain_2.tar"
+    },
+    "nuts_pod512_test_01_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_01/chain_3/latent_samples.npz": "8a54d66731139852137c2c0eaae0880cfdd3ea1dad105efb6c854476f72930f6",
+        "test_01/chain_3/diagnostics.json": "8c4f73f85112f48d28b1c83f927c5dfa501e8a08f805ac9cef7e11868ea528e6"
+      },
+      "sha256": "31191779df5ca0f87a14b9cfd16a3102864e24caa29853c034c47266ce3419e6",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_01_chain_3.tar"
+    },
+    "nuts_pod512_test_01_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_01/diagnostics.json": "805f370673f45304a7d9d37aab81ac5c8a88fc0eb70a2508508789601d072b07",
+        "test_01/scores.json": "468d3c85e35e1177d2227cf108616d9c493c6bece0534868df5c3dc3a179a73b",
+        "test_01/forecast.npz": "f22d8ea74be4d15ac61581a04073b992cd5b31b92d164a6044f08e6899093ed6"
+      },
+      "sha256": "2b5b54fd37a183d112dbe3225ff3553ccbae0f6ac26c86d2201e57f76a66561d",
+      "bytes": 42618880,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_01_forecast.tar"
+    },
+    "nuts_pod512_test_02_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_02/chain_0/latent_samples.npz": "01f59c63fe901b9ecd1166bb0df8eed39563c4d0a3a6fbe38265f2f996d2fa52",
+        "test_02/chain_0/diagnostics.json": "19d68819b0d998f37716523d07bf30593acb9a724a29b2ad6c0176b27014bbeb"
+      },
+      "sha256": "0fc5e15c8494abc8f7f64768df0595e1342480ee674a91648fcedf570a729c9a",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_02_chain_0.tar"
+    },
+    "nuts_pod512_test_02_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_02/chain_1/latent_samples.npz": "07024f9b20684439214fc17661ccc18f9a58879a77287149d70fc54b2115201f",
+        "test_02/chain_1/diagnostics.json": "64bb8b8f17e550fe0d5325ba2db04f6dc1426500c4e920651992171545ebee83"
+      },
+      "sha256": "af205306c1481047f9b88592984f7923f5d75705e13e207227fb4e198fda569d",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_02_chain_1.tar"
+    },
+    "nuts_pod512_test_02_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_02/chain_2/latent_samples.npz": "31921ca0fa8012de3594b99a2f50cd7557320d38c537ecf5c34a9ff03e167bb5",
+        "test_02/chain_2/diagnostics.json": "6ed5d64b34122414392ad3b208f62dca5dc709c0453054dd9c4c3d1e9b070750"
+      },
+      "sha256": "b89ddb7bf0e582629bed3d57ff4f29dba515817bf6aa4e30449eabe7a91de441",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_02_chain_2.tar"
+    },
+    "nuts_pod512_test_02_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_02/chain_3/latent_samples.npz": "d450f1f3a2bc42448a6c6a799f16dfb564ecd84a21696a933166198f8ba2f7fa",
+        "test_02/chain_3/diagnostics.json": "a324172a64a08f6e2a9fb50c12731eaac8f1f6b1774940ce99949e48695706c8"
+      },
+      "sha256": "50c0db4493346d50d856d395875016ba6c20ff4f8cbb16c985686349554d6c95",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_02_chain_3.tar"
+    },
+    "nuts_pod512_test_02_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_02/diagnostics.json": "3e1ea2391b2346100031b9ec19965a98d3a03422c48f2707780857ecab6037c1",
+        "test_02/scores.json": "b7d3e0d4ac4f68d3a23e4a071c612821822a740a8121d6176a284247454494e8",
+        "test_02/forecast.npz": "356ed7b96145f5e41d9c3631fb78b51029d25cf5ea558817123283501a731215"
+      },
+      "sha256": "139a7a97d0c2755d94e4689e93bf5cfa7c01708f836bc86d9aaa62347b714386",
+      "bytes": 43448320,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_02_forecast.tar"
+    },
+    "nuts_pod512_test_03_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_03/chain_0/latent_samples.npz": "1e39f3134dbb555e004d61319c34c4b2e8c737a3cf845bff2196e8654e3bc80f",
+        "test_03/chain_0/diagnostics.json": "341d69711eedb72fe8823235a4c7333ace56984cc6f7470e123e60498b4e4963"
+      },
+      "sha256": "21b45e81a520709f166dea1c0c54684ddf4560e4e2dcb1a9d040dc539db5b51b",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_03_chain_0.tar"
+    },
+    "nuts_pod512_test_03_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_03/chain_1/latent_samples.npz": "574f445c9573bec00e24cc9480a65f95cdc1f4fe809393a919a658fb20484fca",
+        "test_03/chain_1/diagnostics.json": "2619d5f495f6e570d610c31aae3d679b8d6c0f32470d5daae63189a53ece2992"
+      },
+      "sha256": "44e468b09421a5eadadcc0baa90ec8e4c119cc77ffcabe133cfb2cb48b0b1c63",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_03_chain_1.tar"
+    },
+    "nuts_pod512_test_03_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_03/chain_2/latent_samples.npz": "4f5bf2157b6ed5f08ffec81eb377eb2ae206b6417601473565035c85be0a9b4c",
+        "test_03/chain_2/diagnostics.json": "5eae22b3948f06d40865b9726d2d0b2f2fd919f15c221bfc51ca67ceea8f19ca"
+      },
+      "sha256": "62e201dfc9578f53f24a7bb7ffe8d6a98a41f7ecbf00632db07b3c04c25ca47b",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_03_chain_2.tar"
+    },
+    "nuts_pod512_test_03_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_03/chain_3/latent_samples.npz": "fb5af918fc0c031c65861caf9c0444219aec5e28b9c901f3d6f9e9ca999940b1",
+        "test_03/chain_3/diagnostics.json": "d03a6a3f49620c391cbac49f8463359e65c5e4cfffc4051a34a2a690dc1a87d2"
+      },
+      "sha256": "c8eafe1c1b95aff127b676d83a5bef974f72f387d57cb4d0313482d6e7c46c92",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_03_chain_3.tar"
+    },
+    "nuts_pod512_test_03_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_03/diagnostics.json": "80971a165b6684a0161466e5a17f671e3aaaade874c9b1674d4b432c45808faa",
+        "test_03/scores.json": "d77f46a44a0abbca8869eb91e6111acc442fd385708d91016b086056a456e6c9",
+        "test_03/forecast.npz": "c4734b7f3f83d9c5c24b1f60de56ca4a67f9d0afaef0782ccc3761549b0c5032"
+      },
+      "sha256": "53ae223a00d00d8a017ac0c84fd9c2e51be1e162643085400ef2097077c7799d",
+      "bytes": 43284480,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_03_forecast.tar"
+    },
+    "nuts_pod512_test_04_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_04/chain_0/latent_samples.npz": "ebe313f4070bc7f63e709e6c0e2b31bf1828f44489a7c4f2876404a3d4cd9de2",
+        "test_04/chain_0/diagnostics.json": "27881ded334e2205994ea834ed77f0246d0050017b22b91af8193bec15e170b8"
+      },
+      "sha256": "c90b28501c1c432c5ef62fa49a2088f1e80bf422c02be2cbd1b3358316e4870e",
+      "bytes": 32737280,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_04_chain_0.tar"
+    },
+    "nuts_pod512_test_04_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_04/chain_1/latent_samples.npz": "2c8379f495740b693a17cac16418d0947611bd54df3c04ff09f5f45284aeb3ec",
+        "test_04/chain_1/diagnostics.json": "e2bd7cd8ab6c5d6e564bfc7781607c0d7dbf3e8832d0a2e881dc27a3fe62e739"
+      },
+      "sha256": "99142b26bdc9defb478913ac08cd2626dcaca04a541c756a394ebace46c179e8",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_04_chain_1.tar"
+    },
+    "nuts_pod512_test_04_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_04/chain_2/latent_samples.npz": "ed82250c65d51b24201a47aef3e53e6692950f86c12a18574b093561cc14ca22",
+        "test_04/chain_2/diagnostics.json": "c21204d0078b81c9fd1fc39d5c449518bd28bfbac725bb1f69c22b652b8451c2"
+      },
+      "sha256": "a59c706d8b57cbc26d020854704a0065caf7dbcf5baaf9a176c3a23fe042d645",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_04_chain_2.tar"
+    },
+    "nuts_pod512_test_04_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_04/chain_3/latent_samples.npz": "da312db1baf16c687cf00df68e7106f61044f17a6a9c35d6e5e845a00eb2eca3",
+        "test_04/chain_3/diagnostics.json": "033a567c534f51dbfaf8f8285b06fc1fbd56b4da4cb25037619398a0fe4806c9"
+      },
+      "sha256": "ae64aa6128686822ef838d2d62934bff74b8a96ffa863403f68782c5a01b02ed",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_04_chain_3.tar"
+    },
+    "nuts_pod512_test_04_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_04/diagnostics.json": "2bc36590220d3521b052a857fe3e436d449ad564a9a86accd5d8a9db156a52df",
+        "test_04/scores.json": "64fc164d32e3414c19a9bb497b0625760a62eef5e3bc5278fca9ed45e5def43e",
+        "test_04/forecast.npz": "797327e48c93d838d0489d0f5e19b3412ecc7547f373185cd8a5add9fc23fd55"
+      },
+      "sha256": "e0890d44d8db7e556bbc6cc514559b7ef3e2cdcf8e51f104e23a173d2e5f57be",
+      "bytes": 43274240,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_04_forecast.tar"
+    },
+    "nuts_pod512_test_05_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_05/chain_0/latent_samples.npz": "649bf49dcc0e8e56e3b946d92917fc46be4a121e3e53cc61ced12e1c4c0489b5",
+        "test_05/chain_0/diagnostics.json": "82be9751dc75607326bcc7999a1907f76533b0b1b29a6081796a6e798142c3ad"
+      },
+      "sha256": "0eb5db060455c532441b6b75a6806e3108ee82ec64dd0273742185838b57268d",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_05_chain_0.tar"
+    },
+    "nuts_pod512_test_05_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_05/chain_1/latent_samples.npz": "2f806b82b9dd1ce7ddf359d2b6ee8a3547f19af7d4e0adacca6da43fb6a8d3c7",
+        "test_05/chain_1/diagnostics.json": "55288ae1e95545e3998796993f3d050995a0946c5bc049f39d794a81fcf7b645"
+      },
+      "sha256": "c5c796499762270e0014ce34597f21b04c6a4cfa4e8addc9b97130890d8e4a47",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_05_chain_1.tar"
+    },
+    "nuts_pod512_test_05_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_05/chain_2/latent_samples.npz": "01593df6175f97f7278379663fbf7dbfe039d94611934383bb6a03e24234f646",
+        "test_05/chain_2/diagnostics.json": "b7ccce29c976ebce8ae656d9441113a66cfb0c2c7b8790ab4c8d0023c470eece"
+      },
+      "sha256": "40337cf065bc86016b2d8ba6e7d3dee46aebd9c952cad6ac30ef3cd1e43f5cad",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_05_chain_2.tar"
+    },
+    "nuts_pod512_test_05_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_05/chain_3/latent_samples.npz": "345dbef0368fe83262a634f9c37fa4b3f04c30699c2ce510390bd779b8851291",
+        "test_05/chain_3/diagnostics.json": "c2f772e832e788f0364001290b61b3a3e4429b611576de9c87e2e9a63bb542b2"
+      },
+      "sha256": "8c6312a637df8fa3635504db45c94a8b43a396d8ebbe97cdc08dadf92913ecd7",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_05_chain_3.tar"
+    },
+    "nuts_pod512_test_05_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_05/diagnostics.json": "d3a0ae051dff22f7735e9f602071b9c9b32ee2541199203bc7aa37730192dbd8",
+        "test_05/scores.json": "357552f2454fb01d4ac415c62e3fb7da71b11816fea2b5cddea10badf6d6c5f4",
+        "test_05/forecast.npz": "6b31c23a827158f0490bada3a338065d561ee183a68076d90db604ffe6be7c82"
+      },
+      "sha256": "5fa8cfb9ceb7c7bd8e3ac1294bef10cc38a1ef24699658515b35fe5b58d52c84",
+      "bytes": 43653120,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_05_forecast.tar"
+    },
+    "nuts_pod512_test_06_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_06/chain_0/latent_samples.npz": "03b8d3d421fb7bd918d52d4bf04f9eef6c1833572a1a1c8f2d519578bca719d7",
+        "test_06/chain_0/diagnostics.json": "e54d986a60edb84e315d9ed99303221db90a7633189ed9ad9e2db494d03c6ff0"
+      },
+      "sha256": "54a9abf8523c79e28a349178fc2c31fc5a71b9862a6c5e4fae7c5cbe45172287",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_06_chain_0.tar"
+    },
+    "nuts_pod512_test_06_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_06/chain_1/latent_samples.npz": "a566773b36ae47df2a17b372862b1d14ec31c6c50c1be49775d2df03e97fe463",
+        "test_06/chain_1/diagnostics.json": "0d02b94da579a0a3edf66ef092d0cb4109c4f948ce7f96f2059fb643b9243152"
+      },
+      "sha256": "168e14432582aced21a57fdc4f8b206faaaf1e16fad9543cd2eb78692916c5c1",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_06_chain_1.tar"
+    },
+    "nuts_pod512_test_06_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_06/chain_2/latent_samples.npz": "be673e2fe5bfb4693ae015e759930f802885fbefd0fd747d8114ecae72c62c49",
+        "test_06/chain_2/diagnostics.json": "737b61ec74c40019c6cc4ef401c789256f7a57f1d5ddb4f2c02fb6359f836555"
+      },
+      "sha256": "3b4bea0b702b934ffda4287719b8e132105879ce1635cfdac279755521fdea98",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_06_chain_2.tar"
+    },
+    "nuts_pod512_test_06_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_06/chain_3/latent_samples.npz": "494cc210f6edf49b188f6d5462cd81dfb5835d18236003b07531eb9918797340",
+        "test_06/chain_3/diagnostics.json": "0100335d256d9f680e618be42c96d7cc2cea19ff567ba2196f4a85ba7c188158"
+      },
+      "sha256": "689722c4b422504bea540c7a99f16d456a68d9b083e1a4bbd843b9aefd1f860d",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_06_chain_3.tar"
+    },
+    "nuts_pod512_test_06_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_06/diagnostics.json": "57e38322e1fbf82a723c259815bd8cc118cb0e6e7aebb5e8953c740b88cb0e3e",
+        "test_06/scores.json": "9c8f58a30f90a42279a9ed8b0cbccc8eeca702b8818334c717bcfb108f5a1989",
+        "test_06/forecast.npz": "c8a4df9e25fded32abbe029765b6a58270c32f4820535bed426c04ab5ba62b4d"
+      },
+      "sha256": "95c7698937b7a1951e5989baf661e6326918fd0459386413dac33078117906cd",
+      "bytes": 44574720,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_06_forecast.tar"
+    },
+    "nuts_pod512_test_07_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_07/chain_0/latent_samples.npz": "03d307c73732816623e2a61a5a710af4d51776d80e3684435fe05cbbb7ba19f8",
+        "test_07/chain_0/diagnostics.json": "5687af52b737cc582519973623f17d857da4d1e1f42b74f21d6e949daf42e9b9"
+      },
+      "sha256": "52bc536bf34bc1cf01919094fff58f57d7b3f3e69ebc57461c513d847e091128",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_07_chain_0.tar"
+    },
+    "nuts_pod512_test_07_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_07/chain_1/latent_samples.npz": "23f236f23b89e6b0130f2fc1ed1679cada4c5a0e2aa69a8aeba870fd0fdf9537",
+        "test_07/chain_1/diagnostics.json": "6d59a0ac19d1d10741af8557a8fe3f293dd5b561509ae3c85c227f1d9909d039"
+      },
+      "sha256": "51a2c5aa3f1f001ecfef31b4670a0967e908ba481dd8f04a58bc25ae8048933e",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_07_chain_1.tar"
+    },
+    "nuts_pod512_test_07_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_07/chain_2/latent_samples.npz": "81f56808622488924a9f547e4495643ae3f8f878afc63c5658287e4ee3af112b",
+        "test_07/chain_2/diagnostics.json": "76d904562d08126b35f2a8b9a2350f708be42a673f48a4d28a5bb5e7dc356b62"
+      },
+      "sha256": "b075ac55d5eabaa8acb01bfb9f2df59355d084ca6269b44852c2f48668d4fabf",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_07_chain_2.tar"
+    },
+    "nuts_pod512_test_07_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_07/chain_3/latent_samples.npz": "7506c3e6a86493506c695f1b6af72945c7818b39c06d066a86e011ced718ffd2",
+        "test_07/chain_3/diagnostics.json": "98ec3f33db383bb69102a46199472da70f910609f9f127ff09ff24c79b3b1c7c"
+      },
+      "sha256": "ae4a45adeb2196f741da775bcae6ee2d0ade58cf43221fcfdb8061bd642c6398",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_07_chain_3.tar"
+    },
+    "nuts_pod512_test_07_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_07/diagnostics.json": "10c859c575657e8fdd1d6200b972bd9166ae772c7262894462a241573a75a226",
+        "test_07/scores.json": "49c53f6a632e65dc7a399fe74e7039a7b445a8d52328ed2db9694cdd0a3219b2",
+        "test_07/forecast.npz": "6290ab04767e3f12cb7587beb765e4e283ca6c95450a6d44b9cf2055a8831468"
+      },
+      "sha256": "19e90f1cff5691f5f324829b33ecbc0a3712321f92cedf89f14253d43bca70fa",
+      "bytes": 43632640,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_07_forecast.tar"
+    },
+    "nuts_pod512_test_08_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_08/chain_0/latent_samples.npz": "9b391c95cac08954bd218cc67ea296105e6960b97bc375b4e25e07aa1395a3be",
+        "test_08/chain_0/diagnostics.json": "63d06bb54d6fbb0ee61b558ba729bc82e6e242f1991a73d866875fbc944a1608"
+      },
+      "sha256": "503431356242d04e0fe774d828c66159a220701e31f58deaab8af3e120d7a280",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_08_chain_0.tar"
+    },
+    "nuts_pod512_test_08_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_08/chain_1/latent_samples.npz": "49536350701668f53f0c8624defeb477ec8d7e5ccfc81877abf0a9274ae4dc28",
+        "test_08/chain_1/diagnostics.json": "25c0477f2bf997ac1ced1de2cf38dd35c64ba09d48069f8ac0b92ee3584491e5"
+      },
+      "sha256": "c0a646de8f8d01680de8428f56e61b4576e8d5d94cfaa179804c5744051f83f8",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_08_chain_1.tar"
+    },
+    "nuts_pod512_test_08_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_08/chain_2/latent_samples.npz": "c1b7c6e65c30a88618cbd9089ff611a9d07fdeee53cb031535ef1ce5e2a45128",
+        "test_08/chain_2/diagnostics.json": "5b2ca18fdcd41cd2bc72a598145a6ab71839608574f2b6acfcb4918c4803dcf5"
+      },
+      "sha256": "2bd8032304f921d4e20acd1d93b6f55bac5500e841a086c7af5ff6dbc3638938",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_08_chain_2.tar"
+    },
+    "nuts_pod512_test_08_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_08/chain_3/latent_samples.npz": "601c671b8e0a08b4c9b1f40f374a346a3cc7badf46aa792db58aea5c46e9f544",
+        "test_08/chain_3/diagnostics.json": "394bd440285ea951cc0fafbd1ef31f80062768165fd8983a45b6a9c0cd5ef1eb"
+      },
+      "sha256": "4383ebc6c07534b4bbf57e7398f3d68532ffe6114c13b051a3b72ae50ff4d451",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_08_chain_3.tar"
+    },
+    "nuts_pod512_test_08_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_08/diagnostics.json": "e8c8085951c1948695655bec75e33db7366018ca002feaace45f675ba5f2e97e",
+        "test_08/scores.json": "c76c6830a7788a643bc58932905ab0313815688fe13a1975401fbf270dc36b7b",
+        "test_08/forecast.npz": "4182a68adf9bb2b532cb3ece268e7aefc611e543fcc005bc8cc6fee01c259e38"
+      },
+      "sha256": "763857da12b539dea5f860dbb9e32bd05a285661157a2956f540ac31b9ad6174",
+      "bytes": 43161600,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_08_forecast.tar"
+    },
+    "nuts_pod512_test_09_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_09/chain_0/latent_samples.npz": "5850a90023808b00472f970571b9ff0c12450eb9b297b0777cb5223a2b301cca",
+        "test_09/chain_0/diagnostics.json": "5f7f8bbc34e21c811a090b16ff733f131a4c38be3f693c6fc17587c51fc1e279"
+      },
+      "sha256": "0580c39ab5093f411df0294dbc5ecb76ac711f1f2f81e70e016a32b5fd445041",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_09_chain_0.tar"
+    },
+    "nuts_pod512_test_09_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_09/chain_1/latent_samples.npz": "8834ba47c4447651a7fce54c7c3818f653cfa65d9a297561950b5d099eca90de",
+        "test_09/chain_1/diagnostics.json": "e42154e456f8826d76434450bea2561d90a38871ab9e825171c05b7331f19bc1"
+      },
+      "sha256": "aea7d93487826cf04ac1f63d0d1e4643f87830e0afa90e3e4ae3857b0d7d4358",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_09_chain_1.tar"
+    },
+    "nuts_pod512_test_09_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_09/chain_2/latent_samples.npz": "389eeff2a4cf8585e8be0cdb6c751a58fb2bb6f935f1e94f5d8da3c37915832c",
+        "test_09/chain_2/diagnostics.json": "9b2d2dd6402405a947f2f4889cd87757a7163716b4f566531816be263fec7a87"
+      },
+      "sha256": "48961cefa1f8376baabb3367d0371f6ef0ebadad5ed6afc95eac72b70face887",
+      "bytes": 32716800,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_09_chain_2.tar"
+    },
+    "nuts_pod512_test_09_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_09/chain_3/latent_samples.npz": "5976ad38d66720b1f3c327c05b7dc854e8cf2a97eb6e2cdadfe4f00afc904fcc",
+        "test_09/chain_3/diagnostics.json": "575648015cc7a648613414d1e4170fd04c83c09d74a04119e8cae164a8fe1a02"
+      },
+      "sha256": "6be39c5352acce56cda33577f555083b46b30ab5047be34376959928392455cd",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_09_chain_3.tar"
+    },
+    "nuts_pod512_test_09_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_09/diagnostics.json": "fe44d7c74290ad624803fb6ddb546d9ef6e777b75882fdbd82b6a94c4092c1d4",
+        "test_09/scores.json": "52d8dca332490d71bc7cdcae5337c72fedeabde7e77e09c5c4308f776681890f",
+        "test_09/forecast.npz": "a75cd6100f7bfd94a7ccf8978b797aecf9c155fcfbd0d71f2246d0f127ede940"
+      },
+      "sha256": "1cf49357918b8f1634e3b12dfee49cf95843e33b65bf08a07b8da3067d9e153f",
+      "bytes": 43212800,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_09_forecast.tar"
+    },
+    "nuts_pod512_test_10_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_10/chain_0/latent_samples.npz": "eca2af86fb589cb5187b427e0c34438e48a548fb02628d8209f1abc7b9d997db",
+        "test_10/chain_0/diagnostics.json": "9255e50022bb53cd9ab5bffa2248a2d4fd56fd9ab67ba9479b118238442d598d"
+      },
+      "sha256": "c5e15df12497c3cbfb47603e8c214dc0c6a7fd3b9d07aa9ad9194eab4a7b67e7",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_10_chain_0.tar"
+    },
+    "nuts_pod512_test_10_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_10/chain_1/latent_samples.npz": "fbba3e462eb9dd13300361342c297eba75eb1262b09cc631e1699f6051705ef2",
+        "test_10/chain_1/diagnostics.json": "d66b7a075873de61d3e8595e584e5a49d17143ebb9b11d1ad312c601846612c6"
+      },
+      "sha256": "1293eecead04e4df9dc2e0521b7396f89ac91231a6f36a19a13a69c92e9b47e0",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_10_chain_1.tar"
+    },
+    "nuts_pod512_test_10_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_10/chain_2/latent_samples.npz": "d0a12d802d5ba23b4eaa970134590484b955e42f84f41d4553f14d3447248e11",
+        "test_10/chain_2/diagnostics.json": "364cb909387bd8a97ba792232ace235ec8356a817e4cfb6aefe9fcf85cf297e2"
+      },
+      "sha256": "b0861031b75e73274a4de7ce26a08b250e7de23df69a2f5f238fe2008496bfe0",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_10_chain_2.tar"
+    },
+    "nuts_pod512_test_10_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_10/chain_3/latent_samples.npz": "5e33b0ca479b8aeb1021e37fe6735ec44c422fb67a7400c722531a5268fdaf1a",
+        "test_10/chain_3/diagnostics.json": "02fec4d29b658bead936f1efbca65624e1755bf899bd24dddf9c089199c931b7"
+      },
+      "sha256": "aedcdb97e63798ba00f6c9e1de79c6f54f9944d6a4d1929ae90da9973562fe8e",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_10_chain_3.tar"
+    },
+    "nuts_pod512_test_10_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_10/diagnostics.json": "471789d531538955797026eff1f09228cc50fcb22e6262130a5a7c505c8766b6",
+        "test_10/scores.json": "d5e96e1e0cb222a81093eef02d8e4df3f6a48b6a72b530d2fb615d53123c4348",
+        "test_10/forecast.npz": "a1a11b6ce24736f9adeec1900f92a552e34b61b88800c706bce20e4a84230a02"
+      },
+      "sha256": "5bcfcbd65ccac12ae7a4621dda2a86adf34f17a5567a832ee97272f6913d4c58",
+      "bytes": 43560960,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_10_forecast.tar"
+    },
+    "nuts_pod512_test_11_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_11/chain_0/latent_samples.npz": "5ef47f02a0f25e565c29f7de0b104b33feb2f08a37518cddd330e8b5b8075046",
+        "test_11/chain_0/diagnostics.json": "cecee017cdf821afeb117df0059e3278639f7708944047a1013dc7abe314cb49"
+      },
+      "sha256": "3e62321bcd761dee4f7e88e74bbd497b1b6b0418c520b7b15823d3a1839fe940",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_11_chain_0.tar"
+    },
+    "nuts_pod512_test_11_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_11/chain_1/latent_samples.npz": "a692b409a194dd03eeb0d697ed2cc64d3e6073d817d80490051d2bf68745e9d5",
+        "test_11/chain_1/diagnostics.json": "7df7bc1ed7489f63fc30dae5438c7f93d318f6d71bd2925282ca6d6e5027a72b"
+      },
+      "sha256": "8e53900d79d6c0d7c4da0437277da314318da90b479ba6b282ede67e8d282057",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_11_chain_1.tar"
+    },
+    "nuts_pod512_test_11_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_11/chain_2/latent_samples.npz": "3c721767cce968f193e9b83325db5c3378c6e2ec3f57dc9d529864a5d91144a1",
+        "test_11/chain_2/diagnostics.json": "f3bd83a94d530c009ca3c3cb68f1d4eec344808705cda7cff129d6c76434e6d6"
+      },
+      "sha256": "fd4dc0e59cd38e5866c2d5a9c173e0e396086eebe6639700dc495759c98fd180",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_11_chain_2.tar"
+    },
+    "nuts_pod512_test_11_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_11/chain_3/latent_samples.npz": "298a905c2c2bf9a65b7a2077f7d45daa829e40befb2bd9a1fffea743addab1bb",
+        "test_11/chain_3/diagnostics.json": "7c096c10b24906b190f474fa4993e0b1b45ec36a715f3ec6d33c5803986753d3"
+      },
+      "sha256": "87fe5c567bc934c0af3676fd09d34892bc7d7ee14ba7bea69599fc23acccc6a1",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_11_chain_3.tar"
+    },
+    "nuts_pod512_test_11_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_11/diagnostics.json": "3d45127406fc70c9adfd3e1b0fe3ef5716a328880da9e8b44411450ef3efc3e5",
+        "test_11/scores.json": "6307812ebcd958d87d079e1e9eca9ed3ed8c0a2c64ab601b13aeee50f9b0940a",
+        "test_11/forecast.npz": "d12adb07d2c804f1db54f8b98c51a851d97e8d174161193c4d9da36c06caca6c"
+      },
+      "sha256": "ae3b128c09281679872f24c435c0630f29a58b698c06c373aae8a7a4680a59e4",
+      "bytes": 43089920,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_11_forecast.tar"
+    },
+    "nuts_pod512_test_12_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_12/chain_0/latent_samples.npz": "206ce1e5650aa9e64919abe23172c3ae9ccac72542777f444d4cb600d4b4df13",
+        "test_12/chain_0/diagnostics.json": "93059a88cd1510d169bc863b9b59febeac60d1d100902421c79876dae454c337"
+      },
+      "sha256": "87eeccf924a36a8053b44127e89535029fd88738f3953a486f7d91d31a91e6ed",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_12_chain_0.tar"
+    },
+    "nuts_pod512_test_12_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_12/chain_1/latent_samples.npz": "dbada2b0126c14670f4464bda65811ba6b71abcd0a7a8ad28321d56f80de3797",
+        "test_12/chain_1/diagnostics.json": "f49b9dffdd5d397cc069aa8ea27487bc548e920895f576ee79532f8b5e508dcd"
+      },
+      "sha256": "2c9c56c59e5acc2def7126fbad167eaaa8f769ba81e8d2b211940dc6ec9ca73b",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_12_chain_1.tar"
+    },
+    "nuts_pod512_test_12_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_12/chain_2/latent_samples.npz": "b5f9c3e9de02e76a8b37fc4b283bfd4a90633b04c3d70a2bc16e66762f73b94b",
+        "test_12/chain_2/diagnostics.json": "3354ff8608dcdf1683d7f2fcddbf204ac693c7cb1dd58ea11cfb24b1ff1f5558"
+      },
+      "sha256": "892c623844c90c2a30e0fe6d165dfc93f23943ebcfb84375f95b77062be5ce78",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_12_chain_2.tar"
+    },
+    "nuts_pod512_test_12_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_12/chain_3/latent_samples.npz": "3d0addc33912643096f542a1efb17b388b4246b4af20dd81901d441ebe665602",
+        "test_12/chain_3/diagnostics.json": "1d6090bd8addc786826730f84791dc1b914e9c9ec56ad8e974b84a17b94af66b"
+      },
+      "sha256": "9199d2242fe8366fd1209366d14df6fdab8fd51d346f4d5f789b46ef9845b3e1",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_12_chain_3.tar"
+    },
+    "nuts_pod512_test_12_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_12/diagnostics.json": "f1d62066c8c57d310e0d2d9df84506f8c002e55f76b2bdbaa079535056b47f4a",
+        "test_12/scores.json": "cc6174e5ad10bd28566087d29ca20968fa1c58a80002a7b523c03724210fa41f",
+        "test_12/forecast.npz": "cc6f75e4a60e28ac4939a64826e40d291de9a6aacf27b987d8414a2daa409857"
+      },
+      "sha256": "8553b4a035ecd2fe3eabbb5e19b44608e1a25f0f199715e5b3480db960e2bbd3",
+      "bytes": 44062720,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_12_forecast.tar"
+    },
+    "nuts_pod512_test_13_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_13/chain_0/latent_samples.npz": "a860379be905458585af5e853e36f2960ec2a5b9d46b4dc7abe9b306a0c13795",
+        "test_13/chain_0/diagnostics.json": "8149d1144d4cbd96afd0e6f1d676e7446f298a207ad2a1a733209efc794d8170"
+      },
+      "sha256": "98860c80471be37e53b0081de5d140ebf3a2aab88eedb5f7baea82329d0d2d68",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_13_chain_0.tar"
+    },
+    "nuts_pod512_test_13_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_13/chain_1/latent_samples.npz": "976fa653804d8ffe25f2b0ca4d0a71796e18f1c8d7c29c2f963b7f444f9cda6c",
+        "test_13/chain_1/diagnostics.json": "d3424a83b8c1e0c41014051fdc3ae4628d043120d8dc4d038f8b95a0159ebae8"
+      },
+      "sha256": "1257b7fa29a11275150ceadb35951a1b0cd0f85df324872ef7640fccab72e4a3",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_13_chain_1.tar"
+    },
+    "nuts_pod512_test_13_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_13/chain_2/latent_samples.npz": "2203b7578a944e839f3bd305708eed9e42b1df48d222ce1407ab13a78257d6f0",
+        "test_13/chain_2/diagnostics.json": "414fca02fbf6dd298e2f46a227f39aeaa87e656ca680e6ba15eb02ebdb577e6d"
+      },
+      "sha256": "d1a4f2b7414ad1089eaa91170258dad6c4f78630897d47cca8ade1a13531b0ac",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_13_chain_2.tar"
+    },
+    "nuts_pod512_test_13_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_13/chain_3/latent_samples.npz": "2e3c51a148c7fd3d8f353f2f35a9d3f284a3b09d51056e5269745f5af72c4fb5",
+        "test_13/chain_3/diagnostics.json": "9dc6493da7313a3861a23d840886ea0b7accc913d4a4f10078e65f9b85bf217e"
+      },
+      "sha256": "423a9537febb5342d885191f959820d5abec92780599db164de096892c2178f8",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_13_chain_3.tar"
+    },
+    "nuts_pod512_test_13_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_13/diagnostics.json": "e80eeed67857433e78a7601e0411cf36711d476dacd52cc689e932849d06b495",
+        "test_13/scores.json": "65c924301d8b5f14065d09d7aa2f150f4ae197cd6e1daf5b26340586556f7f3a",
+        "test_13/forecast.npz": "9079a1cdd67f1235192c32b2a980b43fa4d70506d34e7ecf467cc35aebdbc76d"
+      },
+      "sha256": "fa865a1e4e59b4f883700381ea0d34f16e6385b6c97025d9966a7fbf47c59b87",
+      "bytes": 44707840,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_13_forecast.tar"
+    },
+    "nuts_pod512_test_14_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_14/chain_0/latent_samples.npz": "6492a8b49642492f7746a572b7f88b4320a8c068db5809002245bbbd7524ca49",
+        "test_14/chain_0/diagnostics.json": "bcb21e5c47e580113916b4783cdfe1cca7bc190280eb0640301b36111a3e8424"
+      },
+      "sha256": "66b6722a06fd84d6ac3dda347709db82549627e1a3f03d06a269accc1402458c",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_14_chain_0.tar"
+    },
+    "nuts_pod512_test_14_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_14/chain_1/latent_samples.npz": "1d3e7148fa06a83b24b6c89b997a473817b5a7cfb1ab60413aa069c5e99592ab",
+        "test_14/chain_1/diagnostics.json": "68e895f0d712ee314dbeae43fe33daf3e57a2d015add3f0346d0c84d9c57c539"
+      },
+      "sha256": "3f1aa209ecf811a29568b56b4abef36cf4369c69fc49d73ce327e0574e16aa0e",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_14_chain_1.tar"
+    },
+    "nuts_pod512_test_14_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_14/chain_2/latent_samples.npz": "998102af0fe245de9bbeb689bef3c466c1139813de5c90fb23c9a1d97e28703b",
+        "test_14/chain_2/diagnostics.json": "296fabbe0dbaf80add641521ad160700893de882ad27e1a1211cacb46e6f5034"
+      },
+      "sha256": "a03a155166f8532632f2cb3c858e166963018343de05d5d5be672d655bc2c8d0",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_14_chain_2.tar"
+    },
+    "nuts_pod512_test_14_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_14/chain_3/latent_samples.npz": "9a9fe94e6e77bdb2189e3b77b93480702b297584a35f32a11a97c6f789f5b5c1",
+        "test_14/chain_3/diagnostics.json": "cb06bbde3c975fe015ee59dad1d347c88180c6821af324a205ce1a5c3d808ff3"
+      },
+      "sha256": "c88ac8df3c2f61132e9daf43971a8a5629b95a4f84c4a460f0bd81bdeb513bb2",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_14_chain_3.tar"
+    },
+    "nuts_pod512_test_14_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_14/diagnostics.json": "613851c9e8e7156cfdcbf7203afbf4f7b9be11f286506a960067b3ff65885a26",
+        "test_14/scores.json": "639ed43b18be0df003796b7643f394d58e4e32c379e6a5b28cbf15e942035751",
+        "test_14/forecast.npz": "92fc9fe88e8704eb16561a0d4de9b5b80ca03e7a069cf02bcec06f15dcd96f25"
+      },
+      "sha256": "771c68fa316cb7e250a57d04c90285d834d7d361bfae4cd34558a96b5ecf30a3",
+      "bytes": 43182080,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_14_forecast.tar"
+    },
+    "nuts_pod512_test_15_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_15/chain_0/latent_samples.npz": "cfa6c962d4cd9e4b674c79e787bfc191e5a44d494082a5b7811eaf4b888a3865",
+        "test_15/chain_0/diagnostics.json": "d0b45e299e2f126e5aaccda2c2b2dbf9ec5d004ecad39b2cc34230af099d55ff"
+      },
+      "sha256": "3f89b4fe19fcd561b0382f99976e25106ea952bb9a6c29f49067fb45d5a1d193",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_15_chain_0.tar"
+    },
+    "nuts_pod512_test_15_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_15/chain_1/latent_samples.npz": "4c8ea70ec9505e0fc7afa9fcca63be2769983168d1adb5c9410141d2aa857123",
+        "test_15/chain_1/diagnostics.json": "12a36e1dbc6635a34c0f1aedabdefb14c4f39f41031dad7df42a998b796a27e0"
+      },
+      "sha256": "d6a039a1fb5e3707e2d3866ad974c78e701942af268e5b2d20296dc5fbb67b61",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_15_chain_1.tar"
+    },
+    "nuts_pod512_test_15_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_15/chain_2/latent_samples.npz": "a754c74433a245f8d02df1bc98ef5bc2f35f5b460a8df2f49d18b01e6ad0a341",
+        "test_15/chain_2/diagnostics.json": "1a8a515daacedc3bbbe365ee5f8c1343e0fe3244b078cf352af84f80393d8e23"
+      },
+      "sha256": "4429382c16c945f2b2fdf6b2ef73ad2e6a5e1a83a496d3e3901f348393ec2bab",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_15_chain_2.tar"
+    },
+    "nuts_pod512_test_15_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_15/chain_3/latent_samples.npz": "9f7dc47103f25d8a7ca645a00762c740753730456cf41a47f7b24e80c9e0d684",
+        "test_15/chain_3/diagnostics.json": "499999b18eedd3ec39e622c8a5cc3fbe19333310155b11647d22b469e356c6bf"
+      },
+      "sha256": "0e98aeac00e081227d3b0f2581d9b0c5461de74d0aa88dcaf1860adcd7cb4cf5",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_15_chain_3.tar"
+    },
+    "nuts_pod512_test_15_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_15/diagnostics.json": "70afb4c24cfbf87e4ad4ff9f0726810d986a1206583c1bbcd06008308d2f7146",
+        "test_15/scores.json": "d1d6cc2eeac6d98d784c284dba2311ec6b3b340749bcd64ff7d12fbdad8ea1a3",
+        "test_15/forecast.npz": "8a8cb087bd52661a6cdc90eab55b12bb522490e2112c1166b3ecdd344358a111"
+      },
+      "sha256": "798b7a1d33f4ad7686761467a2ee552473ae797bb63b4f4416f870766f773d6b",
+      "bytes": 42782720,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_15_forecast.tar"
+    },
+    "nuts_pod512_test_16_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_16/chain_0/latent_samples.npz": "8ae5c6fab55ad03d1ed70e2889bcbb79b1648902dc845bfdc6c13b4fdb9df072",
+        "test_16/chain_0/diagnostics.json": "73d761116ac3e10a8c6ebbcc7318c75846907e25f0e13b378a2063f699d770b5"
+      },
+      "sha256": "694527ee8ce3413e8f91fce20b9f210844a507a14de09b3745ad85caf9993cc2",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_16_chain_0.tar"
+    },
+    "nuts_pod512_test_16_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_16/chain_1/latent_samples.npz": "6d7347d6677cba7d4ce65788b7ba02a16523f69665d229c10c76699f8eac79a3",
+        "test_16/chain_1/diagnostics.json": "c643bf59b0fac5cc028002de52843e82520f24f47ae9cd4793e429f3a9b8bfaa"
+      },
+      "sha256": "64bb5c09c3ef0c99468d066b5c4267fff70df404f4bba4944d2b11a67240b0fe",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_16_chain_1.tar"
+    },
+    "nuts_pod512_test_16_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_16/chain_2/latent_samples.npz": "efe59a7a74ab572f43c6d2830a7552e13b32e316c50103821705132ea154be3c",
+        "test_16/chain_2/diagnostics.json": "ae358398bedf7050260ff2db86382be01943c3ea0059e1e8af0af7c29c05b43f"
+      },
+      "sha256": "fc185cc725203a2986ff1483f7d20446c3d710e45ea031998e2d1992e6df96c2",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_16_chain_2.tar"
+    },
+    "nuts_pod512_test_16_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_16/chain_3/latent_samples.npz": "cc4583fc1f70e055b0476bb4f7f54ddd38248d685fb9b52f0bce569a5993a35b",
+        "test_16/chain_3/diagnostics.json": "84e2353fcf97147413fdcbbc9e6cabaff1f0a6e23488e20b88c6c4abee2f56c3"
+      },
+      "sha256": "6d3392a4355c8e4f9372a66a9945f20fd1dc82fc6a5ca1359172c942fe1fec09",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_16_chain_3.tar"
+    },
+    "nuts_pod512_test_16_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_16/diagnostics.json": "cd3856a801e03c31d9ad50f79f67fb958b3bbeb3d8bff4eb5c446f5869d79c3a",
+        "test_16/scores.json": "c82e8b18434cfe24f816289fead3449ba52e65051b76e59a3de44dd3d91a21dc",
+        "test_16/forecast.npz": "3f7586d32afe41090484aa81f63b87606d82ffff486d9068a532b0d6c782cc32"
+      },
+      "sha256": "6d73f193ff03351db10d663055c3943669a9854a7c014bab4864dde6ddff48da",
+      "bytes": 42618880,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_16_forecast.tar"
+    },
+    "nuts_pod512_test_17_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_17/chain_0/latent_samples.npz": "20f4f74d18fb77230bb4eed2376615c8d8d614970aec35e7c2c9c32150a8ca31",
+        "test_17/chain_0/diagnostics.json": "9d15578185316ad84d5a2141504f0252c77092c09f650c0446be0cb906375adc"
+      },
+      "sha256": "4e9ae4f5c9ded182c0e53c74e40e71c68fdde57746e3d03bbead42be169cfbc3",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_17_chain_0.tar"
+    },
+    "nuts_pod512_test_17_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_17/chain_1/latent_samples.npz": "54f6431e6e4ddf6253276b3ba199ecce15e5f1c34b008b5010ac6d079b8625a5",
+        "test_17/chain_1/diagnostics.json": "cd2eaf70ceb08291491c7d02fb88433cea6ed941ff90d91952ba687a3cf29fa5"
+      },
+      "sha256": "8b03cf846ca26e37c7df0be68260cf03d9b97cf35de24ce1070624ed451d25e5",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_17_chain_1.tar"
+    },
+    "nuts_pod512_test_17_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_17/chain_2/latent_samples.npz": "7df0ea6cbd40ed6f7bff7d39be2df5238841eb21c6c86f832c7539b655a60fc8",
+        "test_17/chain_2/diagnostics.json": "8b088086fd8dd96901644682c78e3140fa43d5f83d7ae2b8ea5b7e8e645147de"
+      },
+      "sha256": "bc4c6c6b523d4bbf10b41ec09a6d63464c181d3cfbd7553c3362e5c73d7b3fa3",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_17_chain_2.tar"
+    },
+    "nuts_pod512_test_17_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_17/chain_3/latent_samples.npz": "2b93e407e711a5ab7ebefd72ad6dd9c87e602e74aa8fa092ac579a36be0b4b61",
+        "test_17/chain_3/diagnostics.json": "f6042e20a2049f2d6ad5f99b400c49dc5928e99739369c73bb0aa8507d40879a"
+      },
+      "sha256": "8db3cd2a392b9b64a8e5cceb5051810bcabf6e8dcf68e7b7e44d223f1333689d",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_17_chain_3.tar"
+    },
+    "nuts_pod512_test_17_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_17/diagnostics.json": "ec7a7f5be5ff6a12a70ee49548064da44e138d4ebcbdc8440b798fe461b2f5fb",
+        "test_17/scores.json": "40059312a334842c2f84b5e908b5909ec882d578262ca290456df2f878fd7fe9",
+        "test_17/forecast.npz": "1f5332d1fb206973019d0ac2a700a4c2ebf4e8b37642fda609f0320e85336810"
+      },
+      "sha256": "066500c0d669dc6ea19b23eca87c812971df751705cc7bc67c5322358f8573e5",
+      "bytes": 44175360,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_17_forecast.tar"
+    },
+    "nuts_pod512_test_18_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_18/chain_0/latent_samples.npz": "943709df49bf45c6185cd0f2287ca7ff613d87838dd22a98617b090a7a3e7095",
+        "test_18/chain_0/diagnostics.json": "cace9746fe77d3d436f0b6954aea8114f4e733e92e7744966bc449da84b1b1d1"
+      },
+      "sha256": "c15d01d6b3a531a427b6edbbe0cfc8aca3f03e2ee5c50734b65363087670ddfe",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_18_chain_0.tar"
+    },
+    "nuts_pod512_test_18_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_18/chain_1/latent_samples.npz": "d6e963b1906c628d8608e57a52e72cebf5b8043a02e3ead7d5de56e85c5986d5",
+        "test_18/chain_1/diagnostics.json": "03ff6d91e3cdc28093ebfad54cc45f5eba82fafe6bfdf29bda2d38b8d4e4caee"
+      },
+      "sha256": "c93e15084d72cfe6975ed4656def89055e26a09528c1b40157d5d23c6fc642ba",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_18_chain_1.tar"
+    },
+    "nuts_pod512_test_18_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_18/chain_2/latent_samples.npz": "e0a27bc467988a51182f8614e85ba4c9f3489233d0b0c8df6bd3a6f3fb5c5561",
+        "test_18/chain_2/diagnostics.json": "91f1014029e9b8aecae78c6f473e19ac0bea00b7ac7588f288dfaae392df2a16"
+      },
+      "sha256": "02e8ba412acdd90d19405adffec180e082e1ea709e9a3e46716398c73433b6ca",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_18_chain_2.tar"
+    },
+    "nuts_pod512_test_18_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_18/chain_3/latent_samples.npz": "0bbfda212f746bc04e29415e199452ed5c40883d01a0e1cf831fd325ce9f543d",
+        "test_18/chain_3/diagnostics.json": "3fda14e1457a83572142616d808a09df49a38ee57f8ccd0a0ead886172f6b782"
+      },
+      "sha256": "feb488287e86a491eadcec5b961c6a7d06c192be5d5719cb5438525eb2959be3",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_18_chain_3.tar"
+    },
+    "nuts_pod512_test_18_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_18/diagnostics.json": "4394fd4b1a0dfa942fc2e9bf80a918b62f349bdca8cc3570e0ae040d030f1895",
+        "test_18/scores.json": "a70930e73bda9a9dca162593ba09e191242bd7993c1640cd76c7e2d6b5a61ee4",
+        "test_18/forecast.npz": "24161cd1658b77f7a24faa20ffe1731403aa07b3bbf80940e9f4e303d5346e41"
+      },
+      "sha256": "739b195c4ec41e69ea7961401c48d33674bce9939aa94bc2624eddcdd00bde15",
+      "bytes": 41728000,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_18_forecast.tar"
+    },
+    "nuts_pod512_test_19_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_19/chain_0/latent_samples.npz": "27185bcdd8dbcba33ae71e1f75b20d27b704847c463b9739ec0330d2034a6283",
+        "test_19/chain_0/diagnostics.json": "86055a2333ec8ec4318cb0f7b6a92e5c58799f058b9059c2c8f43c4d682754ab"
+      },
+      "sha256": "da5602f932f2e4efc2dbecafd114fda13afd0ee5e77245cefde90a27854d08db",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_19_chain_0.tar"
+    },
+    "nuts_pod512_test_19_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_19/chain_1/latent_samples.npz": "930c1d049281ffe95716acb83791f62a7f2ac9c5600539fadf9220c225fd70c5",
+        "test_19/chain_1/diagnostics.json": "2bd4878aeb1b403e939395fbc271fdf4487550e805d271f451216eacb8513582"
+      },
+      "sha256": "187bf95024fdfd00e109c53aca79bdcae7810ded8b89d3378d14b73fcece0ff8",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_19_chain_1.tar"
+    },
+    "nuts_pod512_test_19_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_19/chain_2/latent_samples.npz": "f2dc4f8403e3d31dcd898dad1a622b72695ea06255c89d507c6b3da0d680c840",
+        "test_19/chain_2/diagnostics.json": "d16550425a58696189544be69e6d532a48260d42bd589ae5850679d1113b85c5"
+      },
+      "sha256": "95eaf05b3fa5f969a84bc779c4c952979844e15c80c9b5e7f40e769566a9a69e",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_19_chain_2.tar"
+    },
+    "nuts_pod512_test_19_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_19/chain_3/latent_samples.npz": "90b48e42ddc78816429da62cf16dc2f0afa8c65221ec8a0d04f853b6cbb1f8db",
+        "test_19/chain_3/diagnostics.json": "2cba41e4bfd8eb93959e9f00a2469cfaccaf3b514607fde1e66dd58ae2a2bafc"
+      },
+      "sha256": "a9c028a944704d1ddd98633d1cfcb021032e77315d4cc91ee9cd9206b8f0a3b7",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_19_chain_3.tar"
+    },
+    "nuts_pod512_test_19_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_19/diagnostics.json": "3fe706e3c97a8d2ff6c4b387a3f0ea2f1274f5db1bd7a05cc532f4649f37eb53",
+        "test_19/scores.json": "9ef6f247ba9d0e3a10b6263bfdf68aad97f6b52f3d5b08cdd3c1d6926705b039",
+        "test_19/forecast.npz": "b5bcd1fc4aff111ea76f3c23b1cbbec2fa89ce078e40623f9e5b522173f18653"
+      },
+      "sha256": "3ce852611563daaa6964cb42b649cb836ac633650ac71e592c5e6d80e5a84416",
+      "bytes": 43755520,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_19_forecast.tar"
+    },
+    "nuts_pod512_test_20_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_20/chain_0/latent_samples.npz": "7981c057bbd81971d40c0da4e9f335ec18067221c88d029d49774c6a7fd58964",
+        "test_20/chain_0/diagnostics.json": "72b6c378f3870b02a9ba2cd80f6647326e31ce29978569be4d6863b530ae0016"
+      },
+      "sha256": "beffd0c400e75488c42af6287267b0a32553de7695e4768da65c895f6acb2d40",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_20_chain_0.tar"
+    },
+    "nuts_pod512_test_20_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_20/chain_1/latent_samples.npz": "5c813b627c71511c7cd0a3ea539ac20ad621e2af4880d8bf2a14445f62e5b49b",
+        "test_20/chain_1/diagnostics.json": "b5ab2b94ca5553cf0f8a2666487e532d61ca0f7bdfb9ff767af9a3f9cfd14813"
+      },
+      "sha256": "c34bc211d3b8f2982692683d2f8506f86b9008277abfdb3ac239d79ee1a39cda",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_20_chain_1.tar"
+    },
+    "nuts_pod512_test_20_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_20/chain_2/latent_samples.npz": "cbf0919c21c6b8aa17c0465189cbcbc74eee1d02f380d516e6f3a8a2cc4f718d",
+        "test_20/chain_2/diagnostics.json": "4d78c251ac8de46af7cb2bdfc569554a18c408a1b70ca8b104a001aca73d5e54"
+      },
+      "sha256": "5db084efac259c9fafd906746ec6f899a2de94800324518ae601d9f0a9e49c4e",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_20_chain_2.tar"
+    },
+    "nuts_pod512_test_20_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_20/chain_3/latent_samples.npz": "ea317810a699bc1a36bf2868cf2bdad86ca6b7a9ca1437acecdba92d2b7fec96",
+        "test_20/chain_3/diagnostics.json": "25a7055007093460e3c40119ead73f319daa07cc837c84591ee7ccf611870448"
+      },
+      "sha256": "85124b6eeaa1fcee4c26698745cac5f9e250ae55efd116a8bc133519b3d0aacb",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_20_chain_3.tar"
+    },
+    "nuts_pod512_test_20_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_20/diagnostics.json": "d2b9356d61c8a57e616bec5f97fff46c23438f8fe04f11c8a2494fc454331609",
+        "test_20/scores.json": "5bde279ffdf7e0a670a8aa7c820a89f81f73a90e3525be4617d2fceb37bc2a44",
+        "test_20/forecast.npz": "7443e6d58ad514c680b62d957dc4dac9075506981b95c92950573529cb2c69fd"
+      },
+      "sha256": "1bbe166b3e95de605b4cedaa6557970cf8c8dbd170e1096b5882c980521da2aa",
+      "bytes": 42639360,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_20_forecast.tar"
+    },
+    "nuts_pod512_test_21_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_21/chain_0/latent_samples.npz": "a8e56d48d7640795ac65151496b398744e662e4f4f29be095094966b5e79b3f5",
+        "test_21/chain_0/diagnostics.json": "1927ccc7ffd27e0a0e3e45de83d5c9541a67a27195549bb6f58fc32a3ca9351f"
+      },
+      "sha256": "15c9b86c8fc58cf791e43e25ddeb0364b3ac674e2b1e32aeadc0fb31068c4e95",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_21_chain_0.tar"
+    },
+    "nuts_pod512_test_21_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_21/chain_1/latent_samples.npz": "040073b763353234bd5c854c5a0dc35d488a900f2a979088ba2bc34f41ba8c9b",
+        "test_21/chain_1/diagnostics.json": "2289be00f59c2ece7664135fecc8406ba0e46e7bdd8e484af88e95e0a4cad8f9"
+      },
+      "sha256": "8978af34055209acef4b195ca7dcf9a1c650bde98df556dbe368479acf89a412",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_21_chain_1.tar"
+    },
+    "nuts_pod512_test_21_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_21/chain_2/latent_samples.npz": "ec56b2172ff22134fc43cbf2f74c71a424c57767bbe7a3816051f16032734f3e",
+        "test_21/chain_2/diagnostics.json": "c541bb476befdae6473d9f9cd76b45b134ff047f9d730aea8eb4b90f27234b96"
+      },
+      "sha256": "9a5543a28fbaf28f47c02ecb2a48ab1bc83dbe5240854447700d3fb11dc659f9",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_21_chain_2.tar"
+    },
+    "nuts_pod512_test_21_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_21/chain_3/latent_samples.npz": "16d3574d9eeb1fd79d2919b9a3f1fae7ecac558a77e42d815c43e1a91010af3b",
+        "test_21/chain_3/diagnostics.json": "eccbe33d1255d93a3740edb07539584f695bc82b5c3333df484cb2a6eef28b4e"
+      },
+      "sha256": "de2d0f7f1810e046b9d7e00a54664dbba0587817e5c4d25bcc9bddcde138821e",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_21_chain_3.tar"
+    },
+    "nuts_pod512_test_21_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_21/diagnostics.json": "a97c4988d921b4fc0acb54f800ce1d6d7591c4be6814fed90e056500434bd71d",
+        "test_21/scores.json": "96903c8f9cd738f89a0cd859da98ad36d481ec31be341e97fe0aaa11672b755c",
+        "test_21/forecast.npz": "072c19cc02a1924371bc9723846584ea54873b92cbf296d5b79e7b3cb8beca8e"
+      },
+      "sha256": "bb68c896c56b69d0cce16bf9cfc0a76304589dd37832f62114925130ffd15650",
+      "bytes": 42649600,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_21_forecast.tar"
+    },
+    "nuts_pod512_test_22_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_22/chain_0/latent_samples.npz": "b8d815b844642f76162ddf8310dbae071b74031fc43de94ea0d3c5f6250a9461",
+        "test_22/chain_0/diagnostics.json": "d1f5a25822502077d145fc3763f181ca078f4e1cd3892eaaf72728d63496725f"
+      },
+      "sha256": "8fc8c687a953d0f385c7154d8b4e76d9e337390375647574ac53a0f856591838",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_22_chain_0.tar"
+    },
+    "nuts_pod512_test_22_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_22/chain_1/latent_samples.npz": "02ed33fed10db616314814b34159e99ef525e159214073760a16c42a1128b0f7",
+        "test_22/chain_1/diagnostics.json": "22a0ed242dbe95a476c2922b37c7110d831bb93649a4f1e27364afc0d87591ce"
+      },
+      "sha256": "9bb6263fcde74d5114019ae6d676fe801684c78b18b77ce135c95aa7fd144a31",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_22_chain_1.tar"
+    },
+    "nuts_pod512_test_22_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_22/chain_2/latent_samples.npz": "ba35cc581eb5ee239bce5f69f346f19e83082a7953ee61e2234eee2d4afb1af2",
+        "test_22/chain_2/diagnostics.json": "ae882eca81308a767e0cb2c1b9f311a47fafac3182f15cf45381606116f889b2"
+      },
+      "sha256": "2c448d8945b082fa482b706e18c1dce3d37b020deb82a45bc0e39e87abcb143c",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_22_chain_2.tar"
+    },
+    "nuts_pod512_test_22_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_22/chain_3/latent_samples.npz": "35602ebec81c1189ad98186882565c546579c3813dc29b776aa4d38f29c9efc1",
+        "test_22/chain_3/diagnostics.json": "c36e1e205f3938a17ac3f6f2d65a6a77bd2921f45578ff76693c40205cc5b48f"
+      },
+      "sha256": "e7e8cb9f7600c6d37c33fd57d28b46769871f8b005f177d6b6d95989c0ca5f90",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_22_chain_3.tar"
+    },
+    "nuts_pod512_test_22_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_22/diagnostics.json": "dc12ac05b23bb582e8b16e1d17d7c359d61893295c84e6c8384e9bd9717534b9",
+        "test_22/scores.json": "6f082d827ec50b11d563713be1333a2b99a7c8f4f131c498525f1c7feaaeb20b",
+        "test_22/forecast.npz": "0d5257289acac350a202b5e166943806a3b4af96ced51f1033e544ca42a55052"
+      },
+      "sha256": "e32d9cb43aea22588c437a91fc12efcab7b28ec6e19bb3f6b0ca1f10d358fc4a",
+      "bytes": 43520000,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_22_forecast.tar"
+    },
+    "nuts_pod512_test_23_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_23/chain_0/latent_samples.npz": "6328bee915824b2cf1084da25e465e569bfd5b3128a38972d166c945c5e5238e",
+        "test_23/chain_0/diagnostics.json": "20ab8d06ee8ac88d3f5d80e918990a7b1fc660306fd51064b2271221c3dd5d9d"
+      },
+      "sha256": "8a71f476e0e6efd1395c1039a4415d7da89ead27d9c9ee1c1082307e79edad7c",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_23_chain_0.tar"
+    },
+    "nuts_pod512_test_23_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_23/chain_1/latent_samples.npz": "d0b11e4fc94f79c7053959562f140f062653cf11a035fef8c2439cbc8df93871",
+        "test_23/chain_1/diagnostics.json": "bef1f4ceb505d613e3ee76699d46345fa67f62acfe8073daf72dfda8429654a5"
+      },
+      "sha256": "bed6f6606738eff8548741fc6ebb98e00006bf4f1577620afe6b70215ad85e8a",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_23_chain_1.tar"
+    },
+    "nuts_pod512_test_23_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_23/chain_2/latent_samples.npz": "0135b5ad741a1a777309595db521c28919a44dd14acf6a3d3714a7ec806ff551",
+        "test_23/chain_2/diagnostics.json": "2068bb2126485c7116c53fdf8ff1752b83fee59f6d17ea65ff0ed2a03b2cb3c1"
+      },
+      "sha256": "410804a86d172e1a180568492211cd5b172d162ebb0df5b076c9cca0c5354047",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_23_chain_2.tar"
+    },
+    "nuts_pod512_test_23_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_23/chain_3/latent_samples.npz": "9dbadc32b3caaff79b4ebcef2dc2951aa73957e89be65fe4c89ee9e0b1621ca4",
+        "test_23/chain_3/diagnostics.json": "83ecfe62b85e1364a2d0f1e0857375c38a8644f789666fa0b0e67fecf1e63634"
+      },
+      "sha256": "34a23c680ee3238b0fc75ac0a1461f314a2b56f9a27336fcc741d341dcf62ae2",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_23_chain_3.tar"
+    },
+    "nuts_pod512_test_23_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_23/diagnostics.json": "fcf01ebeeb5d53f480ae20365ebd7c8b079176f89ddc32e51c7d658856282c96",
+        "test_23/scores.json": "820c489d12d8bd05a35259d9b090c51758891b77abdf7ac126bb57b208d726c1",
+        "test_23/forecast.npz": "f7b4f16e207e2a8d141d34a9cd105fdd884a5b23d4a821a8eec5e132e513a7cd"
+      },
+      "sha256": "5877c8178b404294e29df6cfa6a43e9e4e22486dff14c29860428c9df1c5870f",
+      "bytes": 43776000,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_23_forecast.tar"
+    },
+    "nuts_pod512_test_24_chain_0.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_24/chain_0/latent_samples.npz": "8ac283d8450a89fc33d191272d00a91ea1a203ffa9b308bda06d648b68a1ad44",
+        "test_24/chain_0/diagnostics.json": "195d807985e8decd9e9ca59a32c7c03b368a31dcd3cc064117b0ef03a66bd897"
+      },
+      "sha256": "48265dd91979be92447ac37790afe149f8c37d1da3bdc648c6e3991db24c472f",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_24_chain_0.tar"
+    },
+    "nuts_pod512_test_24_chain_1.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_24/chain_1/latent_samples.npz": "1a0fc863d68613e5c48d28e4152075d277ebf273e34e6ab5f4372aac8646c23a",
+        "test_24/chain_1/diagnostics.json": "2dd84bed534d4a20051d3356681b008e735a78c51a4b26948a5811c0bd1adb4b"
+      },
+      "sha256": "b09fd64350b9dc9d5a41e5237560759725b35c40c28d582109a595c87caad400",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_24_chain_1.tar"
+    },
+    "nuts_pod512_test_24_chain_2.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_24/chain_2/latent_samples.npz": "4ed768a8044418a8754c6e8117d4bb1fb85c46385761822b6ccb8c5b67c89356",
+        "test_24/chain_2/diagnostics.json": "3a689a0ada7c738b75b0136d6a8802a4b7982022ba817b79fb1a7e1cbd939789"
+      },
+      "sha256": "d4ceb52c05851aa4618c5fe14237338936facda59366547bd8f9b71c0df94f9f",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_24_chain_2.tar"
+    },
+    "nuts_pod512_test_24_chain_3.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_24/chain_3/latent_samples.npz": "8a871a4ffc808ffc7a1e78d64a7cc4cb3ba7ecfca02da955ce58df803d2fa270",
+        "test_24/chain_3/diagnostics.json": "f70ed26cf423b9d24560469f1a6100de82fc74162594cfd6bad02a2d1778a0d7"
+      },
+      "sha256": "a366366b273799979a3caf7db71886ed1ebd1b9fa506f9c30fa61b75be4dcdea",
+      "bytes": 32727040,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_24_chain_3.tar"
+    },
+    "nuts_pod512_test_24_forecast.tar": {
+      "group": "nuts",
+      "extract": "nuts",
+      "files": {
+        "test_24/diagnostics.json": "1776012ba7696baaff682b6d9e175816494a26027128ef6adc46ee76c6ac1b4d",
+        "test_24/scores.json": "4e1ae6c862e24ba132309cb334b708c0fdf3a69c31113c89d9384bdd4153fa8c",
+        "test_24/forecast.npz": "21ac01ffcfac1e122d2c151dfe6b46082ef5476c2cad736acae31889b43334e5"
+      },
+      "sha256": "8657386517b1d77ab9c03dbd568d421ed98088545bb907cd8e00926539b62274",
+      "bytes": 44277760,
+      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/e910c2cafd8c1980fdac35b8e354438410c2261b/nuts_pod512_test_24_forecast.tar"
     }
   },
-  "nuts_artifact_commit": "bfbe3aaf483a5d48bc28df3f2efdf1188097e412",
-  "artifact_commit": "360734bd9138682c1c011064bd0971c926682355"
+  "source_checkpoint_sha256": "8c7913b608e76afd696606f92837c7baa331c76a15680275ab3cee8015fcddea",
+  "architecture": {
+    "variant": "podmix512_p1",
+    "pod_per_field": 512,
+    "learned_basis_per_field": 0,
+    "parameters": 3468114,
+    "seed": 20260915,
+    "selected_epoch_zero_based": 197,
+    "epochs": 198
+  },
+  "artifact_commit": "e910c2cafd8c1980fdac35b8e354438410c2261b",
+  "artifact_tag": "artifacts-pod512-20261212"
 }
