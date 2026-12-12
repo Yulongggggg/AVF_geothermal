@@ -9,7 +9,7 @@ value after rounding. These calculations work offline.
 | [Forecasts](pod512/forward) | Eight models, three seeds, validation and test errors |
 | [Inference](pod512/inverse) | Permeability, forecast errors and monitoring designs |
 | [CO₂ storage](pod512/co2) | Four metrics on the public benchmark |
-| [NUTS](pod512/nuts) | Chain settings and diagnostics for 24 reservoirs |
+| [NUTS](pod512/nuts) | Sampling protocol for 24 reservoirs |
 | [Figures](pod512/figures) | Selected numerical examples for the manuscript figures |
 
 The source of each calculation and its units are documented in the individual
