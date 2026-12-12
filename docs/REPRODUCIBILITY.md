@@ -80,10 +80,8 @@ geouno nuts-verify --case test_04 --threads 4
 ```
 
 Each of the 96 chains contains 1,024 retained draws. Forecasts use 64 draws
-from each chain. Verification compares the recomputed scores and
-[chain diagnostics](../geouno/resources/source_data/pod512/nuts/diagnostics.csv)
-with the archive. The [chain protocol](../geouno/resources/source_data/pod512/nuts)
-defines the convergence criteria.
+from each chain. Verification compares the recomputed scores and chain
+statistics with the archive using the [sampling protocol](../geouno/resources/source_data/pod512/nuts).
 Omit `--case test_04` to check all 24 reservoirs.
 
 To sample again, run one process per chain and merge the four outputs.

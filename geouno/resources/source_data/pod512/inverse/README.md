@@ -26,13 +26,12 @@ same support and case. Interval widths use the 95th minus the 5th percentile
 of the 256 block means. MAP interval cells are empty. The original task scores
 retain their native reduction precision.
 
-## Costs and diagnostics
+## Inference costs
 
 `inference.csv` gives seconds and evaluation counts for each 17-site case.
 MAP totals cover all three starts. ES-MDA counts member responses across eight
 updates. NUTS records each chain separately, including warm-up. Chain times
 are summed within each reservoir. The NUTS forecast uses 64 draws per chain.
-[Convergence diagnostics](../nuts/diagnostics.csv) are available for each reservoir.
 
 `fe_workload.csv` gives solver time through the history cutoff for 108 runs
 using eight MPI ranks. Each row sums the recorded solve durations at times

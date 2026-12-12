@@ -169,8 +169,7 @@ file compatibility; its value is now evaluated directly as the ensemble mean
 of `r.T R^(-1) r / nobs`.
 
 Both `nuts()` and `geouno nuts-chain` use the settings in `PAPER_PROTOCOL`.
-The archived chains ran on CPUs with 16 threads per chain. See the
-[convergence diagnostics by reservoir](../geouno/resources/source_data/pod512/nuts/diagnostics.csv).
+The archived chains ran on CPUs with 16 threads per chain.
 
 ## Validate and reproduce
 
