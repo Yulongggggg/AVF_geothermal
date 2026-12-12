@@ -32,13 +32,12 @@ Install the core and nuts groups. Run `geouno verify --group nuts` to check
 the installed file hashes and `geouno nuts-verify --case test_04` to reproduce
 one reservoir. Omitting the case selects the entire cohort.
 
-`diagnostics.csv` summarizes rank-normalized split R-hat, bulk and tail
-effective sample sizes across 4096 coordinates and the sum of four chain
-times and potential counts including warm-up. All reservoirs had zero
-divergences. Only `test_04` failed the convergence thresholds of maximum
-R-hat at most 1.05 and both minimum effective sample sizes at least 200.
-It remains in every full-cohort calculation. A successful verification
-for this case reproduces its failed convergence flag.
+[Diagnostics by reservoir](diagnostics.csv) report rank-normalized split
+R-hat, bulk and tail effective sample sizes across 4,096 coordinates,
+divergences and totals for chain times and potential evaluations including
+warm-up. The `convergence_pass` flag requires no divergences, maximum
+R-hat at most 1.05 and minimum bulk and tail effective sample sizes of at
+least 200 each. Verification checks agreement with the archived diagnostics.
 
 `protocol.json` records the original checkpoint and calibration digests.
 The release removes local paths from metadata and keeps the same model
