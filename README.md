@@ -1,52 +1,48 @@
-# GeoUNO: joint operator learning for geothermal forecasting and inference under uncertainty
+[![GeoUNO. Six finite-element reservoir sections show temperature after ten years of injection.](docs/images/geouno.png)](docs/FIGURES.md#temperature-sections)
 
-[![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
-[![Geothermal data: CC BY 4.0](https://img.shields.io/badge/geothermal%20data-CC%20BY%204.0-lightgrey.svg)](docs/DATA.md#licence)
-[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![Tests](https://github.com/Yulongggggg/AVF_geothermal/actions/workflows/tests.yml/badge.svg)](https://github.com/Yulongggggg/AVF_geothermal/actions/workflows/tests.yml)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-285a73.svg)](pyproject.toml)
+[![Code licence](https://img.shields.io/badge/Code-MIT-007968.svg)](LICENSE)
+[![Geothermal data](https://img.shields.io/badge/Geothermal%20data-CC%20BY%204.0-007968.svg)](docs/DATA.md#licence)
 
-GeoUNO jointly predicts transient temperature and pressure in geothermal reservoirs. Its differentiable
-operator connects ensemble forecasting, permeability inference and monitoring design.
+**GeoUNO** predicts how temperature and pressure evolve in a geothermal reservoir. A single
+differentiable operator forecasts both fields across uncertain permeability realizations.
+It also lets you infer permeability from well measurements and compare well locations.
 
-> Yulong Liu, Jonah Botvinick-Greenhouse, Yunan Yang and Chloé Arson.
-> *Joint operator learning for geothermal forecasting and inference under uncertainty.* Manuscript, 2026.
+[Quick start](#quick-start) · [Results](#reservoir-forecasts) · [Figure data](docs/FIGURES.md) · [Reproduction guide](docs/REPRODUCIBILITY.md) · [Citation](#citation-and-licences)
 
-GeoUNO uses **3,520,755 parameters**, 1,024 fixed training-fitted POD functions and
-64 learned functions per field. Under the common 99-epoch protocol, three independent seeds achieve
-**0.368 ± 0.008 K** and **0.430 ± 0.006 MPa** paired field RMSE over 618 test scenarios and eleven times.
-One realization's joint trajectory takes **0.015 s**
-on the measured GPU setup. Across 24 reservoirs, ES-MDA reduces pressure and temperature field errors by
-**97% and 48%** relative to prior forecasts; guided nine-location multiwell placement reduces near-producer
-error by **37%** relative to space-filling placement.
-
-![GeoUNO overview](docs/images/overview.png)
-
-The application checkpoint is the refined seed-20260915 model in Supplementary Table 1:
-`f39894ff83e04f47b2a9098f0e387540e1390cf12b9d7f8726dc815dffd16dbb`.
-This release includes that model, updated observation layouts and calibration, 24 test reservoirs,
-1,560 saved task/reference score records, and the paper's numerical Source Data.
-NUTS forecasts and diagnostics cover all 24 reservoirs (96 completed chains): 23 pass convergence
-criteria; `test_16` remains included with its diagnostic flag. Mean NUTS permeability, temperature-field
-and pressure-field RMSEs are **0.645 dec, 6.631 K and 0.474 MPa**. The downloadable raw-chain bundles
-cover all 24 reservoirs; their scores and diagnostic summaries are bundled
-in [Source Data](geouno/resources/source_data/final_model_20261015).
+This page documents **v1.2.0**, released on 1 November 2026. All figures and results below
+use the [data packaged with this release](geouno/resources/source_data).
 
 ## Quick start
+
+Recompute the release tables from the saved records. This first check runs on a CPU
+without downloading model weights.
 
 ```bash
 git clone https://github.com/Yulongggggg/AVF_geothermal.git
 cd AVF_geothermal
 python -m pip install -e ".[all]"
-geouno paper-numbers                   # recompute tables from packaged Source Data
-geouno download                        # checkpoint, prior factor and reservoir cases
-geouno verify                          # hashes and strict checkpoint loading; no prediction
+geouno paper-numbers
 ```
 
-Large final-model assets are on the [`artifacts-final-20261101`](https://github.com/Yulongggggg/AVF_geothermal/tree/artifacts-final-20261101)
-Git LFS branch. Each asset has a URL and SHA-256 in
-[`release_manifest.json`](geouno/resources/release_manifest.json).
-For a local asset copy, use `geouno download --from-dir /path/to/assets`.
-For authenticated repository access, obtain the assets with SSH:
+The expected summary is `200` checks, `0` mismatches and `21` common-protocol runs.
+
+To make a ten-year prediction, download the checkpoint, prior factor and test cases.
+`geouno verify` checks the file hashes and loads the checkpoint before you run the model.
+
+```bash
+geouno download
+geouno verify
+geouno predict --case test_01 --times 10 --out prediction.npz
+```
+
+<details>
+<summary>Use a local copy or download the assets over SSH</summary>
+
+The [asset branch](https://github.com/Yulongggggg/AVF_geothermal/tree/artifacts-final-20261101)
+uses Git LFS. The [release manifest](geouno/resources/release_manifest.json) lists the download
+URLs and SHA-256 hashes. If you already have a local copy, run `geouno download --from-dir /path/to/assets`.
 
 ```bash
 git clone --branch artifacts-final-20261101 --single-branch git@github.com:Yulongggggg/AVF_geothermal.git ../geouno-assets
@@ -57,67 +53,127 @@ cd ../AVF_geothermal
 geouno download --from-dir ../geouno-assets
 ```
 
-## Using the operator and inverse methods
+</details>
+
+## Reservoir forecasts
+
+How closely do the learned fields follow the finite-element (FE) simulations?
+The first two columns compare ensemble means on the same color scale. The third shows
+the signed difference. The last shows how much the GeoUNO predictions vary across realizations.
+
+[![Ten-year cooling and pressure change. The maps compare the FE and GeoUNO means, signed errors and GeoUNO standard deviations.](docs/images/forecasts.png)](docs/FIGURES.md#reservoir-forecasts)
+
+The two rows show separate test scenarios near the median ten-year field error.
+The [figure guide](docs/FIGURES.md#reservoir-forecasts) gives the scenario IDs and units.
+
+Across 618 test scenarios and 11 times, the common 99-epoch comparison gives paired
+field RMSEs of **0.368 ± 0.008 K** for temperature and **0.430 ± 0.006 MPa** for pressure.
+These are means and sample standard deviations over three seeds.
+
+The [released model](docs/MODEL.md) has 3,520,755 parameters. Each field uses 1,024 fixed
+proper orthogonal decomposition (POD) modes and 64 learned functions. The application examples
+use the refined seed-20260915 checkpoint. Its [provenance](docs/PROVENANCE.md) and
+[training schedule](docs/TRAINING.md) are documented separately.
+
+## Well placement
+
+For each candidate producer, the model estimates the 90th percentile of injector pressure
+change across eight permeability realizations. In this 45-candidate example, GeoUNO and FE
+both select the producer at **(0, 0) m**, circled in green.
+
+[![Producer positions colored by predicted P90 injector pressure change, with a comparison against the finite-element values.](docs/images/well-design.png)](docs/FIGURES.md#well-placement)
+
+[All six design ensembles](geouno/resources/source_data/current_figures_20261101/fig4_ranking_and_selection.csv) · [FE reference case](finite_element/README.md)
+
+## Permeability inference
+
+Local permeability measurements first condition the geologic prior. The ensemble smoother
+with multiple data assimilation (ES-MDA) then updates the ensemble using the temperature and
+pressure histories. The last map shows the permeability used to generate the observations.
+
+[![Test reservoir 01. Log permeability before conditioning, after local measurements, after ES-MDA and in the FE input.](docs/images/permeability.png)](docs/FIGURES.md#permeability-inference)
+
+Across 24 test reservoirs, ES-MDA reduces mean field RMSE by **48% for temperature**
+and **97% for pressure** relative to the prior forecasts.
 
 ```bash
-geouno predict --case test_01 --times 10 --out prediction.npz
 geouno run --config multiwell_opt17 --case test_01 --method esmda --threads 4
 geouno run --config multiwell_opt17 --case test_01 --method map --threads 4
+```
+
+The [inverse-problem guide](docs/INVERSE.md) covers conditioning, ES-MDA, maximum a posteriori
+estimation (MAP) and the No-U-Turn Sampler (NUTS).
+
+<details>
+<summary>Sampling diagnostics and saved experiments</summary>
+
+The archive contains 1,560 task and reference scores. All 96 NUTS chains completed.
+Of the 24 reservoirs, 23 passed the convergence criteria. The summaries retain `test_16`
+with its diagnostic flag. Mean NUTS RMSEs are 0.645 dec for log permeability,
+6.631 K for temperature and 0.474 MPa for pressure.
+
+```bash
 geouno prepare-cases --check --out runs/cases
 geouno download --group nuts
 ```
 
-Prediction and inverse commands run the model. The paper-number and artifact-verification commands operate
-on saved results and model weights. The [inverse-problem guide](docs/INVERSE.md) maps the paper's
-`xi`, `g`, `d` and `R` to the code, including static conditioning and the physical-covariance ES-MDA update.
-See [reproduction instructions](docs/REPRODUCIBILITY.md) for batch tasks, NUTS and training, and
-[data formats](docs/DATA.md) for units and array layouts.
+[Diagnostic summaries](geouno/resources/source_data/final_model_20261015/nuts_summary_24.json) · [Batch experiments](docs/REPRODUCIBILITY.md)
 
-| Component | Implementation |
-|---|---|
-| Final `resid64_p1` architecture | [`geouno/model/final.py`](geouno/model/final.py), [model description](docs/MODEL.md) |
-| Main / temperature / joint training, 99 / 44 / 22 epochs | [`geouno/training`](geouno/training), [training instructions](docs/TRAINING.md) |
-| Gaussian conditioning, MAP, ES-MDA, NUTS | [`geouno/inverse`](geouno/inverse), [equations and API](docs/INVERSE.md) |
-| 64 monitoring configurations and new optimized layouts | [`geouno/monitoring`](geouno/monitoring) |
-| Tables and abstract numbers | [`geouno/paper.py`](geouno/paper.py), [Source Data](geouno/resources/source_data/final_model_20261015) |
-| Exact original final-model source and implementation notes | [`provenance`](provenance), [source map](docs/PROVENANCE.md) |
+</details>
 
-The common 99-epoch comparison is the main Table 1. The refined GeoUNO model and the earlier baseline
-comparison are in Supplementary Table 1. Portable training and evaluation entry points are provided
-for GeoUNO and the six deterministic baselines; see [training instructions](docs/TRAINING.md).
-Retraining requires the FE corpus described in [DATA.md](docs/DATA.md).
+## Monitoring design
 
-The separate [finite-element example](finite_element/README.md) runs the MOOSE reference simulation
-for `test_01` from its supplied mesh, permeability and coupled THM input. It includes the original
-`cavity` application source, a pinned MOOSE version and comparisons against the archived fields
-and well curves. Its source code retains the LGPL-2.1 licence.
+How much does an extra monitoring location improve a forecast? Each curve averages the ratio
+of forecast RMSE to prior RMSE across 24 reservoirs. Shading shows the 2.5th and 97.5th
+bootstrap percentiles. Lower values indicate smaller errors.
 
-## CO₂ storage transfer
+[![Mean temperature and pressure RMSE ratios for uncertainty-guided and space-filling multiwell designs with 2 to 33 locations.](docs/images/budgets.png)](docs/FIGURES.md#monitoring-design)
 
-Retraining the same two-field design on the public U-FNO benchmark gives relative saturation and
-normalized-pressure errors of **0.063** and **0.042** with 4,096 POD functions, below all five baselines.
-Pressure normalization is `z_p = (Δp − 4.17294 bar) / 18.77282 bar`; physical pressure RMSE is reported separately.
-The gallery shows saved predictions for four test cases and three times.
-Data preparation, training and evaluation commands are in the [CO₂ guide](docs/CO2.md).
+For a separate near-producer metric, uncertainty-guided placement at nine locations reduces
+error by **37%** relative to space-filling placement. See the
+[full monitoring results](docs/images/monitoring.png) and [layout implementation](geouno/monitoring).
 
-![CO2 field gallery](docs/images/co2.png)
+## CO₂ storage
 
-## Development and citation
+The [CO₂ benchmark](docs/CO2.md) applies the two-field architecture to gas saturation and
+pressure change. The example shows test case 410 at the last stored time. Pressure is in
+bar here and in MPa in the geothermal examples.
+
+[![CO₂ test case 410 at the 24th stored time. Reference fields, predictions and signed differences for saturation and pressure change.](docs/images/storage.png)](docs/FIGURES.md#co₂-storage)
+
+[Four cases at three times](docs/images/co2.png) · [Data access and evaluation](docs/CO2.md)
+
+## Repository guide
+
+| Task | Start here |
+| --- | --- |
+| Trace a result to its arrays | [Source data](geouno/resources/source_data) and [figure guide](docs/FIGURES.md) |
+| Examine the architecture | [Model](docs/MODEL.md) and [implementation](geouno/model/final.py) |
+| Train GeoUNO and six deterministic baselines | [Training](docs/TRAINING.md) and [FE corpus](docs/DATA.md) |
+| Run inverse and monitoring experiments | [Inference](geouno/inverse), [monitoring](geouno/monitoring) and [commands](docs/REPRODUCIBILITY.md) |
+| Run a coupled FE simulation | [MOOSE reference case](finite_element/README.md) |
+| Compare PCNO and conditional PNO | [Model-specific programs](comparisons/README.md) |
+| Inspect the original implementations | [Source map](docs/PROVENANCE.md) and [archive](provenance) |
+
+<details>
+<summary>Development and tests</summary>
 
 ```bash
 python -m pip install -e ".[all,dev]"
 ruff check .
-pytest -q -m "not slow and not release and not model_execution"
+pytest -q --ignore=tests/test_release.py -m "not slow and not release and not model_execution"
+python scripts/render_readme.py
 ```
 
-The [source map](docs/PROVENANCE.md) identifies the archived implementations and numerical verification
-commands. The [reproduction guide](docs/REPRODUCIBILITY.md) gives expected results and execution costs.
+</details>
 
-The GeoUNO Python package is MIT licensed, with component-specific licences listed in
-[THIRD_PARTY.md](THIRD_PARTY.md). The authors' geothermal weights and data are CC BY 4.0;
-third-party benchmark inputs and reference fields retain their provider's terms.
-Please cite the manuscript; bibliographic metadata are in [CITATION.cff](CITATION.cff).
+## Citation and licences
 
-The paper's model-specific PCNO and conditional PNO comparisons have separate
-[training and evaluation programs](comparisons/README.md). The PCNO adaptation retains its own
-GPL-3.0-only licence; it is outside the MIT-licensed GeoUNO package.
+Yulong Liu, Jonah Botvinick-Greenhouse, Yunan Yang and Chloé Arson.
+*Joint operator learning for geothermal forecasting and inference under uncertainty.*
+Manuscript, 2026. [Citation metadata](CITATION.cff)
+
+The GeoUNO package uses the [MIT licence](LICENSE). The authors' geothermal weights and data
+use [CC BY 4.0](docs/DATA.md#licence). The FE example retains the LGPL-2.1 licence for
+`cavity`. The PCNO adaptation uses GPL-3.0-only. See [third-party terms](THIRD_PARTY.md)
+for the benchmark data and other components.
