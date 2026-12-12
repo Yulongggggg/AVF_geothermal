@@ -44,12 +44,14 @@ The command-line tools use `artifacts/` in the source checkout. Set
 | training | 168 MB | Training POD bank, first 512 modes used per field |
 | fe | 134 MB | Sampling factor for the FE generator |
 
-If direct downloads are unavailable, use Git LFS to retrieve the data tag and
-point the installer at the resulting files.
+If direct downloads are unavailable, use Git LFS to retrieve the same
+files from the pinned data commit.
 
 ```bash
-GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 --branch artifacts-pod512-20261212 \
-  https://github.com/Yulongggggg/AVF_geothermal.git geouno-assets
+git init geouno-assets
+git -C geouno-assets remote add origin https://github.com/Yulongggggg/AVF_geothermal.git
+git -C geouno-assets fetch --depth 1 origin d3d766a2973a0064b52343a879306ec286f84c24
+GIT_LFS_SKIP_SMUDGE=1 git -C geouno-assets checkout --detach FETCH_HEAD
 git -C geouno-assets lfs pull --include="geouno_*.pt,prior_factor_*.npy,reservoirs_*.tar"
 geouno download --group core --from-dir geouno-assets
 ```

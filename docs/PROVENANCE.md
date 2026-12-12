@@ -28,7 +28,7 @@ both digests for matching the calibration, forecasts and NUTS chains.
 - [CO₂ storage](CO2.md) uses its own data, trained networks and pretrained U-FNO
   models from the original authors.
 
-The [data snapshot](https://github.com/Yulongggggg/AVF_geothermal/tree/artifacts-pod512-20261212)
-is a Git tag. Data downloads resolve to its commit and are checked by SHA-256.
+The [data snapshot](https://github.com/Yulongggggg/AVF_geothermal/tree/d3d766a2973a0064b52343a879306ec286f84c24)
+is pinned by commit. The installer verifies downloaded files by SHA-256.
 The [November implementation and associated records](https://github.com/Yulongggggg/AVF_geothermal/tree/49774725ec76fc1d79eeb6d0c3435ff08626f0d3)
 remain available for reproducing work with the previous model.
