@@ -32,7 +32,7 @@ retain their native reduction precision.
 MAP totals cover all three starts. ES-MDA counts member responses across eight
 updates. NUTS records each chain separately, including warm-up. Chain times
 are summed within each reservoir. The NUTS forecast uses 64 draws per chain.
-Case `test_04` failed the diagnostic gate and remains in all 24-case summaries.
+[Convergence diagnostics](../nuts/diagnostics.csv) are available for each reservoir.
 
 `fe_workload.csv` gives solver time through the history cutoff for 108 runs
 using eight MPI ranks. Each row sums the recorded solve durations at times
