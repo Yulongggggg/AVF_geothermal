@@ -39,21 +39,24 @@ Stars mark injectors and triangles mark producers.
 
 | Percentile | Cooling scenario | RMSE (K) | Pressure scenario | RMSE (MPa) | Pressure bias (MPa) |
 | --- | --- | ---: | --- | ---: | ---: |
-| P25 | `v4s02357` | 0.387 | `v4m01036` | 0.113 | −0.108 |
-| P50 | `v4n01153` | 0.519 | `v4n00088` | 0.300 | +0.299 |
-| P75 | `v4m00017` | 0.682 | `v4m00925` | 0.671 | −0.671 |
-| P90 | `v4m00451` | 0.942 | `v4s00779` | 1.158 | +1.158 |
+| P25 | `v4s02357` | 0.387 | `v4m03629` | 0.112 | +0.015 |
+| P50 | `v4n01153` | 0.519 | `v4s01481` | 0.301 | +0.297 |
+| P75 | `v4m00017` | 0.682 | `v4d00229` | 0.676 | −0.675 |
+| P90 | `v4m00451` | 0.942 | `v4s01482` | 1.174 | +1.173 |
 
 ## Pressure forecasts
 
 [![Figure 3. Pressure-change forecasts, centered spatial errors and injector responses.](images/fig3.png)](images/fig3.png)
 
-**Figure 3.** Pressure scenarios are ranked independently of cooling.
+**Figure 3.** Pressure scenarios are ranked by ten-year ensemble-mean pressure RMSE.
+For each target percentile, the figure shows the scenario with the largest
+spatial standard deviation of the FE ensemble-mean pressure change among
+those within one percentile point of the target.
 The spatial error panels subtract the reservoir-wide mean bias from GeoUNO
 minus FE. The RMSE values above include that bias.
 
 [Forecast arrays](../geouno/resources/source_data/pod512/figures/forecasts.npz)
-cover the P50 row in each figure, with seven realizations per scenario.
+cover the P50 row in each figure, with 7 realizations for cooling and 20 for pressure.
 The `cooling_` and `pressure_` arrays give both means, the GeoUNO sample standard
 deviation, the producer coordinates in meters and the symmetric error limit.
 The maps cover the central 128 × 128 cells. The error limits use the 99.5th
