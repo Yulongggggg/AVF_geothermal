@@ -17,6 +17,12 @@ after ten years. GeoUNO uses a shared encoder and separate temperature and press
 decoders with 512 POD modes per field. The examples show how permeability
 uncertainty enters forecasts, well design and inference.
 
+In panel c, the seven red points are synthetic producer observations through
+year 4.02 for `test_01`. Each adds independent Gaussian noise (standard
+deviation 0.5 K) to the FE cooling averaged over the producer block. The
+blue curve shows median cooling across the 256 ES-MDA members. The middle
+map below it shows their pointwise mean log-permeability.
+
 [Temperature fields](../geouno/resources/source_data/pod512/figures/temperature.npz)
 contain the six FE maps in °C for realizations 000 and 019 of `v4s00031`,
 `v4s01471` and `v4s01741`.
