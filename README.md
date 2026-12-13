@@ -66,22 +66,12 @@ mean pressure bias printed above each map. [Selected scenarios](geouno/resources
 
 ## Carbon storage
 
-[![GeoUNO forecasts of CO₂ gas saturation and pressure build-up at 159 days, 3.63 years and 30 years in test case 428.](docs/images/co2_forecast.png)](docs/images/co2_forecast.png)
-
-**CO₂ plume evolution** · The 512-mode GeoUNO trained on the [U-FNO benchmark](docs/CO2.md)
-predicts both fields in test case 428. Radial distance increases to the right
-and depth increases downward. Each column uses the same color scale at all three times.
-
-<details>
-<summary>Supplementary Fig. 12 · Explore all four cases, inputs, reference fields and errors</summary>
-
 [![Supplementary Figure 12. CO₂ storage inputs, gas saturation, pressure build-up and prediction errors for four test cases.](docs/images/co2.png)](docs/images/co2.png)
 
-The four reservoirs have 22, 5, 16 and 60 active layers. Each triplet shows the
-reference, the prediction and the difference (GeoUNO minus reference).
-Scores below each case cover all 24 times.
-
-</details>
+**Supplementary Fig. 12** · GeoUNO forecasts for CO₂ storage. The four cases show
+spatial inputs (a), permeability and porosity (b), gas saturation (c) and pressure
+build-up (d). Differences are predictions minus reference values. Scores cover
+all 24 time steps.
 
 [Full-resolution figure](docs/images/co2.png) · [Prediction arrays](geouno/resources/source_data/pod512/figures/co2_predictions.npz) · [Seven-model comparison on 500 cases](docs/CO2.md#recompute-the-table-offline)
 

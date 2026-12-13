@@ -43,14 +43,6 @@ with np.load(resource("source_data/pod512/figures/co2_predictions.npz")) as fiel
         print(case, gas.shape, pressure.shape)
 ```
 
-To reproduce the [homepage preview](images/co2_forecast.png) for case D, run the
-[plotting script](../scripts/plot_co2.py) from the repository root with Matplotlib
-installed. It uses the original color limits and the stored predictions.
-
-```bash
-python scripts/plot_co2.py --out co2_forecast.png
-```
-
 ## Recompute the table offline
 
 The bundled [case scores](../geouno/resources/source_data/pod512/co2/cases.csv)
