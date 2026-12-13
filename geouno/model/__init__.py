@@ -5,11 +5,9 @@ from pathlib import Path
 
 import torch
 
-from .geouno import CoordinateTrunk, build_from_checkpoint, coordinates
+from .geouno import build_from_checkpoint, coordinates
 from .final import FinalGeoUNO
 
-from .geothermal import GeothermalJointOperator, load_parent
-from .geology import GeologyJointOperator  # Historical import compatibility.
 from .numerics import fixed_pressure_pool, configure_inference
 
 GeoUNOBasisHead = FinalGeoUNO
@@ -17,8 +15,6 @@ GeoUNO = FinalGeoUNO
 
 #: SHA-256 of the portable application checkpoint (512 fixed POD modes per field).
 CHECKPOINT_SHA256 = "d99337a1ea43d8e1be50bc0e62f43557795f1c67767c291311788f5e292c127b"
-#: Historical parent hash retained for compatibility with legacy training utilities.
-PARENT_SHA256 = "cf278e646fbe53db11ec4a03f0545b6354ef81daa9d8c2282ebaf24704ccff9b"
 #: Trainable parameters of the selected model (the POD basis is a fixed buffer).
 TRAINABLE_PARAMETERS = 3_468_114
 
@@ -53,17 +49,12 @@ __all__ = [
     "GeoUNO",
     "FinalGeoUNO",
     "GeoUNOBasisHead",
-    "CoordinateTrunk",
-    "GeothermalJointOperator",
-    "GeologyJointOperator",
     "coordinates",
     "build_from_checkpoint",
     "load_geouno",
-    "load_parent",
     "fixed_pressure_pool",
     "configure_inference",
     "sha256",
     "CHECKPOINT_SHA256",
-    "PARENT_SHA256",
     "TRAINABLE_PARAMETERS",
 ]

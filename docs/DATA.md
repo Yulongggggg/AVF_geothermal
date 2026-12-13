@@ -30,7 +30,7 @@ split) and `pilot_01` (validation reservoir used for the pilot check).
 | `point_xy` | (17, 2) f64 | monitoring locations (m); rows 0 and 1 are the injector and producer |
 | `weights` | (17, 160, 128) f64 | normalized 6-m averaging blocks on the output grid |
 | `k_weights` | (17, 128, 128) f64 | the same blocks on the permeability grid |
-| `observed` | (11, 2, 17) f64 | block temperature/pressure plus noise (0.5 K, 0.25 MPa); only times 0-6 are assimilated |
+| `observed` | (11, 2, 17) f64 | block temperature/pressure plus noise (0.5 K, 0.25 MPa); history matching uses time indices 0–6 |
 | `k_observed` | (17,) f64 | block log10 permeability plus 0.1-dec noise |
 | `qoi_weights` | (2, 160, 128) f64 | 6-m blocks at the producer (temperature target) and injector (pressure target) |
 
@@ -98,15 +98,15 @@ The following files describe that corpus.
 | `scal.npy` | (N, 9) f32 | `q`, `T_inj`, `S_max`, producer x, producer y, mean confidence, drawdown, depth, initial pressure |
 | `_ref_times.npy` | (11,) | stored times in seconds |
 | `stats.json` | | training normalization (`fields_mean/std`, `M_mean/std`, `p_res_std_mpa`, `pp_norm`, `depth_norm`, ...) |
-| `inputs.npy` | (7,814, 2, 128, 128) f32 | scenario characterization: mean log10 permeability and confidence; used by PNO |
-| `index.npy` | (N,) i64 | maps each simulation record to its scenario row in `inputs.npy`, matching `meta.csv` column `scen_row`; used by PNO |
+| `inputs.npy` | (7,814, 2, 128, 128) f32 | scenario characterization: mean log10 permeability and confidence |
+| `index.npy` | (N,) i64 | maps each simulation record to its scenario row in `inputs.npy`, matching `meta.csv` column `scen_row` |
 
 The loader selects 72,939 training, 6,275 validation, 8,621 test and 448 pressure-holdout permeability
 realizations, spanning 6,582 / 542 / 618 / 69 scenarios. The absolute producer pressure is
 `p0 - 0.00981 * y_prod - drawdown` [MPa].
 
-The first six files support GeoUNO and the deterministic baselines and occupy 166.94 GiB. PNO also
-requires `inputs.npy` and `index.npy`; the complete eight-file pack occupies 167.90 GiB.
+GeoUNO and the baselines use the first six files (166.94 GiB). The two additional files
+record the scenario mapping and bring the complete pack to 167.90 GiB.
 Their exact shapes, data types and SHA-256 hashes are in
 [`corpus_manifest.json`](../geouno/resources/training_final_20261015/corpus_manifest.json).
 After obtaining the pack, verify its complete contents from the pack directory:

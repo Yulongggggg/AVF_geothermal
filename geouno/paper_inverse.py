@@ -82,10 +82,7 @@ def _inference():
             else:
                 values = column(f"{method}_{metric}")
             costs[method][metric] = values
-    failed = [case for case in CASES if records[case]["convergence_pass"] == "False"]
-    if failed != ["test_04"]:
-        raise ValueError("Unexpected NUTS convergence flags")
-    return costs, column("rank_rhat_max")
+    return costs
 
 
 def _summary(columns):
@@ -107,8 +104,8 @@ def _table_rows(data, costs):
     for method, cost in costs.items():
         yield f"inference_cost {method}", _summary(cost), 0
 
-    def means(group, metrics, limit=None):
-        return {m: data[group][m][:limit].mean() for m in metrics}
+    def means(group, metrics):
+        return {m: data[group][m].mean() for m in metrics}
 
     for ch in CHANNELS:
         metrics = [f"{ch}_field_{m}" for m in METRICS] + [
@@ -122,6 +119,7 @@ def _table_rows(data, costs):
     paired = ("temperature_field_rmse", "temperature_field_mae", "temperature_field_rel_l2",
               "temperature_width90", "temperature_nearwell_rmse", "temperature_nearwell_mae")
     channels = [f"{ch}_{m}" for ch in CHANNELS for m in ("field_rmse", "nearwell_rmse", "nearwell_mae", "width90")]
+    channels.append("logk_rmse")
     yield "monitoring_channels prior", means("prior", channels), 3
     for family in FAMILIES:
         for n in (5, 9, 17):
@@ -132,17 +130,58 @@ def _table_rows(data, costs):
             group = f"{family}_opt9{suffix}"
             yield f"monitoring_channels {group}", means(group, channels), 3
 
-    noise = [f"{ch}_field_{m}" for ch in CHANNELS for m in METRICS]
-    noise += ["temperature_nearwell_rmse", "temperature_nearwell_mae", "temperature_width90"]
-    for suffix in ("_Tk_noise0.2", "_Tpk_noise0.2", "_Tk", "", "_Tk_noise2", "_Tpk_noise2", "_pk"):
+
+def _forward_times():
+    """Use paired timings only where all 21 FE steps through year 4.02 were recorded."""
+    records = _records("forward_times.csv", "case_id")
+    pairs = [r for r in records.values() if int(r["steps"]) == int(r["recorded_timings"]) == 21]
+    if len(records) != 108 or len(pairs) != 102:
+        raise ValueError("Expected 102 complete timing pairs among 108 realizations")
+    fe = np.array([float(r["FE_s"]) for r in pairs])
+    repeats = np.array([[float(r[f"rep{i}"]) for i in range(1, 6)] for r in pairs])
+    if not np.all(np.isfinite(repeats) & (repeats > 0)) or not np.all(np.isfinite(fe) & (fe > 0)):
+        raise ValueError("Invalid forward time")
+    geo = repeats.mean(axis=1)
+    if not np.allclose(geo, [float(r["GeoUNO_s"]) for r in pairs], rtol=1e-9, atol=0):
+        raise ValueError("Inconsistent GeoUNO timing averages")
+    return fe, geo
+
+
+def _monitoring_checks(data):
+    """Check Figure 6 ratios and the fraction of improvement at the first cutoff."""
+    def ratio(group, metric):
+        x = metric + "_rmse"
+        return (data[group][x] / data["prior"][x]).mean()
+
+    for suffix, t, p in (("_p", 0.894, 0.132), ("_Tp", 0.761, 0.147), ("_T", 0.784, 1.857)):
         group = "multiwell_opt9" + suffix
-        yield f"monitoring_noise {group}", means(group, noise, limit=6), 3
+        yield f"{group} T ratio", round(float(ratio(group, "temperature_field")), 3), t
+        yield f"{group} p ratio", round(float(ratio(group, "pressure_field")), 3), p
+    for family, k, joint, tk, pressure, diff in (
+        ("multiwell", 0.828, 0.807, 0.684, 0.122, 0.031),
+        ("vertical", 0.858, 0.868, 0.517, 0.198, 0.022),
+        ("inclined", 0.817, 0.810, 0.533, 0.142, 0.011),
+    ):
+        group = family + "_opt9"
+        yield f"{group}_k logk ratio", round(float(ratio(group + "_k", "logk")), 3), k
+        yield f"{group} logk ratio", round(float(ratio(group, "logk")), 3), joint
+        yield f"{group}_Tk p ratio", round(float(ratio(group + "_Tk", "pressure_field")), 3), tk
+        yield f"{group} p ratio", round(float(ratio(group, "pressure_field")), 3), pressure
+        reduction = ratio(group + "_Tk", "temperature_field") - ratio(group, "temperature_field")
+        yield f"{group} T ratio reduction", round(float(reduction), 3), diff
+    for group, target in (("inclined_opt9_T", 0.748), ("vertical_opt9_T", 0.920)):
+        yield f"{group} T ratio", round(float(ratio(group, "temperature_field")), 3), target
+    for ch, target in (("temperature", 50), ("pressure", 94)):
+        metric = ch + "_field_rmse"
+        start = data["static_prior"][metric].mean()
+        short, full = (data[group][metric].mean() for group in (PRIMARY + "_end4", PRIMARY))
+        yield f"{ch} first-year share of improvement (%)", round(float(100 * (start - short) / (start - full))), target
 
 
 def checks():
     """Yield (label, rounded estimate, printed reference) with numeric scalar values."""
     data = forecasts()
-    costs, rhat = _inference()
+    costs = _inference()
     expected = json.loads((SOURCE / "expected.json").read_text(encoding="utf-8"))
     for name, row, digits in _table_rows(data, costs):
         for (metric, value), target in zip(row.items(), expected.pop(name), strict=True):
@@ -159,24 +198,25 @@ def checks():
     guided, space = data["multiwell_opt9"], data["multiwell_space9"]
     near = "temperature_nearwell_rmse"
     pct = float(100 * (1 - guided[near].mean() / space[near].mean()))
-    yield "Abstract nine-site near-producer RMSE reduction (%)", round(pct), 39
+    yield "Abstract nine-location near-producer RMSE reduction (%)", round(pct), 39
     for metric, target in zip(("temperature_field_rmse", "pressure_field_rmse", near), (10.051, 0.769, 4.143)):
         yield f"multiwell_space9 {metric}", round(float(space[metric].mean()), 3), target
     for group, target in (("multiwell_opt9_T", 13), ("multiwell_opt9", 23)):
         wins = data[group]["pressure_field_rmse"] < data["prior"]["pressure_field_rmse"]
         yield f"{group} pressure wins over prior", int(wins.sum()), target
 
-    # The failed diagnostic remains in the 24-case table and all timing calculations.
-    yield "NUTS maximum rank R-hat", round(float(rhat.max()), 3), 1.433
-    workload = _records("fe_workload.csv", "run")
-    if set(workload) != {str(i) for i in range(1, 109)}:
-        raise ValueError("Expected 108 FE timing records")
-    solver = float(np.mean([float(r["solver_seconds"]) for r in workload.values()]))
-    projection = solver * float(costs["esmda"]["evaluations"].mean())
+    yield from _monitoring_checks(data)
+    fe, geo = _forward_times()
+    count = float(costs["esmda"]["evaluations"].mean())
+    yield "Paired forward realizations", len(fe), 102
+    yield "FE mean solver seconds", round(float(fe.mean()), 2), 194.24
+    yield "FE SD solver seconds", round(float(fe.std(ddof=1)), 2), 20.41
+    yield "GeoUNO mean forward seconds", round(float(geo.mean()), 4), 0.2529
+    yield "GeoUNO SD forward seconds", round(float(geo.std(ddof=1)), 4), 0.0080
+    yield "FE projected hours", round(float(fe.mean()) * count / 3600, 1), 110.5
+    yield "GeoUNO projected minutes", round(float(geo.mean()) * count / 60, 1), 8.6
+    yield "Forward time ratio FE / GeoUNO", round(float(fe.mean() / geo.mean())), 768
     elapsed = float(costs["esmda"]["seconds"].mean())
-    yield "FE mean solver seconds", round(solver, 2), 191.38
-    yield "FE projected hours", round(projection / 3600, 1), 108.9
-    yield "FE projected time / ES-MDA time", round(projection / elapsed), 393
     yield "ES-MDA minutes", round(elapsed / 60, 1), 16.6
     yield "MAP minutes", round(float(costs["map"]["seconds"].mean()) / 60, 1), 10.1
     yield "NUTS summed chain hours", round(float(costs["nuts"]["seconds"].mean()) / 3600, 1), 127.1

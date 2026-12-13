@@ -8,7 +8,7 @@ import numpy as np
 from geouno import artifacts, cli, nuts_runner, tasks
 
 
-@pytest.mark.parametrize('group', ['fe', 'training', 'prior', 'nuts'])
+@pytest.mark.parametrize('group', ['training', 'prior', 'nuts'])
 def test_optional_artifacts_verify_without_core_model(monkeypatch, tmp_path, group):
     source = tmp_path / 'input.bin'
     source.write_bytes(b'released scientific input')

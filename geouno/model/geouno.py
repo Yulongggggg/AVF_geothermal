@@ -1,27 +1,17 @@
-"""GeoUNO: coefficient-times-basis output head on the joint geothermal operator.
+"""Shared initialization and field reconstruction for the fixed-POD operators.
 
-Source: ``operator_campaign_20260925/model.py`` (``coordinates``, ``CoordinateTrunk``,
-``GeoUNOBasisHead``, ``load``). For each channel ``l`` in {T, p}::
-
-    u_l(x; m, v) = b_l(m, v) + s_l [ mu_l(x) + sum_{r=1}^{1088} a_lr(m, v) psi_lr(x) ]
-
-with 1,024 fixed, training-only POD functions and 64 learned coordinate functions
-(``psi``), a fixed mean shape ``mu`` and the training scale ``s``. Decoder features only
-generate coefficients; every spatial output passes through the basis expansion. POD
-functions are extended to off-grid query points by bilinear interpolation; learned
-functions depend only on coordinates, with multiscale Fourier features for temperature.
-The branch still samples the input function on the fixed 160 x 128 sensor grid, so
-input-mesh invariance is not claimed.
+Both models preserve the experiment's initialization order for seeded runs.
+The temporary coordinate and correction networks are discarded before training.
+The 512-mode geothermal readout is defined in final.py and the storage
+readout in co2/models.py.
 """
 import math
 
 import torch
 from torch import nn
-from torch.nn import functional as F
 from torch.utils.checkpoint import checkpoint
 
-from .direct import DirectFieldOperator
-from .geothermal import GeothermalJointOperator, geology_maps
+from .geothermal import GeothermalJointOperator
 
 HEIGHT, WIDTH = 160, 128
 
@@ -47,14 +37,9 @@ class CoordinateTrunk(nn.Module):
         self.temperature = mlp(2 + 4 * octaves)
         self.pressure = mlp(2)
 
-    def forward(self, xy):
-        angle = (xy[..., None] * self.frequency).flatten(1)
-        fourier = torch.cat((xy, angle.sin(), angle.cos()), 1)
-        return torch.stack((self.temperature(fourier).T, self.pressure(xy).T))
-
 
 class GeoUNOBasisHead(GeothermalJointOperator):
-    """The original base operator (``architecture='geouno_basis_head'``).
+    """Shared base class for the geothermal and storage models.
 
     ``forward(field, scalar)`` maps six input channels on the 160 x 128 grid
     (``log10 k + 13.5``, reservoir mask, x/400, y/500, producer and injector distances / 400)
@@ -76,73 +61,6 @@ class GeoUNOBasisHead(GeothermalJointOperator):
         nn.init.zeros_(self.coefficient_delta[-1].weight)
         nn.init.zeros_(self.coefficient_delta[-1].bias)
         self.branch_chunk = 4
-
-    def initialize_parent(self, path):
-        """Copy every tensor of the grid-output parent; only the new head stays freshly initialized."""
-        old = torch.load(path, map_location='cpu', weights_only=True)['model']
-        missing, unexpected = self.load_state_dict(old, strict=False)
-        assert not unexpected
-        assert all(n.startswith(('trunk.', 'coefficient_delta.', 'pod', 'mean_function', 'sensor_coordinates'))
-                   for n in missing)
-        assert all(torch.equal(self.state_dict()[n].cpu(), v) for n, v in old.items())
-        return list(old)
-
-    def initialize_pod(self, path):
-        """Load the training-only POD bank written by :mod:`geouno.training.pod`."""
-        bank = torch.load(path, map_location='cpu', weights_only=True)
-        assert bank['split'] == 'train'
-        r = self.config['pod_rank']
-        self.pod.copy_(bank['basis'][:, :r].reshape_as(self.pod))
-        self.mean_function.copy_(bank['mean'].reshape_as(self.mean_function))
-
-    def branch(self, field, scalar):
-        """Return basis coefficients ``[B, 2, pod_rank + learned_rank]`` and levels ``[B, 2]``."""
-        if field.shape[-2:] != (HEIGHT, WIDTH):
-            raise ValueError('Sample the input function on the fixed 160 x 128 branch sensors.')
-        condition = self.condition(scalar)
-        h, skips = field, []
-        for i, block in enumerate(self.enc):
-            h = block(F.avg_pool2d(h, 2) if i else h, condition)
-            skips.append(h)
-        pos = F.interpolate(field[:, 2:4], size=h.shape[-2:], mode='bilinear', align_corners=True)
-        shape = h.shape
-        h = self.global_mix((h + self.position(pos)).flatten(2).transpose(1, 2)).transpose(1, 2).reshape(shape)
-        global_features = torch.cat((h.mean((-2, -1)), h.amax((-2, -1))), 1)
-        grid = self.pressure_grid(h).flatten(1)
-        ht = self.decode(h, skips, condition, self.temperature_decoder)
-        hp = self.decode(h, skips, condition, self.pressure_decoder)
-        with torch.autocast(field.device.type, enabled=False):
-            geology = geology_maps(field)
-        region = self.geology_readout(geology, field)
-        with torch.autocast(field.device.type, enabled=False):
-            features = torch.cat((global_features.float(), DirectFieldOperator.well_features(field),
-                                  scalar.float(), grid.float(), region.float()), 1)
-            # The inherited 1x1 heads supply decoder fields that are projected onto the
-            # POD basis; these grid features never reach the output without the expansion.
-            raw = torch.cat((self.temperature_head(ht.float()), self.pressure_head(hp.float())), 1).flatten(2)
-            raw_mean = raw.mean(-1, keepdim=True)
-            centered = raw - raw_mean - self.mean_function.flatten(2).squeeze(1)[None]
-            coef = torch.einsum('bcn,crn->bcr', centered, self.pod.flatten(2)) / raw.shape[-1]
-            delta = self.coefficient_delta(features).reshape(len(field), 2, -1)
-            coeff = torch.cat((coef, coef.new_zeros(len(field), 2, self.config['learned_rank'])), -1) + delta
-            levels = torch.cat((raw_mean[:, 0], self.level_head(features)), 1)
-        return coeff, levels
-
-    def basis(self, query=None):
-        """Return the basis ``[2, R, N]`` and mean shape ``[2, N]`` on the sensor grid or at ``query``."""
-        xy = self.sensor_coordinates if query is None else query
-        learned = self.trunk(xy.float()).float()
-        ref = learned if query is None else self.trunk(self.sensor_coordinates).float()
-        centers = ref.mean(-1, keepdim=True)
-        norms = (ref - centers).square().mean(-1, keepdim=True).clamp_min(1e-6).sqrt()
-        learned = (learned - centers) / norms
-        if query is None:
-            pod, mean = self.pod.flatten(2), self.mean_function.flatten(2).squeeze(1)
-        else:
-            grid = xy.reshape(1, 1, -1, 2).expand(2, -1, -1, -1)
-            pod = F.grid_sample(self.pod, grid, align_corners=True, mode='bilinear').squeeze(2)
-            mean = F.grid_sample(self.mean_function, grid, align_corners=True, mode='bilinear').squeeze(2).squeeze(1)
-        return torch.cat((pod, learned), 1), mean
 
     def forward(self, field, scalar, query=None, return_parts=False):
         """Predict ``[B, 2, 160, 128]`` fields, or ``[B, 2, N]`` values at ``query`` ``[N, 2]``.
@@ -175,18 +93,12 @@ class GeoUNOBasisHead(GeothermalJointOperator):
 
 
 def build_from_checkpoint(state):
-    """Instantiate :class:`GeoUNOBasisHead` from a loaded checkpoint dictionary (strict)."""
-    cfg = state['model_config'].copy()
-    architecture = cfg.pop('architecture')
-    if architecture == 'geouno_simple' and cfg.get('variant') != 'podmix512_p1':
-        from .legacy import FinalGeoUNO
-        net = FinalGeoUNO(**cfg)
-    elif architecture == 'geouno_simple':
-        from .final import FinalGeoUNO
-        net = FinalGeoUNO(**cfg)
-    elif architecture == 'geouno_basis_head':
-        net = GeoUNOBasisHead(**cfg)
-    else:
-        raise ValueError(f'Unsupported GeoUNO architecture: {architecture}')
+    """Restore the geothermal model from a training or portable checkpoint."""
+    from .final import FinalGeoUNO
+
+    cfg = state["model_config"].copy()
+    if cfg.pop("architecture") != "geouno_simple" or cfg.get("variant") != "podmix512_p1":
+        raise ValueError("Expected a podmix512_p1 geothermal checkpoint")
+    net = FinalGeoUNO(**cfg)
     net.load_state_dict(state['model'], strict=True)
     return net.eval()

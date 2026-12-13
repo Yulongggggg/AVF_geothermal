@@ -189,14 +189,14 @@ def build_parser():
         return p
 
     p = add("download", cmd_download, "Download and verify release assets.", device=False)
-    p.add_argument("--group", default="core", choices=("core", "nuts", "prior", "training", "fe", "all"))
+    p.add_argument("--group", default="core", choices=("core", "nuts", "prior", "training", "all"))
     p.add_argument("--asset", nargs="+", default=None, help="Specific asset names.")
     p.add_argument("--from-dir", type=Path, default=None, help="Install from a local copy of the assets.")
     p.add_argument("--force", action="store_true")
     p.add_argument("--keep-archives", action="store_true", help="Keep downloaded .tar files after extraction.")
 
     p = add("verify", cmd_verify, "Verify artifact hashes and strictly load the final checkpoint.")
-    p.add_argument("--group", nargs="+", default=None, choices=("core", "nuts", "prior", "training", "fe", "all"))
+    p.add_argument("--group", nargs="+", default=None, choices=("core", "nuts", "prior", "training", "all"))
 
     p = add("predict", cmd_predict, "Forward prediction with the true permeability of a released reservoir.")
     p.add_argument("--case", default="test_01")

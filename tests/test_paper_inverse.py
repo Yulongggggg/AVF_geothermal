@@ -12,16 +12,16 @@ from geouno.monitoring import configurations
 
 def test_all_printed_inverse_values():
     checks = list(paper.checks())
-    assert len({name for name, _, _ in checks}) == len(checks) == 718
+    assert len({name for name, _, _ in checks}) == len(checks) == 706
     for name, value, target in checks:
         assert isinstance(value, (float, int)) and isinstance(target, (float, int))
         assert math.isfinite(value) and value == target, name
     assert sum(name.startswith("Table 2 ") for name, *_ in checks) == 50
-    assert sum(name.startswith("monitoring_noise ") for name, *_ in checks) == 63
+    assert sum(name.startswith("monitoring_channels ") for name, *_ in checks) == 22 * 9
     assert {name: value for name, value, _ in checks if name.startswith("Abstract ")} == {
         "Abstract pressure field RMSE reduction (%)": 97,
         "Abstract temperature field RMSE reduction (%)": 45,
-        "Abstract nine-site near-producer RMSE reduction (%)": 39,
+        "Abstract nine-location near-producer RMSE reduction (%)": 39,
     }
 
 
@@ -80,3 +80,19 @@ def test_duplicate_forecast_is_rejected(tmp_path, monkeypatch):
     monkeypatch.setattr(paper, "SOURCE", tmp_path)
     with pytest.raises(ValueError, match="Duplicate task"):
         paper.forecasts()
+
+
+def test_forward_projection_uses_only_matched_complete_realizations():
+    fe, geo = paper._forward_times()
+    assert fe.shape == geo.shape == (102,)
+    assert round(fe.mean() / geo.mean()) == 768
+    assert round(fe.mean() * 2048 / 3600, 1) == 110.5
+    assert round(geo.mean() * 2048 / 60, 1) == 8.6
+
+
+def test_multi_source_comparison_normalizes_before_averaging():
+    data = paper.forecasts()
+    obs = data["multiwell_opt9_T"]["pressure_field_rmse"]
+    prior = data["prior"]["pressure_field_rmse"]
+    assert np.mean(obs / prior) == pytest.approx(1.856892109)
+    assert np.mean(obs) < np.mean(prior)

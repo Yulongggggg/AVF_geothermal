@@ -9,7 +9,7 @@ from geouno import paper
 
 def test_all_printed_values_recompute():
     report = paper.check()
-    assert Counter(row[0] for row in report) == {"forward": 674, "inverse": 718, "co2": 52}
+    assert Counter(row[0] for row in report) == {"forward": 674, "inverse": 706, "co2": 52}
     assert all(ok for *_, ok in report), [r for r in report if not r[-1]]
 
 
@@ -33,3 +33,16 @@ def test_source_data_hashes():
     }
     assert len(recorded) == len(set(recorded))
     assert set(recorded) == actual
+
+
+def test_co2_figure_cases_and_active_layers():
+    import numpy as np
+
+    with np.load(paper.SOURCE / "pod512/figures/co2_predictions.npz") as fields:
+        np.testing.assert_array_equal(fields["test_case"], [221, 240, 148, 428])
+        np.testing.assert_array_equal(fields["step"], [12, 18, 24])
+        for case, height in zip(fields["test_case"], [22, 5, 16, 60], strict=True):
+            for key in ("gas_saturation", "pressure_bar"):
+                a = fields[f"case_{case}_{key}"]
+                assert a.shape == (3, height, 200)
+                assert np.isfinite(a).all()

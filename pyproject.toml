@@ -52,9 +52,6 @@ geouno = ["resources/*.json", "resources/training_final_20261015/*", "resources/
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-# The test suite imports repository-level packages that are not shipped in the
-# wheel (e.g. comparisons/), so put the repository root on sys.path regardless
-# of how pytest is invoked.
 pythonpath = ["."]
 markers = [
     "release: needs the downloaded release artifacts (geouno download)",
@@ -65,11 +62,6 @@ markers = [
 [tool.ruff]
 line-length = 120
 target-version = "py310"
-extend-exclude = [
-    "comparisons/pcno/upstream",
-    "finite_element/generation",
-    "finite_element/packing",
-]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "B"]

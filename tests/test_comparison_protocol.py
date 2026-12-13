@@ -1,4 +1,4 @@
-"""The compatibility command and the published 24 runs follow the same protocol."""
+"""Training and evaluation follow the same protocol across 24 runs."""
 
 from collections import Counter
 
@@ -6,9 +6,8 @@ import numpy as np
 import pytest
 import torch
 
-from geouno import common99
 from geouno.artifacts import resource
-from geouno.baselines import protocol
+from geouno.baselines import protocol, train
 from geouno.baselines.models import BASELINES, GEOUNO
 from geouno.baselines.table_metrics import field_record, summarize
 from geouno.training.train import main as train_geouno
@@ -45,7 +44,7 @@ def test_both_commands_require_a_bank_before_loading_data():
     with pytest.raises(SystemExit, match="2"):
         train_geouno(common)
     with pytest.raises(SystemExit, match="2"):
-        common99.main([*common, "--model", "pod_deeponet"])
+        train.main([*common, "--model", "pod_deeponet"])
 
 
 def test_field_score_precision_and_repeated_records():

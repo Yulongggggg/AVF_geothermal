@@ -98,13 +98,6 @@
       "bytes": 167938149,
       "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/d3d766a2973a0064b52343a879306ec286f84c24/pod_bank_296b9975.pt"
     },
-    "fe_sampling_cholesky_fdc8c5e.npy": {
-      "group": "fe",
-      "path": "finite_element/fe_sampling_cholesky_fdc8c5e.npy",
-      "sha256": "fdc8c5e1ed73f3e25b6564ad679beb6d50c738da439a9631dbe1f39c06cacf11",
-      "bytes": 134217856,
-      "url": "https://media.githubusercontent.com/media/Yulongggggg/AVF_geothermal/d3d766a2973a0064b52343a879306ec286f84c24/fe_sampling_cholesky_fdc8c5e.npy"
-    },
     "nuts_pod512_test_01_chain_0.tar": {
       "group": "nuts",
       "extract": "nuts",

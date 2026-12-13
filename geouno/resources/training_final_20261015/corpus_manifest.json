@@ -101,16 +101,6 @@
       "scal.npy",
       "real.npy",
       "fields.npy"
-    ],
-    "conditional_pno": [
-      "meta.csv",
-      "stats.json",
-      "_ref_times.npy",
-      "scal.npy",
-      "real.npy",
-      "fields.npy",
-      "inputs.npy",
-      "index.npy"
     ]
   },
   "normalization": "Frozen training-only constants inherited from the preceding pack; all contributing cases remain in the current training split. Preserve the released stats.json when repacking raw FE output."

@@ -50,7 +50,7 @@ def metric_record(pred, truth, ds, indices, ti, probabilistic, scope):
         k = n // 2
         draw = order[:k]
         held = order[k : 2 * k]
-        # Surrogate inputs and FE references are disjoint members. PNO uses independent latent draws.
+        # Surrogate inputs and FE references are disjoint members.
         cp = p[draw]
         cy = y[held]
         for ch, label in enumerate(("T", "P")):

@@ -14,7 +14,7 @@ geouno paper-numbers
 (cd geouno/resources/source_data && sha256sum -c SHA256SUMS)
 ```
 
-The first command recalculates 674 forward quantities, 718 inference and
+The first command recalculates 674 forward quantities, 706 inference and
 monitoring quantities and 52 CO₂ quantities from [stored experiment results](../geouno/resources/source_data).
 It exits with a nonzero code on any mismatch at the precision used in the paper.
 The second command checks the source files. Neither command trains a network.
@@ -42,7 +42,6 @@ The command-line tools use `artifacts/` in the source checkout. Set
 | nuts | 4.18 GB | Four chains and a forecast archive per test reservoir |
 | prior | 187 MB | Input fields for refitting the prior |
 | training | 168 MB | Training POD bank, first 512 modes used per field |
-| fe | 134 MB | Sampling factor for the FE generator |
 
 If direct downloads are unavailable, use Git LFS to retrieve the same
 files from the pinned data commit.
@@ -65,11 +64,11 @@ geouno run --config multiwell_opt17 --case test_01 --method esmda --threads 4
 geouno run --config multiwell_opt17 --case test_01 --method map --threads 4
 ```
 
-The 17-site example conditions on local permeability and 238 temperature and
+The 17-location example conditions on local permeability and 238 temperature and
 pressure measurements. The [inverse model](INVERSE.md) specifies the error
 covariance, seeds and objective. To run all registered tasks except NUTS, see
 [run_all_tasks.py](../scripts/run_all_tasks.py). Each full run can take many
-hours. The [stored results](../reference) are available independently.
+hours. The [stored results](../geouno/resources/source_data/pod512/inverse) are available independently.
 
 ## Inspect the NUTS chains
 

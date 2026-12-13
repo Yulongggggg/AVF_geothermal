@@ -111,7 +111,7 @@ def freeze(model, seed, smoke=False, device="cuda"):
     if model in POD_MODELS and BANK is None:
         raise ValueError(f"{model} requires a training-only POD bank (--bank)")
     package = Path(__file__).resolve().parent.parent
-    paths = [package / "common99.py", package / "inputs.py"]
+    paths = [package / "inputs.py"]
     for sub in ("training", "baselines", "model"):
         paths.extend((package / sub).glob("*.py"))
     bank_hash = sha(BANK) if model in POD_MODELS else None

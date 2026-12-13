@@ -1,9 +1,6 @@
 """Joint geothermal operator with permeability summaries and a regional pressure readout.
 
-Source: ``encoder_study/model.py`` (``geology_maps``, ``GeologyGate``, ``RegionalReadout``,
-``GeologyJointOperator``, ``load``). The selected GeoUNO extends
-``GeothermalJointOperator(regional=True, gates=False)``; the transfer parent (checkpoint
-``cf278e64...``) is an instance of that class. Input ``m`` is ``log10(k) + 13.5``.
+The training constructor uses the regional readout before installing the POD head.
 """
 import math
 
@@ -132,18 +129,3 @@ class GeothermalJointOperator(JointTaskOperator):
             return result, dict(temperature=temperature, pressure=pressure,
                                 pressure_level=level, pressure_residual=residual)
         return result
-
-
-def load_parent(path, map_location='cpu'):
-    """Load a grid-output predictor checkpoint (e.g. the transfer parent ``cf278e64...``)."""
-    ck = torch.load(path, map_location=map_location, weights_only=True)
-    cfg = ck['model_config'].copy()
-    arch = cfg.pop('architecture')
-    if arch == 'task_decoders':
-        net = JointTaskOperator(**cfg)
-    elif arch in ('geothermal_task_decoders', 'geology_task_decoders'):
-        net = GeothermalJointOperator(**cfg)
-    else:
-        raise ValueError(f'Unsupported parent architecture: {arch}')
-    net.load_state_dict(ck['model'], strict=True)
-    return net.eval()

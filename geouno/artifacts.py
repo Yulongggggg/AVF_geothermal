@@ -53,7 +53,7 @@ def sha256(path, chunk=8 * 1024 * 1024):
 
 
 def asset_names(group="core"):
-    """Asset names in ``group`` (``core``, ``nuts``, ``prior``, ``training``, ``fe`` or ``all``)."""
+    """Asset names in ``group`` (``core``, ``nuts``, ``prior``, ``training`` or ``all``)."""
     assets = manifest()["assets"]
     return [name for name, record in assets.items() if group == "all" or record["group"] == group]
 

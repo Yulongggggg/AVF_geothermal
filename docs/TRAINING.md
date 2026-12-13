@@ -55,7 +55,6 @@ python -m geouno.baselines.train --model mionet --pack fe-pack \
 ```
 
 The first command is equivalent to `geouno.baselines.train --model geouno`.
-The compatibility entry point `python -m geouno.common99` also runs the full 198-epoch protocol.
 Use a new output directory for this version. Earlier training runs and refinement checkpoints
 cannot be resumed here.
 

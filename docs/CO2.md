@@ -6,6 +6,51 @@ Each test case has 24 snapshots on a 96 × 200 radial–vertical grid. GeoUNO us
 CO₂-specific weights and POD functions. The geothermal application checkpoint
 cannot be used for this task.
 
+## From geology to plume evolution
+
+[![Supplementary Figure 12. Four CO₂ storage cases, showing the eight input channels and the evolution of gas saturation and pressure.](images/co2.png)](images/co2.png)
+
+**Supplementary Fig. 12** · Panel a shows the eight spatial inputs on the full grid.
+Channels 5 and 6 both encode the distance to the nearest perforation in grid cells
+divided by 200. Panel b shows permeability and porosity within each reservoir.
+In b–d, depth increases downward from the top layer and each reservoir fills
+the panel height. The four thicknesses span 5 to 60 active layers.
+
+Panels c and d compare reference fields with predictions from the 512-mode
+model (seed `20261003`). The signed difference is GeoUNO minus reference.
+Gas saturation is dimensionless and pressure build-up is in bar. The three rows
+per case show 159 days, 3.63 years and 30 years. The scores use all 24 times.
+
+| Panel row | Test case | Active layers | Perforated layers |
+| --- | ---: | ---: | ---: |
+| A | 221 | 22 | 9–13 |
+| B | 240 | 5 | 1–5 |
+| C | 148 | 16 | 2–13 |
+| D | 428 | 60 | 8–46 |
+
+The [prediction archive](../geouno/resources/source_data/pod512/figures/co2_predictions.npz)
+uses the one-based case numbers and layer order shown in the figure. The case
+index in `cases.csv` is one less. Each array has shape `(3, active layers, 200)`.
+
+```python
+import numpy as np
+from geouno.artifacts import resource
+
+with np.load(resource("source_data/pod512/figures/co2_predictions.npz")) as fields:
+    for case in fields["test_case"]:
+        gas = fields[f"case_{case}_gas_saturation"]
+        pressure = fields[f"case_{case}_pressure_bar"]
+        print(case, gas.shape, pressure.shape)
+```
+
+To reproduce the [homepage preview](images/co2_forecast.png) for case D, run the
+[plotting script](../scripts/plot_co2.py) from the repository root with Matplotlib
+installed. It uses the original color limits and the stored predictions.
+
+```bash
+python scripts/plot_co2.py --out co2_forecast.png
+```
+
 ## Recompute the table offline
 
 The bundled [case scores](../geouno/resources/source_data/pod512/co2/cases.csv)

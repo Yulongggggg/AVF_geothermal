@@ -10,30 +10,23 @@ import pytest
 import torch
 
 from geouno import artifacts, paper_forward as paper, tasks
-from geouno.model.geothermal import GeothermalJointOperator, load_parent
-from geouno.model.geology import GeologyJointOperator
+from geouno.model import GeoUNO, build_from_checkpoint
 
 
 @pytest.mark.model_execution
-def test_geothermal_name_loads_both_checkpoint_tags(tmp_path):
-    assert GeologyJointOperator is GeothermalJointOperator
+def test_published_checkpoint_restores_fields_and_gradients():
     torch.manual_seed(9)
-    net = GeothermalJointOperator([1., 2.], 1., width=8, regional=True, gates=False).eval()
-    assert net.config['architecture'] == 'geothermal_task_decoders'
+    net = GeoUNO([1., 2.], 1.).eval()
     field, scalar = torch.randn(1, 6, 160, 128), torch.randn(1, 5)
     field[:, 1] = 1
     field.requires_grad_(True)
     reference = net(field, scalar)
     gradient, = torch.autograd.grad(reference.square().mean(), field)
-    for tag in ('geology_task_decoders', 'geothermal_task_decoders'):
-        path = tmp_path / f'{tag}.pt'
-        torch.save(dict(model=net.state_dict(), model_config={**net.config, 'architecture': tag}), path)
-        restored = load_parent(path)
-        assert type(restored).__name__ == 'GeothermalJointOperator'
-        actual = restored(field, scalar)
-        actual_gradient, = torch.autograd.grad(actual.square().mean(), field)
-        torch.testing.assert_close(actual, reference, rtol=0, atol=0)
-        torch.testing.assert_close(actual_gradient, gradient, rtol=0, atol=0)
+    restored = build_from_checkpoint(dict(model=net.state_dict(), model_config=net.config))
+    actual = restored(field, scalar)
+    actual_gradient, = torch.autograd.grad(actual.square().mean(), field)
+    torch.testing.assert_close(actual, reference, rtol=0, atol=0)
+    torch.testing.assert_close(actual_gradient, gradient, rtol=0, atol=0)
 
 
 @pytest.mark.parametrize('damage', ['delete', 'corrupt'])
