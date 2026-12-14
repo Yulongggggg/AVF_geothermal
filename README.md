@@ -1,5 +1,9 @@
 # GeoUNO
 
+[![Tests](https://github.com/Yulongggggg/AVF_geothermal/actions/workflows/tests.yml/badge.svg?branch=release-v1.0.0&event=push)](https://github.com/Yulongggggg/AVF_geothermal/actions/workflows/tests.yml)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![MIT license](https://img.shields.io/github/license/Yulongggggg/AVF_geothermal?color=59636e)](LICENSE)
+
 **Joint neural operator for efficient geothermal forecasting and inference under uncertainty**
 
 Yulong Liu · Jonah Botvinick-Greenhouse · Yunan Yang · Chloé Arson
