@@ -1,24 +1,24 @@
-# GeoUNO
+<h1 align="center">Joint neural operator for efficient geothermal forecasting and inference under uncertainty</h1>
 
-[![Tests](https://github.com/Yulongggggg/AVF_geothermal/actions/workflows/tests.yml/badge.svg?branch=release-v1.0.0&event=push)](https://github.com/Yulongggggg/AVF_geothermal/actions/workflows/tests.yml)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![MIT license](https://img.shields.io/github/license/Yulongggggg/AVF_geothermal?color=59636e)](LICENSE)
+<p align="center">
+  Yulong&nbsp;Liu &emsp; Jonah&nbsp;Botvinick-Greenhouse &emsp; Yunan&nbsp;Yang &emsp; Chloé&nbsp;Arson
+</p>
 
-**Joint neural operator for efficient geothermal forecasting and inference under uncertainty**
-
-Yulong Liu · Jonah Botvinick-Greenhouse · Yunan Yang · Chloé Arson
-
-[Quick start](#quick-start) · [CO₂ predictions](#carbon-storage) · [Figures](docs/FIGURES.md) · [Source data](geouno/resources/source_data) · [Reproduction guide](docs/REPRODUCIBILITY.md)
-
-GeoUNO predicts cooling and pressure changes in geothermal reservoirs. A single
-differentiable model links ten-year forecasts to well design and permeability
-inference from sparse observations.
+<p align="center">
+  <a href="https://arxiv.org/abs/2612.38372"><img src="https://img.shields.io/badge/arXiv-2612.38372-B31B1B?logo=arxiv&amp;logoColor=white" alt="arXiv 2612.38372"></a>
+  &ensp; <a href="https://arxiv.org/pdf/2612.38372"><strong>PDF</strong></a>
+  &ensp; <a href="#quick-start"><strong>Quick&nbsp;start</strong></a>
+  &ensp; <a href="#citation"><strong>BibTeX</strong></a>
+</p>
 
 [![Figure 1. Reservoir sections, the joint neural operator and its applications.](docs/images/fig1.png)](docs/images/fig1.png)
 
-**Fig. 1** · A shared encoder and two decoders predict temperature and pressure. Each field
-uses 512 fixed spatial modes obtained by proper orthogonal decomposition (POD).
-[Model and inputs](docs/MODEL.md)
+**[Fig. 1](https://arxiv.org/pdf/2612.38372#page=4)** · **GeoUNO** predicts reservoir cooling and pressure changes over ten years.
+A shared encoder and two field decoders link these forecasts to well design
+and permeability inference from sparse observations. Each decoder uses 512
+spatial modes obtained by proper orthogonal decomposition (POD).
+
+[Model and inputs](docs/MODEL.md) · [Figures](docs/FIGURES.md) · [CO₂ predictions](#carbon-storage) · [Source data](geouno/resources/source_data) · [Reproduction guide](docs/REPRODUCIBILITY.md)
 
 ## Quick start
 
@@ -115,6 +115,10 @@ reservoir, then averaged across reservoirs.
 
 ## Code and data
 
+[![Tests](https://github.com/Yulongggggg/AVF_geothermal/actions/workflows/tests.yml/badge.svg?branch=release-v1.0.0&event=push)](https://github.com/Yulongggggg/AVF_geothermal/actions/workflows/tests.yml)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![MIT license](https://img.shields.io/github/license/Yulongggggg/AVF_geothermal?color=59636e)](LICENSE)
+
 | Task | Resources |
 | --- | --- |
 | Predict fields from your own inputs | [Input format](docs/MODEL.md) · [Python example](examples/predict_fields.py) |
@@ -125,9 +129,25 @@ reservoir, then averaged across reservoirs.
 The [downloads](geouno/resources/release_manifest.json) cover the application cases,
 trained model and auxiliary data. Training from scratch requires the separate [FE training corpus](geouno/resources/training_final_20261015/corpus_manifest.json).
 
-## Citation and licence
+## Citation
 
-Please cite the [manuscript and software](CITATION.cff) when using this work.
+If you use GeoUNO, please cite the [paper](https://arxiv.org/abs/2612.38372)
+and the [software](CITATION.cff).
+
+```bibtex
+@misc{liu2026jointneuraloperatorefficient,
+  title         = {Joint neural operator for efficient geothermal forecasting and inference under uncertainty},
+  author        = {Liu, Yulong and Botvinick-Greenhouse, Jonah and Yang, Yunan and Arson, Chloé},
+  year          = {2026},
+  eprint        = {2612.38372},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2612.38372}
+}
+```
+
+## Licence
+
 The code is available under the [MIT licence](LICENSE) and the authors’ geothermal
 data and weights under [CC BY 4.0](docs/DATA.md#licence).
 [Third-party terms](THIRD_PARTY.md) apply to external packages and the CO₂ benchmark.
