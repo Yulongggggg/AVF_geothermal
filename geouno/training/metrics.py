@@ -1,8 +1,4 @@
-"""Scenario-weighted validation errors with an exact pressure MSE decomposition.
-
-Sources: ``joint_precision/metrics.py`` (``records``, ``summarize``) and
-``direct_operator/model.py`` (``block_values``).
-"""
+"""Scenario-weighted validation errors with an exact pressure MSE decomposition."""
 import numpy as np
 import torch
 

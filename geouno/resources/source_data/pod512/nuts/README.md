@@ -33,8 +33,8 @@ the installed file hashes and `geouno nuts-verify --case test_04` to reproduce
 one reservoir. Omitting the case selects the entire cohort.
 
 `protocol.json` records the original checkpoint and calibration digests.
-The release removes local paths from metadata and keeps the same model
-tensors. For original chains the manifest and calibration must identify
+The released files keep the same model tensors and variances with portable
+metadata. For original chains the manifest and calibration must identify
 the source checkpoint. The calibration values digest covers the source
 checkpoint hash and all four variance arrays, serialized as sorted compact
 JSON. New chains use the released checkpoint and calibration file digests.

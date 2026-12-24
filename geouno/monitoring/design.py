@@ -1,8 +1,5 @@
 """Greedy goal-oriented A-optimal monitoring design and space-filling controls.
 
-Sources: ``history_matching_sparse/design.py`` (``reduction``, ``update``) and
-``final_model/monitoring_budget.py`` (``state``, ``choose``).
-
 For each validation reservoir a linear-Gaussian approximation is built from 64 prior
 members: rows of ``H`` are ensemble anomalies of the 15 readings a candidate provides
 (temperature and pressure at seven times plus one log-permeability value); seven extra

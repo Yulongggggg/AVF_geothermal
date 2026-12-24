@@ -73,8 +73,8 @@ def _download(url, dest, repo=None, tag=None):
         tmp.unlink(missing_ok=True)
         if error.code in (401, 403, 404) and "media.githubusercontent.com/media/" in url:
             raise RuntimeError(
-                "Git LFS asset is not anonymously accessible. Obtain the artifact tag with "
-                "authenticated Git access and `git lfs pull`, then use "
+                "Could not download the Git LFS asset. Retrieve the pinned data commit with "
+                "`git lfs pull`, then use "
                 "`geouno download --from-dir /path/to/assets` (see docs/REPRODUCIBILITY.md)."
             ) from error
         if (error.code not in (401, 403, 404) or "/releases/download/" not in url
@@ -102,8 +102,8 @@ def _extract(archive_path, target):
 def fetch(names, root=None, force=False, log=print, source_dir=None, keep_archives=False):
     """Download, verify and (for archives) extract assets; return the data directory.
 
-    ``source_dir`` installs from a local directory holding the asset files (e.g. a mirror
-    or the Zenodo record) instead of downloading them. Archives are deleted after their
+    ``source_dir`` installs from a local directory holding the asset files (e.g. a Git LFS
+    checkout) instead of downloading them. Archives are deleted after their
     extracted files pass verification unless ``keep_archives`` is set.
     """
     root = Path(root) if root else data_dir()

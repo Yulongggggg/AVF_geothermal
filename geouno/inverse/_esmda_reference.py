@@ -3,8 +3,8 @@
 Version 1.1.0 stores an upper Cholesky factor ``U`` such that ``R = U.T @ U``.
 Its gain calculation correctly uses this convention, but its dense-covariance
 noise sampler multiplies ``U @ z``, producing covariance ``U @ U.T`` instead.
-Only perturbation generation is overridden here. The original identity-covariance
-workflow was unaffected because the two factors then coincide.
+Only perturbation generation is overridden here. With an identity covariance the
+two factors coincide.
 
 This module is imported lazily so the ES-MDA extra remains optional.
 """
@@ -19,7 +19,7 @@ class PhysicalESMDA(ESMDA):
         """Return ``d[:, None] + sqrt(alpha) * R_cholesky @ z``.
 
         Keep the library's upper factor intact: its inversion routine needs it.
-        Draw the same standard-normal array as the original whitened workflow.
+        Draw the same standard-normal array as the whitened formulation.
         """
         standard_normal = self.rng.standard_normal(size=(len(self.observations), ensemble_size))
         if self.C_D_L.ndim == 2:

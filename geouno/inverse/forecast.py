@@ -1,12 +1,11 @@
 """Posterior forecast at ten years and its scores.
 
-Source: ``operator_final_20260930/inverse_run.py`` (``forecast``). Members are propagated
-through the deterministic GeoUNO at stored time index 10 (10.01 years). Field RMSE compares
-the ensemble-mean reservoir field (rows 16..143) with the FE truth; permeability RMSE
-compares the ensemble-mean log10 permeability with the true field. Producer temperature and
-injector pressure are 6-m block averages (``qoi_weights``). ``raw`` scores use the
-propagated ensemble only; ``with_surrogate_epistemic`` adds the validation-fitted residual
-variance as a Gaussian mixture (separate diagnostic).
+Members are propagated through the deterministic GeoUNO at stored time index 10
+(10.01 years). Field RMSE compares the ensemble-mean reservoir field (rows 16..143) with the
+FE truth; permeability RMSE compares the ensemble-mean log10 permeability with the true
+field. Producer temperature and injector pressure are 6-m block averages (``qoi_weights``).
+``raw`` scores use the propagated ensemble only; ``with_surrogate_epistemic`` adds the
+validation-fitted residual variance as a Gaussian mixture (separate diagnostic).
 """
 import json
 import os

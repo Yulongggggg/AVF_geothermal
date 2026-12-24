@@ -1,8 +1,7 @@
 """Marginal predictive scores for well-block forecasts.
 
-Source: ``inference_comparison/metrics.py`` (``empirical_crps``, ``score``). No KDE is
-fitted to test truth or to any method. The manuscript reports the raw-ensemble P50
-absolute error and P5-P95 width; CRPS, NLL and interval hits are computed for the
+No KDE is fitted to test truth or to any method. The manuscript reports the raw-ensemble
+P50 absolute error and P5-P95 width; CRPS, NLL and interval hits are computed for the
 dedicated diagnostics only.
 """
 import numpy as np

@@ -1,8 +1,5 @@
 """Physical-unit GeoUNO evaluation used by forecasting and inversion.
 
-Sources: ``operator_podmix_20261206/backend.py`` (portable bundle version) and
-``operator_podmix_20261206/inverse_backend.py`` (fixed-basis observation contractions).
-
 Two evaluation paths are provided, exactly as in the reported experiments:
 
 * :meth:`Backend.predict_real` returns dense ``[B, 2, 160, 128]`` fields (``Delta T`` [K],

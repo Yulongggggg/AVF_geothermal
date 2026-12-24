@@ -1,7 +1,6 @@
 """Training objective: equal-scenario paired RMSE plus 0.2 x empirical squared MMD.
 
-Source: ``joint_mmd/loss.py`` (``distances``, ``mmd2``, ``objective``); the final recipe
-calls ``objective(..., weight=.2, kind='rmse')``.
+The training recipe calls ``objective(..., weight=.2, kind='rmse')``.
 
 MMD is the biased (V-statistic) empirical squared RKHS distance, including diagonal
 terms, so it is also defined for singleton ensembles and is zero for identical empirical

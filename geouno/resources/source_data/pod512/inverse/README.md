@@ -1,6 +1,6 @@
 # Inference and monitoring data
 
-The December application runs used the selected podmix512_p1 checkpoint with
+The application runs used the selected podmix512_p1 checkpoint with
 SHA-256 `8c7913b608e76afd696606f92837c7baa331c76a15680275ab3cee8015fcddea`.
 The release stores the same tensors with updated metadata. The release file has
 SHA-256 `d99337a1ea43d8e1be50bc0e62f43557795f1c67767c291311788f5e292c127b`.
@@ -10,10 +10,10 @@ SHA-256 `d99337a1ea43d8e1be50bc0e62f43557795f1c67767c291311788f5e292c127b`.
 `forecasts.csv` has one row per archived task. Its keys match
 `paper_task_scores.json`. The 1,464 monitoring results include 1,392 ES-MDA
 forecasts with eight updates each and 72 analytic static forecasts. Each of the 24 cases
-also has a prior, a static prior at 17 locations, a three-start MAP estimate from
-the public implementation and a forecast from the final NUTS chains. The
-three nine-location permeability-only configurations use the key suffix
-`/static`. The four temperature-noise variants use cases 01 through 06.
+also has a prior, a static prior at 17 locations, a three-start MAP estimate
+and a forecast from the final NUTS chains. The three nine-location
+permeability-only configurations use the key suffix `/static`. The four
+temperature-noise variants use cases 01 through 06.
 These auxiliary runs are excluded from the 24-reservoir comparisons.
 
 For each case, the stored forecast mean or MAP field was compared in float64

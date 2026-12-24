@@ -1,9 +1,5 @@
 """Numerical settings used for every reported GeoUNO inference.
 
-Source: ``operator_parallel_20260927_v2/runtime.py`` (``CanonicalPressurePool``,
-``fixed_pressure_pool``, ``configure_runtime``) and the backend settings of
-``operator_final_20260930/backend.py``.
-
 * ``AdaptiveAvgPool2d((4, 4))`` on the canonical 20 x 16 feature grid is replaced by the
   equivalent fixed ``AvgPool2d((5, 4), (5, 4))``. Training validated this equivalence;
   all paper inference used the fixed pool.

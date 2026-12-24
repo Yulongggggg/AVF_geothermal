@@ -34,8 +34,8 @@ def _calibration_matches(digest, checkpoint_sha256=None):
     if digest == artifacts.sha256(path):
         return checkpoint_sha256 is None or checkpoint_sha256 == manifest['checkpoint_sha256']
 
-    # The original run predates removal of path metadata from both files. Only
-    # trust that pair if the public files agree on its source and all variances.
+    # The archived chains record the source checkpoint and calibration digests.
+    # Accept them only if the released files name that source and store identical variances.
     source = artifacts.read_json(artifacts.resource('source_data/pod512/nuts/protocol.json'))
     original = source['checkpoint_sha256']
     if digest != source['calibration_sha256'] or checkpoint_sha256 not in (None, original):

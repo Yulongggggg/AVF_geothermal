@@ -1,8 +1,7 @@
 """Maximum a posteriori estimate with automatic-differentiation gradients and L-BFGS-B.
 
-Source: ``operator_final_20260930/inverse_run.py`` (``map_optimize``). Three starts (the
-origin and two standard-normal draws from ``default_rng(seed)``); the start with the
-smallest posterior objective is retained. Options used for the paper:
+Three starts (the origin and two standard-normal draws from ``default_rng(seed)``); the
+start with the smallest posterior objective is retained. Options used for the paper:
 ``maxiter=1000, maxfun=20000, maxls=40, gtol=1e-4, ftol=1e-10, maxcor=10``.
 """
 import json

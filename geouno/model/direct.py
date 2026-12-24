@@ -1,11 +1,11 @@
 """Shared encoder/decoder backbone and well-neighbourhood features.
 
-Source: ``direct_operator/model.py`` (class ``DirectFieldOperator``). The final GeoUNO
-does not use this class directly; :class:`geouno.model.joint.JointTaskOperator` borrows its
-conditioning network, encoder, attention block and position embedding, and the static
+The final GeoUNO does not use this class directly;
+:class:`geouno.model.joint.JointTaskOperator` borrows its conditioning network, encoder,
+attention block and position embedding, and the static
 :meth:`DirectFieldOperator.well_features` supplies scalar features to the coefficient head.
 The constructor is kept intact so that module creation order (and therefore seeded random
-initialization) matches the original training code.
+initialization) matches the training code of the reported models.
 """
 import math
 

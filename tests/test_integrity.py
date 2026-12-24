@@ -1,4 +1,4 @@
-"""Regressions found while reconciling the release with the manuscript."""
+"""Checkpoint restoration, artifact integrity, task timing and run-record validation."""
 import importlib
 import io
 import json

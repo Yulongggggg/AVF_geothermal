@@ -1,8 +1,4 @@
-"""Conditional residual convolution block used by every encoder and decoder stage.
-
-Source: ``temperature_revision/model.py`` (class ``CondBlock``), unchanged
-arithmetic. See ``docs/PROVENANCE.md``.
-"""
+"""Conditional residual convolution block used by every encoder and decoder stage."""
 import torch
 from torch import nn
 from torch.nn import functional as F

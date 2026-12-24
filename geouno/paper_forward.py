@@ -1,4 +1,4 @@
-"""Reproduce geothermal forward tables from the December 512-mode evaluations."""
+"""Reproduce geothermal forward tables from the 512-mode evaluations."""
 
 import csv
 import json

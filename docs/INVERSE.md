@@ -2,8 +2,7 @@
 
 `Problem` exposes the paper's physical observations `d`, predictions `g(xi)` and
 full error covariance `R`. MAP and NUTS use the direct covariance-weighted
-objective. ES-MDA passes these physical quantities to the existing Equinor
-package. There is no observation-whitening step in `Problem`.
+objective. ES-MDA passes these physical quantities to the Equinor package.
 
 ## Symbols and shapes
 
@@ -114,10 +113,9 @@ The small [`PhysicalESMDA` adapter](../geouno/inverse/_esmda_reference.py)
 corrects only a dense-covariance sampling issue in version 1.1.0: the library
 stores an upper factor `U`, with `R = U.T @ U`, but samples with `U @ eta`.
 The adapter uses `sqrt(alpha) U.T @ eta`, so the perturbations have covariance
-`alpha R`. Gain calculation and assimilation remain in the package. Its internal
-matrix factorizations are numerical linear algebra; the supplied `d`, `g` and
-`R` stay in the physical coordinates used by the paper. The old identity-covariance
-path was unaffected by this factor-orientation issue.
+`alpha R`. Gain calculation and assimilation remain in the package, and `d`, `g`
+and `R` are passed in physical units. With an identity covariance the two factor
+orientations coincide.
 
 ## 4. MAP and NUTS use the direct posterior formula
 
@@ -136,9 +134,8 @@ w = torch.linalg.solve(problem.R, r)
 J = 0.5 * (xi.square().sum() + r @ w)
 ```
 
-The code solves the linear system rather than constructing an explicit inverse.
-There are no transformed observations or predictions. The log-determinant of
-fixed `R` is constant in `xi` and is omitted.
+The linear system is solved directly; no explicit inverse is formed. The
+log-determinant of fixed `R` is constant in `xi` and is omitted.
 
 Both [`map.py`](../geouno/inverse/map.py) and
 [`nuts.py`](../geouno/inverse/nuts.py) call `problem.potential`. MAP uses three
@@ -158,7 +155,7 @@ use 64 evenly spaced draws from each chain.
 | Squared difference of whitened predictions and observations | `data_misfit(predictions)`, or `potential(xi)` |
 | Identity covariance passed to ES-MDA | Physical `R` passed to the package |
 
-`Problem` has no `whiten`, `standardized_residual` or `R_cholesky` interface.
+The `whiten`, `standardized_residual` and `R_cholesky` methods have been removed.
 Custom MAP/NUTS problems provide a differentiable `potential(xi)`; custom ES-MDA
 problems provide physical `d`, `R`, predictions and `data_misfit`.
 
@@ -180,11 +177,11 @@ geouno run --config multiwell_opt17 --case test_01 --method map --threads 4
 ```
 
 Tests check covariance ordering, posterior values and gradients, and ES-MDA
-against the direct covariance formula and the former equivalent formulation.
+against the direct covariance formula and the equivalent whitened formulation.
 The paper seeds are `observation_seed + 19000` for ES-MDA and
 `observation_seed + 29000` for MAP. See the [reproduction guide](REPRODUCIBILITY.md)
-for batch commands and NUTS. A saved-table check does not rerun inference;
-one reservoir does not establish reproduction of the full 24-reservoir comparison.
+for batch commands and NUTS. The full 24-reservoir comparison requires running
+inference for every reservoir.
 
 The paper's 24-reservoir mean ES-MDA field RMSEs are `0.713 dec`, `6.909 K` and
 `0.519 MPa`. Average predicted fields across members before computing each

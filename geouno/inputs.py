@@ -1,9 +1,5 @@
 """Physical input encoding, permeability resampling and point readouts.
 
-Sources: ``temperature_revision/inference.py`` (``PhysicalInputEncoder``, ``point_readout``),
-``det_sampler.py`` (``field_on_grid``), ``history_matching_revision/inputs.py``
-(``realized_inputs``) and ``direct_operator/inference.py`` (``SamplingAdapter``).
-
 Grids
 -----
 * Output/branch grid: 160 x 128 cells, ``y`` in [-500, 500] m (rows), ``x`` in [-400, 400] m.
@@ -73,7 +69,7 @@ class PhysicalInputEncoder(nn.Module):
 
     def forward(self, x):
         if x.shape[1] != 13:
-            raise ValueError("This revision requires the 13-channel depth-aware input")
+            raise ValueError("GeoUNO requires the 13-channel depth-aware input")
         st = self.stats
         b, _, h, w = x.shape
         yy, xx = torch.meshgrid(torch.linspace(-500, 500, h, device=x.device),
@@ -119,7 +115,7 @@ class SamplingAdapter(nn.Module):
 
 
 class _Bundle(nn.Module):
-    """Holds the operator under the attribute name ``joint`` (as in the original bundle)."""
+    """Holds the operator under the attribute name ``joint`` used by the inversion backend."""
 
     def __init__(self, operator):
         super().__init__()

@@ -1,4 +1,4 @@
-# Geothermal forward data · December 2026
+# Geothermal forward data
 
 `geouno.paper_forward.checks()` reconstructs the numeric entries of Table 1 and
 Tables S3, S4, S5, S6, S15 and S16 without a model download. It yields a label,
@@ -10,7 +10,7 @@ from the evaluation protocols.
 | --- | --- |
 | `runs.json` | Unrounded reductions for the 24 comparison runs, validation scores, cohort counts and the two extra GeoUNO evaluations per seed |
 | `application.json` | Distribution scores and paired time measurements for the fixed FP32 GeoUNO run |
-| `reported.csv` | Independently transcribed table cells. The number of decimal places in each value and SD sets the rounding precision. |
+| `reported.csv` | Table cells as printed in the manuscript. The number of decimal places in each value and SD sets the rounding precision. |
 
 ## Comparison and continuation
 
@@ -51,8 +51,8 @@ are one-based. Six minima occur at epoch 187 and 18 at epoch 198.
 - Comparisons used BF16 autocast. Field RMSE and pressure diagnostics come
   from the original evaluation records. Near-well RMSE and relative L2 use
   separate FP64 reductions of archived FP16 predictions against FE fields.
-  Each set of reductions was matched by checkpoint digest, scenario and time
-  to the run records. The export checked 163,152 test scenario–time records.
+  Both sets of reductions are matched to the run records by checkpoint digest,
+  scenario and time, covering 163,152 test scenario–time records.
 - `P_tail_rmse` covers 960 pairs in 229 scenarios. The cutoff is the training
   90th percentile of each realization's maximum absolute FE injector pressure
   over time, 49.946 MPa. `inj_P90_mse` and `prod_P90_mse` use the 532 scenarios

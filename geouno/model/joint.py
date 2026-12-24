@@ -1,10 +1,4 @@
-"""One shared encoder with separate temperature and pressure decoders.
-
-Source: ``joint_architecture/model.py`` (class ``JointTaskOperator``). The historical
-``initialize`` helper, which assembled this model from two separately trained
-single-field predictors earlier in the training lineage, is not needed to use or
-fine-tune the released checkpoints and is omitted.
-"""
+"""One shared encoder with separate temperature and pressure decoders."""
 import copy
 
 import torch

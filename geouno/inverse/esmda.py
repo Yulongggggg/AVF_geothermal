@@ -65,6 +65,6 @@ def static_members(problem, samples=256, seed=1):
 
     Applying ``problem.permeability(xi)`` supplies the analytic conditioning.
     Draw parameters x members, then transpose, so the static-only forecast and
-    ES-MDA start from identical latent vectors (the 2 October 2026 correction).
+    ES-MDA start from identical latent vectors.
     """
     return np.random.default_rng(seed).normal(size=(problem.dim, samples)).T

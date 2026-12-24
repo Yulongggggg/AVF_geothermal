@@ -11,7 +11,7 @@ from geouno.monitoring.protocol import registered_geometries
 
 
 def digest(data):
-    """Fingerprint of the corresponding records in the December protocol."""
+    """Fingerprint of the corresponding records in the registered monitoring protocol."""
     return hashlib.sha256(json.dumps(data, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
 
 

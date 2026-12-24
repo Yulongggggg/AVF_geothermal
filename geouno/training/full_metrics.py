@@ -1,4 +1,4 @@
-"""Final metrics from overnight_bench/evaluate.py."""
+"""Per-scenario final evaluation records, pressure-scope subsets and their summaries."""
 
 import hashlib
 import json

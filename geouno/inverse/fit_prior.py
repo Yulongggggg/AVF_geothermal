@@ -1,8 +1,5 @@
 """Training-only stationary covariance for the inverse permeability prior.
 
-Source: ``history_matching_dense/fit_prior.py`` (``main``) and
-``geouno/scripts/refit_prior.py`` (reconstruction from released inputs).
-
 One actual member from each of 1,024 hash-selected training scenarios is projected onto
 the bilinear 64 x 64 latent basis about the training-wide mean ``M_mean``. Averaged squared
 Fourier amplitudes define a periodic stationary covariance; the covariance of the

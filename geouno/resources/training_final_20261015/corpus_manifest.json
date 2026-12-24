@@ -79,7 +79,7 @@
         128
       ],
       "dtype": "float32",
-      "description": "Scenario characterization mean log10 permeability and confidence; required by conditional PNO."
+      "description": "Scenario characterization: mean log10 permeability and confidence."
     },
     "index.npy": {
       "bytes": 767856,

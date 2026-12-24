@@ -1,9 +1,9 @@
 """Training-only POD bank for the GeoUNO output basis.
 
-Source: ``operator_campaign_20260925/prepare_basis.py``. The original ran the two
-channels on two GPUs; here they run sequentially with the same per-channel seeds
-(``20260925 + channel``) and the same randomized SVD, with no guarantee of bitwise equality. The
-paper models take the first 512 functions of each 1024-mode fit.
+The two channels are fitted sequentially with per-channel seeds (``20260925 + channel``)
+and a randomized SVD. The released bank was fitted with one GPU per channel, so a refit is
+not guaranteed to be bitwise identical. The paper models take the first 512 functions of
+each 1024-mode fit.
 
 Snapshots: for each of the 6,582 training scenarios with actual members, two
 (member, time) pairs chosen with ``default_rng(20260925)`` and a scenario-hashed time

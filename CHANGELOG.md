@@ -1,6 +1,6 @@
 # Changelog
 
-## Working version
+## Unreleased
 
 - Show the four CO₂ forecasts and their input channels on the project page.
 - Publish prediction arrays for all four cases and update the geothermal figure data.

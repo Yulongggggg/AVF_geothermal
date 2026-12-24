@@ -10,8 +10,8 @@ has 3,468,114 trainable parameters.
 | Downloadable model | `d99337a1ea43d8e1be50bc0e62f43557795f1c67767c291311788f5e292c127b` |
 
 The filename includes the first eight characters of the experiment hash. The
-portable file removes local path information and records the active basis
-dimensions in place of inherited constructor defaults. Every saved model
+downloadable file has portable metadata and records the active basis
+dimensions instead of the constructor defaults. Every saved model
 tensor is identical to its counterpart in the experiment archive. The
 [model loader](../geouno/model) checks the portable file against the second
 digest. The [manifest](../geouno/resources/release_manifest.json) records

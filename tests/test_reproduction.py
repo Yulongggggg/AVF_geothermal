@@ -1,4 +1,4 @@
-"""Reproduction entry points: complete cohort and authenticated artifact guidance."""
+"""Reproduction entry points: complete cohort and Git LFS download guidance."""
 from types import SimpleNamespace
 import urllib.error
 
@@ -80,7 +80,7 @@ def test_nuts_cli_verifies_explicit_extended_cases(monkeypatch):
     assert seen == ['test_07', 'test_16', 'test_24']
 
 
-def test_private_lfs_error_does_not_try_a_nonexistent_release(monkeypatch, tmp_path):
+def test_lfs_download_error_does_not_fall_back_to_release_download(monkeypatch, tmp_path):
     url = 'https://media.githubusercontent.com/media/owner/repo/artifacts/model.pt'
 
     def unavailable(request):

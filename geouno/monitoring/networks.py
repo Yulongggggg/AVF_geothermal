@@ -1,9 +1,6 @@
 """Monitoring locations, observation blocks and coordinate-keyed noise.
 
-Sources: ``history_matching_networks/networks.py`` (``point_key``, corridor
-``network_points``, ``point_noise``), ``history_matching_dense/networks.py``
-(``extend``, dense ``network_points``) and ``inference_comparison/geothermal.py``
-(``masks``). Locations use well geometry only; truth fields never enter.
+Locations use well geometry only; truth fields never enter.
 
 A point is a tuple ``(name, x, y)`` in metres; the injector is at (0, -250) m.
 """

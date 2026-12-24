@@ -55,8 +55,8 @@ python -m geouno.baselines.train --model mionet --pack fe-pack \
 ```
 
 The first command is equivalent to `geouno.baselines.train --model geouno`.
-Use a new output directory for this version. Earlier training runs and refinement checkpoints
-cannot be resumed here.
+Use a new output directory for each configuration. The trainer resumes only runs that it
+started with the same protocol.
 
 | Model argument | Architecture | Trainable parameters |
 |---|---|---:|
@@ -88,7 +88,7 @@ pressure decomposition and three kernel bandwidths.
 With zero-based epoch `e`, the applied rate is
 `3e-4 * (0.05 + 0.95 * (1 + cos(pi * e / D)) / 2)`.
 The denominator `D` is 99 for indices 0–98 and 198 for indices 99–197. At index 99 the rate
-jumps to `1.575e-4`. The last applied rate is about `1.50179e-5`. The public trainer runs both
+jumps to `1.575e-4`. The last applied rate is about `1.50179e-5`. The trainer runs both
 stages in one loop, carrying the last weights, AdamW moments, sampler index and best validation
 candidate across the boundary.
 
@@ -104,8 +104,8 @@ Output goes to `formal/<variant>_s<seed>` under `--out`. Repeating the command r
 `last.pt` at the next epoch. The trainer records the learning rate in `history.json` and stores
 the selected model in `best.pt`. It evaluates that model on all eleven times and writes
 `best/val.json` and `best/test.json`. The test cohort contains 8,621 records in 618 scenarios.
-The original jobs also evaluated intermediate 99-epoch checkpoints. These diagnostics did
-not affect selection and are omitted here.
+The reported runs also evaluated the epoch-99 checkpoints as diagnostics. These evaluations
+did not affect selection and are not repeated by this trainer.
 
 ## Table metrics and limits
 

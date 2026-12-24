@@ -1,9 +1,5 @@
 """Scenario-grouped training data from a packed FE corpus.
 
-Sources: ``temperature_revision/data.py`` (``stable_key``, ``ThermalPairs``),
-``overnight_bench/data.py`` (``FieldPairs``) and ``direct_operator/data.py``
-(``ScenarioPairs``, ``EpochScenarios``, ``collate``).
-
 Pack layout (directory; see ``docs/DATA.md``)::
 
     meta.csv         one row per FE record: case_id, scen, split, row, real, ...

@@ -90,8 +90,8 @@
     1.323593235322631,
     1.3649681908537719
   ],
-  "p_res_stats_note": "train \u62bd\u6837 3000 \u884c \u00d7 11 \u65f6\u523b,seed 20260901,2026-09-01 \u51bb\u7ed3(\u4e24\u5934\u5236)",
-  "norm_note": "2026-09-05: fields/M/scal \u5f52\u4e00\u5316\u5e38\u6570\u4e0e p_res_* \u6cbf\u7528 pack_v4r6t1(\u70ed\u542f\u52a8 upo5tD \u8f93\u5165\u5c3a\u5ea6\u4e00\u81f4);\u65b0\u5305\u81ea\u7b97\u503c\u5b58 stats.json.packed_20260905",
+  "p_res_stats_note": "Pressure-residual scales estimated from 3,000 training records at all 11 stored times (seed 20260901).",
+  "norm_note": "Field, permeability and scalar normalization constants and p_res_* are frozen from the preceding corpus pack so that model input scales are unchanged.",
   "pp_norm": [
     19.235483169555664,
     3.0681371688842773
