@@ -1,14 +1,24 @@
 <h1 align="center">Joint neural operator for efficient geothermal forecasting and inference under uncertainty</h1>
 
 <p align="center">
-  Yulong&nbsp;Liu &emsp; Jonah&nbsp;Botvinick-Greenhouse &emsp; Yunan&nbsp;Yang &emsp; Chloé&nbsp;Arson
+  <strong>Yulong&nbsp;Liu</strong><sup>1</sup>,&nbsp;
+  <strong>Jonah&nbsp;Botvinick-Greenhouse</strong><sup>2</sup>,&nbsp;
+  <strong>Yunan&nbsp;Yang</strong><sup>3</sup>,&nbsp;
+  <strong>Chloé&nbsp;Arson</strong><sup>1</sup>
+</p>
+
+<p align="center">
+  <sup>1</sup>&nbsp;Department of Earth and Atmospheric Sciences, Cornell&nbsp;University<br>
+  <sup>2</sup>&nbsp;Institute for Foundations of Data Science, Yale&nbsp;University<br>
+  <sup>3</sup>&nbsp;Department of Mathematics, Cornell&nbsp;University
 </p>
 
 <p align="center">
   <a href="https://arxiv.org/abs/2612.38372"><img src="https://img.shields.io/badge/arXiv-2612.38372-B31B1B?logo=arxiv&amp;logoColor=white" alt="arXiv 2612.38372"></a>
-  &ensp; <a href="https://arxiv.org/pdf/2612.38372"><strong>PDF</strong></a>
-  &ensp; <a href="#quick-start"><strong>Quick&nbsp;start</strong></a>
-  &ensp; <a href="#citation"><strong>BibTeX</strong></a>
+  <a href="https://arxiv.org/pdf/2612.38372"><img src="https://img.shields.io/badge/Paper-PDF-264e70" alt="Paper PDF"></a>
+  <a href="https://github.com/Yulongggggg/AVF_geothermal/actions/workflows/tests.yml"><img src="https://github.com/Yulongggggg/AVF_geothermal/actions/workflows/tests.yml/badge.svg?branch=release-v1.0.0&amp;event=push" alt="Tests"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&amp;logoColor=white" alt="Python 3.10+"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/Yulongggggg/AVF_geothermal?color=59636e" alt="MIT license"></a>
 </p>
 
 [![Figure 1. Reservoir sections, the joint neural operator and its applications.](docs/images/fig1.png)](docs/images/fig1.png)
@@ -18,7 +28,7 @@ A shared encoder and two field decoders link these forecasts to well design
 and permeability inference from sparse observations. Each decoder uses 512
 spatial modes obtained by proper orthogonal decomposition (POD).
 
-[Model and inputs](docs/MODEL.md) · [Figures](docs/FIGURES.md) · [CO₂ predictions](#carbon-storage) · [Source data](geouno/resources/source_data) · [Reproduction guide](docs/REPRODUCIBILITY.md)
+[Quick start](#quick-start) · [Model and inputs](docs/MODEL.md) · [Figures](docs/FIGURES.md) · [CO₂ predictions](#carbon-storage) · [Source data](geouno/resources/source_data) · [Reproduction guide](docs/REPRODUCIBILITY.md) · [BibTeX](#citation)
 
 ## Quick start
 
@@ -115,14 +125,10 @@ reservoir, then averaged across reservoirs.
 
 ## Code and data
 
-[![Tests](https://github.com/Yulongggggg/AVF_geothermal/actions/workflows/tests.yml/badge.svg?branch=release-v1.0.0&event=push)](https://github.com/Yulongggggg/AVF_geothermal/actions/workflows/tests.yml)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![MIT license](https://img.shields.io/github/license/Yulongggggg/AVF_geothermal?color=59636e)](LICENSE)
-
 | Task | Resources |
 | --- | --- |
 | Predict fields from your own inputs | [Input format](docs/MODEL.md) · [Python example](examples/predict_fields.py) |
-| Check the experiments | [Reproduction guide](docs/REPRODUCIBILITY.md) · [Run records](protocols) · [Data formats](docs/DATA.md) |
+| Check the experiments | [Reproduction guide](docs/REPRODUCIBILITY.md) · [BibTeX](#citation) · [Run records](protocols) · [Data formats](docs/DATA.md) |
 | Estimate permeability | [Prior and likelihood](docs/INVERSE.md) · [Monitoring designs](geouno/monitoring) |
 | Train and compare models | [Geothermal protocol](docs/TRAINING.md) · [Public CO₂ benchmark](docs/CO2.md) |
 
