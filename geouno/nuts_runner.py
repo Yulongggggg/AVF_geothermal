@@ -1,10 +1,4 @@
-"""NUTS runs and archived-chain verification for all 24 test reservoirs.
-
-The podmix512_p1 runs used four CPU chains per reservoir, 16 threads per chain.
-All 24 cases have zero divergences. Only test_04 missed the convergence thresholds,
-and its four chains and forecasts are retained.
-The verify_released command recomputes diagnostics and forecast scores from saved draws.
-"""
+"""Run NUTS chains, merge posterior forecasts and verify archived results."""
 import hashlib
 import json
 import os

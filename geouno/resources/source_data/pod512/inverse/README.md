@@ -32,6 +32,7 @@ retain their native reduction precision.
 MAP totals cover all three starts. ES-MDA counts member responses across eight
 updates. NUTS records each chain separately, including warm-up. Chain times
 are summed within each reservoir. The NUTS forecast uses 64 draws per chain.
+The [NUTS archive](../nuts/) contains the sampling records for all 24 reservoirs.
 
 `forward_times.csv` pairs FE and GeoUNO forward times through 4.02 years.
 Of the 108 realizations, 102 have a recorded timing for each of the 21 FE steps.

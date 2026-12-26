@@ -109,18 +109,19 @@ def test_nuts_cli_returns_failure_if_any_case_fails(monkeypatch):
 
 
 def test_reproduced_diagnostic_flag_is_separate_from_numerical_reproduction(tmp_path, monkeypatch):
-    folder = tmp_path / 'nuts/test_04'
+    case = 'synthetic'
+    monkeypatch.setattr(nuts_runner, 'RELEASED_NUTS_CASES', (case,))
+    folder = tmp_path / 'nuts' / case
     folder.mkdir(parents=True)
-    diagnostics = dict(rank_rhat_max=1.433207295886254, bulk_ess_min=8.211371050386502,
-                       tail_ess_min=30.319801262352463,
-                       divergences=0, convergence_pass=False)
+    diagnostics = dict(rank_rhat_max=1.1, bulk_ess_min=400., tail_ess_min=500., divergences=0,
+                       convergence_pass=False)
     (folder / 'diagnostics.json').write_text(json.dumps(diagnostics))
     (folder / 'scores.json').write_text(json.dumps({'metric': 1.}))
     monkeypatch.setattr(nuts_runner.artifacts, 'path', lambda *_: None)
     monkeypatch.setattr(nuts_runner, 'merge',
                         lambda *_, **__: dict(diagnostics=diagnostics, scores={'metric': 1.}))
     monkeypatch.setattr(nuts_runner, 'headline', lambda scores: scores)
-    result = nuts_runner.verify_released('test_04', root=tmp_path)
+    result = nuts_runner.verify_released(case, root=tmp_path)
     assert result['passed']
     assert not result['convergence_pass']
 
