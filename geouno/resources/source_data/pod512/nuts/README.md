@@ -17,8 +17,10 @@ checksum and sampler diagnostics. Each sampler ran in its own process, so
 the internal Pyro label is always `chain 0`. The top-level `chain` identifies
 the chain within the reservoir.
 
-The merged files are `diagnostics.json`, `scores.json` and `forecast.npz`.
-The [four-chain diagnostics](https://github.com/Yulongggggg/AVF_geothermal/blob/06462479206d7d1b48f1590a6d6d15fb986d3830/geouno/resources/source_data/pod512/inverse/inference.csv) cover all 24 reservoirs in the comparison.
+For each of the 24 reservoirs, the [NUTS download](../../../../../docs/REPRODUCIBILITY.md#inspect-the-nuts-chains)
+includes four-chain diagnostics (`diagnostics.json`), the forecast ensemble
+(`forecast.npz`) and its scores (`scores.json`) in `nuts/test_XX/`.
+
 Forecasts use indices `np.linspace(0, 1023, 64, dtype=int)` in each chain,
 concatenated in chain order. The 256 ten-year members include
 `field_samples` of shape `(256, 2, 128, 128)` in K and MPa,
