@@ -87,7 +87,14 @@ the concatenation of the four chain files.
 
 ## FE corpus
 
-Full training requires a separate FE corpus in the pack format read by `geouno.training`.
+Full training requires the FE corpus in the pack format read by `geouno.training`. The corpus is archived on
+Zenodo at [doi:10.5281/zenodo.25667483](https://doi.org/10.5281/zenodo.25667483) under CC BY 4.0. `fields.npy` is
+distributed as four parts; reassemble it in the download directory with
+
+```bash
+cat fields.npy.part00 fields.npy.part01 fields.npy.part02 fields.npy.part03 > fields.npy
+```
+
 The following files describe that corpus.
 
 | File | Shape | Content |

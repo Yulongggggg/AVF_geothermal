@@ -27,8 +27,8 @@
       "sha256": "b7a6827bc0474cec8a19fd02f0c346b096e3f83e86f22f2744f7c7272b889590"
     },
     "stats.json": {
-      "bytes": 2218,
-      "sha256": "27c6a5321a3271107cb2ded98a608acb3906119cf72d3385efe5c670fafecbb8"
+      "bytes": 2239,
+      "sha256": "c8d38a85289d3e00091780c80925224e6132949b5bdcac770fc7c9e4524af825"
     },
     "_ref_times.npy": {
       "bytes": 216,
@@ -91,7 +91,7 @@
       "description": "FE record to characterization catalog row; identical to meta.csv scen_row."
     }
   },
-  "total_bytes": 180277483576,
+  "total_bytes": 180277483597,
   "complete": true,
   "requirements": {
     "geouno_and_deterministic_baselines": [
