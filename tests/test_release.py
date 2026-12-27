@@ -1,12 +1,11 @@
 """Checks against the released artifacts (run ``geouno download`` first; skipped otherwise)."""
-import json
 import os
 
 import numpy as np
 import pytest
 import torch
 
-from geouno import artifacts
+from geouno import artifacts, nuts_runner
 
 pytestmark = pytest.mark.release
 
@@ -79,21 +78,27 @@ def test_forward_prediction_close_to_fe_truth(backend):
     assert rmse[0] < 3.0 and rmse[1] < 2.0, rmse
 
 
-@pytest.mark.skipif(not (artifacts.data_dir() / 'nuts' / 'test_04' / 'diagnostics.json').exists(),
-                    reason='NUTS artifacts not downloaded')
-def test_released_nuts_diagnostics_recompute():
-    from geouno.inverse import convergence
-    run = artifacts.data_dir() / 'nuts' / 'test_04'
+@pytest.mark.parametrize('label', nuts_runner.RELEASED_NUTS_CASES)
+def test_released_nuts_diagnostics_recompute(label):
+    from geouno.inverse import NUTS_PROTOCOL, convergence
+
+    case = f'nuts/{label}'
+    if not (artifacts.data_dir() / case).exists():
+        pytest.skip(f'NUTS artifacts not downloaded for {label}')
+
+    archived = artifacts.read_json(artifacts.path(f'{case}/diagnostics.json'))
     ys, infos = [], []
-    for c in range(4):
-        with np.load(run / f'chain_{c}' / 'latent_samples.npz') as z:
-            ys.append(z['y'].copy())
-        infos.append(json.loads((run / f'chain_{c}' / 'diagnostics.json').read_text()))
+    for c in range(NUTS_PROTOCOL['chains']):
+        chain = f'{case}/chain_{c}'
+        with np.load(artifacts.path(f'{chain}/latent_samples.npz'), allow_pickle=False) as z:
+            ys.append(z['y'])
+        infos.append(artifacts.read_json(artifacts.path(f'{chain}/diagnostics.json')))
+
     diagnostics, _ = convergence(np.concatenate(ys), infos)
-    archived = json.loads((run / 'diagnostics.json').read_text())
     for key in ('rank_rhat_max', 'bulk_ess_min', 'tail_ess_min'):
-        assert np.isclose(diagnostics[key], archived[key], rtol=1e-10), key
-    assert diagnostics['divergences'] == 0 and not diagnostics['convergence_pass']
+        assert np.isclose(diagnostics[key], archived[key], rtol=1e-10, atol=1e-12), key
+    for key in ('divergences', 'convergence_pass', 'nonfinite_diagnostic_coordinates'):
+        assert diagnostics[key] == archived[key], key
 
 
 @requires_core
